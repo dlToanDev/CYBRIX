@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "users.read": "Xem danh sách tài khoản",
+    "users.manage": "Tạo/sửa/khóa tài khoản",
+    "roles.manage": "Gán vai trò",
+    "zones.read": "Xem khu vực",
+    "zones.manage": "Quản lý khu vực",
+    "stations.read": "Xem máy và sơ đồ",
+    "stations.manage": "Quản lý hồ sơ máy, gán ghế",
+    "stations.maintenance": "Đánh dấu bảo trì",
+    "pricing.read": "Xem bảng giá",
+    "pricing.manage": "Sửa bảng giá",
+    "seats.read": "Xem trạng thái ghế",
+    "sessions.read": "Xem phiên chơi",
+    "sessions.operate": "Mở/kết thúc phiên",
+    "customers.read": "Xem/tìm khách",
+    "customers.manage": "Tạo/sửa khách",
+    "wallet.topup": "Nạp tiền",
+    "wallet.adjust": "Hoàn tiền/điều chỉnh số dư",
+    "payments.confirm": "Xác nhận thu tiền",
+    "transactions.read.any": "Xem giao dịch mọi khách",
+    "cameras.manage": "Cấu hình camera và ROI",
+    "events.read": "Xem nhật ký sự kiện",
+    "audit.read": "Xem audit log",
+    "alerts.security.manage": "Xử lý cảnh báo bảo mật",
+    "alerts.operational.manage": "Xử lý cảnh báo vận hành ghế",
+    "analytics.read": "Xem dashboard phân tích",
+    "automation.read": "Xem lịch sử tác vụ",
+    "self.read": "Xem dữ liệu của chính mình"
+  },
+  "roles": {
+    "ADMIN": "*",
+    "STAFF": [
+      "zones.read", "stations.read", "pricing.read", "seats.read", "sessions.read",
+      "stations.maintenance", "sessions.operate", "customers.read", "customers.manage",
+      "wallet.topup", "payments.confirm", "transactions.read.any", "alerts.operational.manage",
+      "self.read"
+    ],
+    "CUSTOMER": ["self.read"]
+  },
+  "serviceScopes": {
+    "seat:observe": "Gửi quan sát ghế",
+    "events:read": "Đọc nhật ký sự kiện",
+    "automation:write": "Ghi lịch sử tác vụ",
+    "anomaly:write": "Gửi kết quả phân tích",
+    "alerts:read": "Đọc cảnh báo để gửi thông báo",
+    "health:read": "Health check nội bộ"
+  },
+  "services": {
+    "vision": ["seat:observe"],
+    "seat-sync": ["seat:observe"],
+    "worker": ["events:read", "automation:write", "anomaly:write", "alerts:read", "health:read"],
+    "analytics": ["events:read", "anomaly:write"]
+  }
+}

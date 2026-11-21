@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberguard.local/schemas/system-event.schema.json",
+  "title": "SystemEvent (normalized)",
+  "type": "object",
+  "required": ["event_id", "event_type", "occurred_at", "severity", "source"],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "event_type": { "type": "string", "pattern": "^[A-Z_]+$" },
+    "occurred_at": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "actor_id": { "type": ["string", "null"] },
+    "actor_type": { "enum": ["USER", "SERVICE", "SYSTEM", null] },
+    "entity_type": { "type": ["string", "null"] },
+    "entity_id": { "type": ["string", "null"] },
+    "request_id": { "type": ["string", "null"] },
+    "severity": { "enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+    "source": { "enum": ["API", "VISION", "WORKER", "ANALYTICS", "SIMULATED"] },
+    "zone_code": { "type": ["string", "null"] },
+    "metadata": { "type": "object" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "SeatOccupancy": ["EMPTY", "OCCUPIED", "UNKNOWN"],
+  "GamingSessionStatus": ["ACTIVE", "PAUSED", "ENDED", "CANCELLED"],
+  "MaintenanceStatus": ["NORMAL", "MAINTENANCE"],
+  "AgentStatus": ["ONLINE", "OFFLINE", "UNKNOWN"],
+  "SecurityAlertStatus": ["OPEN", "INVESTIGATING", "RESOLVED", "FALSE_POSITIVE"],
+  "SecurityAlertCategory": ["SECURITY", "OPERATIONAL"],
+  "PaymentStatus": ["PENDING", "CONFIRMED", "FAILED", "REFUNDED"],
+  "PaymentMethod": ["WALLET", "CASH", "DEFERRED"],
+  "TopUpMethod": ["CASH", "DEMO_TRANSFER"],
+  "WalletTransactionType": ["TOP_UP", "SESSION_CHARGE", "REFUND", "ADJUSTMENT"],
+  "UserStatus": ["ACTIVE", "LOCKED"],
+  "RoleCode": ["ADMIN", "STAFF", "CUSTOMER"],
+  "Severity": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"],
+  "EventSource": ["API", "VISION", "WORKER", "ANALYTICS", "SIMULATED"],
+  "ActorType": ["USER", "SERVICE", "SYSTEM"],
+  "ObservationSource": ["CAMERA", "VIDEO_DEMO", "SIMULATED"],
+  "CameraSourceType": ["VIDEO_FILE", "RTSP", "SIMULATED"],
+  "CameraHealth": ["OK", "STALE", "UNKNOWN"],
+  "ScriptRunStatus": ["RUNNING", "SUCCEEDED", "FAILED", "SKIPPED"]
+}

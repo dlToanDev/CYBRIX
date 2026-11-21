@@ -1,0 +1,9 @@
+{
+  "name": "@cyberguard/shared-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enums, event types, permissions, rule thresholds and JSON schemas shared by API, web, scripts and Python services",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": ["*.json", "schemas", "src"]
+}

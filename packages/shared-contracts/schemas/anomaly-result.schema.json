@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberguard.local/schemas/anomaly-result.schema.json",
+  "title": "AnomalyCandidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rule_id", "rule_version", "group_key", "window_start", "window_end", "source_event_ids", "severity", "summary", "producer"],
+  "properties": {
+    "rule_id": { "enum": ["failed_login_burst", "access_denied_burst", "off_hours_sensitive_change", "seat_session_mismatch", "refund_repeat", "isolation_forest"] },
+    "rule_version": { "type": "string" },
+    "group_key": { "type": "string", "maxLength": 200 },
+    "window_start": { "type": "string", "format": "date-time" },
+    "window_end": { "type": "string", "format": "date-time" },
+    "source_event_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 500 },
+    "score": { "type": ["number", "null"] },
+    "severity": { "enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+    "summary": { "type": "string", "maxLength": 500 },
+    "producer": { "enum": ["ANALYTICS", "WORKER"] }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberguard.local/schemas/seat-observation.schema.json",
+  "title": "SeatObservation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "camera_id", "seat_id", "occupancy", "confidence", "observed_at", "source"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "event_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$" },
+    "camera_id": { "type": "string", "pattern": "^[a-z0-9-]{2,32}$" },
+    "seat_id": { "type": "string", "pattern": "^[A-Za-z0-9-]{2,16}$" },
+    "occupancy": { "enum": ["EMPTY", "OCCUPIED", "UNKNOWN"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "observed_at": { "type": "string", "format": "date-time", "pattern": "(Z|[+-]\\d{2}:\\d{2})$" },
+    "source": { "enum": ["CAMERA", "VIDEO_DEMO", "SIMULATED"] }
+  },
+  "examples": [
+    { "schema_version": "1.0", "event_id": "demo-seat-obs-0001", "camera_id": "cam-a", "seat_id": "S-08", "occupancy": "OCCUPIED", "confidence": 0.93, "observed_at": "2026-11-22T03:00:00Z", "source": "VIDEO_DEMO" }
+  ]
+}
