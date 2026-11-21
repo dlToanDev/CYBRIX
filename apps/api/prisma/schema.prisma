@@ -80,6 +80,7 @@ model User {
   createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
   sessions          AuthSession[]
+  customer          Customer?
 
   @@map("users")
 }
@@ -147,4 +148,208 @@ model AuditLog {
 
   @@index([entityType, entityId])
   @@map("audit_logs")
+}
+
+// ============ Cyber operations (Phase 2) ============
+
+enum MaintenanceStatus {
+  NORMAL
+  MAINTENANCE
+}
+
+enum GamingSessionStatus {
+  ACTIVE
+  PAUSED
+  ENDED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  WALLET
+  CASH
+  DEFERRED
+}
+
+enum WalletTransactionType {
+  TOP_UP
+  SESSION_CHARGE
+  REFUND
+  ADJUSTMENT
+}
+
+model Zone {
+  id           String        @id @default(uuid()) @db.Uuid
+  code         String        @unique
+  name         String
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  stations     Station[]
+  seats        Seat[]
+  pricingRules PricingRule[]
+
+  @@map("zones")
+}
+
+model Station {
+  id                String            @id @default(uuid()) @db.Uuid
+  zoneId            String            @map("zone_id") @db.Uuid
+  zone              Zone              @relation(fields: [zoneId], references: [id])
+  code              String            @unique
+  name              String
+  maintenanceStatus MaintenanceStatus @default(NORMAL) @map("maintenance_status")
+  maintenanceReason String?           @map("maintenance_reason")
+  position          Int               @default(0)
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+  seat              Seat?
+  sessions          GamingSession[]
+
+  @@index([zoneId, position])
+  @@map("stations")
+}
+
+/// 1 máy ↔ 1 ghế (station_id UNIQUE, nullable)
+model Seat {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique
+  zoneId    String   @map("zone_id") @db.Uuid
+  zone      Zone     @relation(fields: [zoneId], references: [id])
+  stationId String?  @unique @map("station_id") @db.Uuid
+  station   Station? @relation(fields: [stationId], references: [id])
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("seats")
+}
+
+/// Khoảng hiệu lực không chồng nhau trong cùng zone (EXCLUDE USING gist)
+model PricingRule {
+  id              String          @id @default(uuid()) @db.Uuid
+  zoneId          String          @map("zone_id") @db.Uuid
+  zone            Zone            @relation(fields: [zoneId], references: [id])
+  pricePerHourVnd Int             @map("price_per_hour_vnd")
+  startsAt        DateTime        @map("starts_at") @db.Timestamptz(3)
+  endsAt          DateTime?       @map("ends_at") @db.Timestamptz(3)
+  createdBy       String          @map("created_by")
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  sessions        GamingSession[]
+
+  @@index([zoneId, startsAt])
+  @@map("pricing_rules")
+}
+
+model Customer {
+  id          String          @id @default(uuid()) @db.Uuid
+  userId      String?         @unique @map("user_id") @db.Uuid
+  user        User?           @relation(fields: [userId], references: [id])
+  displayName String          @map("display_name")
+  phone       String?
+  isSimulated Boolean         @default(false) @map("is_simulated")
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+  wallet      WalletAccount?
+  sessions    GamingSession[]
+  payments    Payment[]
+
+  @@index([displayName])
+  @@map("customers")
+}
+
+/// balance_vnd chỉ được sửa bởi LedgerService (CHECK >= 0)
+model WalletAccount {
+  id           String              @id @default(uuid()) @db.Uuid
+  customerId   String              @unique @map("customer_id") @db.Uuid
+  customer     Customer            @relation(fields: [customerId], references: [id])
+  balanceVnd   BigInt              @default(0) @map("balance_vnd")
+  version      Int                 @default(0)
+  updatedAt    DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+  transactions WalletTransaction[]
+
+  @@map("wallet_accounts")
+}
+
+/// Append-only (trigger forbid_mutation). amount_vnd âm = trừ tiền.
+model WalletTransaction {
+  id              String                @id @default(uuid()) @db.Uuid
+  walletId        String                @map("wallet_id") @db.Uuid
+  wallet          WalletAccount         @relation(fields: [walletId], references: [id])
+  type            WalletTransactionType
+  amountVnd       BigInt                @map("amount_vnd")
+  balanceAfterVnd BigInt                @map("balance_after_vnd")
+  referenceType   String                @map("reference_type")
+  referenceId     String                @map("reference_id")
+  idempotencyKey  String                @unique @map("idempotency_key")
+  requestHash     String?               @map("request_hash") @db.Char(64)
+  actorId         String                @map("actor_id")
+  paymentMethod   String?               @map("payment_method")
+  createdAt       DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([walletId, createdAt])
+  @@map("wallet_transactions")
+}
+
+/// Mỗi máy tối đa 1 phiên ACTIVE/PAUSED (partial unique index uq_open_session_per_station)
+model GamingSession {
+  id                 String              @id @default(uuid()) @db.Uuid
+  stationId          String              @map("station_id") @db.Uuid
+  station            Station             @relation(fields: [stationId], references: [id])
+  customerId         String?             @map("customer_id") @db.Uuid
+  customer           Customer?           @relation(fields: [customerId], references: [id])
+  status             GamingSessionStatus
+  startedAt          DateTime            @map("started_at") @db.Timestamptz(3)
+  endedAt            DateTime?           @map("ended_at") @db.Timestamptz(3)
+  pausedAt           DateTime?           @map("paused_at") @db.Timestamptz(3)
+  totalPausedSeconds Int                 @default(0) @map("total_paused_seconds")
+  priceSnapshotVnd   Int                 @map("price_snapshot_vnd")
+  pricingRuleId      String              @map("pricing_rule_id") @db.Uuid
+  pricingRule        PricingRule         @relation(fields: [pricingRuleId], references: [id])
+  activeSeconds      Int?                @map("active_seconds")
+  totalAmountVnd     BigInt?             @map("total_amount_vnd")
+  paymentStatus      PaymentStatus?      @map("payment_status")
+  openedBy           String              @map("opened_by")
+  closedBy           String?             @map("closed_by")
+  endIdempotencyKey  String?             @unique @map("end_idempotency_key")
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  payments           Payment[]
+
+  @@index([status, startedAt])
+  @@index([customerId, startedAt])
+  @@map("gaming_sessions")
+}
+
+model Payment {
+  id          String         @id @default(uuid()) @db.Uuid
+  sessionId   String?        @map("session_id") @db.Uuid
+  session     GamingSession? @relation(fields: [sessionId], references: [id])
+  customerId  String?        @map("customer_id") @db.Uuid
+  customer    Customer?      @relation(fields: [customerId], references: [id])
+  method      PaymentMethod
+  amountVnd   BigInt         @map("amount_vnd")
+  status      PaymentStatus
+  confirmedBy String?        @map("confirmed_by")
+  confirmedAt DateTime?      @map("confirmed_at") @db.Timestamptz(3)
+  isSimulated Boolean        @default(false) @map("is_simulated")
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([status, confirmedAt])
+  @@map("payments")
+}
+
+/// Dùng chung cho mọi POST có Idempotency-Key
+model IdempotencyRecord {
+  scope          String
+  key            String
+  requestHash    String   @map("request_hash") @db.Char(64)
+  responseStatus Int      @map("response_status")
+  responseBody   Json     @map("response_body")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@id([scope, key])
+  @@map("idempotency_records")
 }

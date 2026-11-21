@@ -70,6 +70,8 @@ export async function runSeed(prisma: PrismaClient, env: SeedEnv): Promise<void>
     });
   }
 
+  await seedOperations(prisma, env);
+
   const tokens: [string, keyof SeedEnv][] = [
     ['vision', 'SEED_VISION_TOKEN'],
     ['seat-sync', 'SEED_SEATSYNC_TOKEN'],
@@ -85,5 +87,59 @@ export async function runSeed(prisma: PrismaClient, env: SeedEnv): Promise<void>
       update: { tokenHash: sha256(raw), scopes, revokedAt: null },
       create: { name, tokenHash: sha256(raw), scopes },
     });
+  }
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+export const PRICING_EPOCH = new Date('2026-01-01T00:00:00Z');
+
+/** Phòng máy demo: STD PC-01→20 (10.000đ/giờ), VIP PC-21→24 (15.000đ/giờ), ghế S-01→24, 20 khách demo. */
+async function seedOperations(prisma: PrismaClient, env: SeedEnv): Promise<void> {
+  const zones = [
+    { code: 'STD', name: 'Gaming thường', from: 1, to: 20, price: 10_000 },
+    { code: 'VIP', name: 'VIP', from: 21, to: 24, price: 15_000 },
+  ];
+  for (const z of zones) {
+    const zone = await prisma.zone.upsert({ where: { code: z.code }, update: {}, create: { code: z.code, name: z.name } });
+    for (let i = z.from; i <= z.to; i++) {
+      const station = await prisma.station.upsert({
+        where: { code: `PC-${pad(i)}` },
+        update: {},
+        create: { code: `PC-${pad(i)}`, name: `Máy ${pad(i)}`, zoneId: zone.id, position: i },
+      });
+      await prisma.seat.upsert({
+        where: { code: `S-${pad(i)}` },
+        update: {},
+        create: { code: `S-${pad(i)}`, zoneId: zone.id, stationId: station.id },
+      });
+    }
+    if ((await prisma.pricingRule.count({ where: { zoneId: zone.id } })) === 0) {
+      await prisma.pricingRule.create({
+        data: { zoneId: zone.id, pricePerHourVnd: z.price, startsAt: PRICING_EPOCH, createdBy: 'seed' },
+      });
+    }
+  }
+
+  const customers: string[] = [];
+  for (let i = 1; i <= 20; i++) {
+    const displayName = `Khách demo ${pad(i)}`;
+    const existing = await prisma.customer.findFirst({ where: { displayName, isSimulated: true } });
+    const c =
+      existing ??
+      (await prisma.customer.create({ data: { displayName, isSimulated: true, wallet: { create: {} } } }));
+    customers.push(c.id);
+  }
+
+  const customerPw = env.SEED_CUSTOMER_PASSWORD;
+  if (!customerPw) return; // tài khoản cổng khách là tùy chọn
+  const role = await prisma.role.findUniqueOrThrow({ where: { code: 'CUSTOMER' } });
+  for (const [i, username] of ['customer01', 'customer02'].entries()) {
+    const passwordHash = await hash(customerPw, ARGON2_OPTIONS);
+    const u = await prisma.user.upsert({
+      where: { username },
+      update: { passwordHash, roleId: role.id, status: 'ACTIVE', failedLoginCount: 0, lockedUntil: null },
+      create: { username, passwordHash, roleId: role.id },
+    });
+    await prisma.customer.update({ where: { id: customers[i] }, data: { userId: u.id } });
   }
 }
