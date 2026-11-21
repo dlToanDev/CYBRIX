@@ -2,7 +2,7 @@
 
 Đọc kèm [`docs/implementation-plan.md`](../../implementation-plan.md): Global Constraints, quyết định công nghệ, hợp đồng dùng chung (mục 3). Mọi task ở đây ngầm tuân theo các mục đó.
 
-Test e2e của API chạy với Postgres thật: `docker compose up -d db`, `DATABASE_URL` trỏ DB `cyberguard_test`, helper `test/helpers/app.ts` gọi `prisma migrate reset --force --skip-seed` + seed tối thiểu trước mỗi file.
+Test e2e của API chạy với Postgres thật: `npm run db:up`; global setup tạo schema mới `e2e_<timestamp>` trong DB `cyberguard_test`, chạy `prisma migrate deploy`, teardown xóa đúng schema đó (không dùng `migrate reset`). Mỗi file test tự seed qua `runSeed()`.
 
 ## Thứ tự làm & tiến độ
 

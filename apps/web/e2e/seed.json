@@ -1,0 +1,9 @@
+{
+  "SEED_ADMIN_PASSWORD": "E2e-admin-pass-1",
+  "SEED_STAFF_PASSWORD": "E2e-staff-pass-1",
+  "SEED_CUSTOMER_PASSWORD": "E2e-customer-pass-1",
+  "SEED_VISION_TOKEN": "cgs_e2e_vision",
+  "SEED_WORKER_TOKEN": "cgs_e2e_worker",
+  "SEED_ANALYTICS_TOKEN": "cgs_e2e_analytics",
+  "SEED_SEATSYNC_TOKEN": "cgs_e2e_seatsync"
+}
