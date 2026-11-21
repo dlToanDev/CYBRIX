@@ -1,6 +1,5 @@
 import { PrismaClient } from '@prisma/client';
 import { hash } from 'argon2';
-import { createHash } from 'crypto';
 import { permissions as contracts } from '@cyberguard/shared-contracts';
 
 export interface SeedEnv {
@@ -14,10 +13,9 @@ export interface SeedEnv {
   SEED_SEATSYNC_TOKEN?: string;
 }
 
-/** Tham số argon2id dùng chung cho seed và PasswordService. */
-export const ARGON2_OPTIONS = { type: 2 as const, memoryCost: 19456, timeCost: 2, parallelism: 1 };
+import { ARGON2_OPTIONS, sha256 } from '../src/common/crypto';
 
-export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
+export { sha256 };
 
 function required(env: SeedEnv, key: keyof SeedEnv): string {
   const v = env[key];

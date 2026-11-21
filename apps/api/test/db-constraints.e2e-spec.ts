@@ -2,19 +2,10 @@ import { PrismaClient } from '@prisma/client';
 import { spawnSync } from 'child_process';
 import { resolve } from 'path';
 import { permissions as contracts } from '@cyberguard/shared-contracts';
-import { runSeed, SeedEnv } from '../prisma/seed-lib';
+import { runSeed } from '../prisma/seed-lib';
+import { TEST_SEED as seedEnv } from './helpers/seed';
 import { testPrisma } from './helpers/prisma';
 
-const seedEnv: SeedEnv = {
-  NODE_ENV: 'test',
-  SEED_ADMIN_PASSWORD: 'Admin-pass-123',
-  SEED_STAFF_PASSWORD: 'Staff-pass-123',
-  SEED_CUSTOMER_PASSWORD: 'Customer-pass-123',
-  SEED_VISION_TOKEN: 'cgs_vision_test_token',
-  SEED_WORKER_TOKEN: 'cgs_worker_test_token',
-  SEED_ANALYTICS_TOKEN: 'cgs_analytics_test_token',
-  SEED_SEATSYNC_TOKEN: 'cgs_seatsync_test_token',
-};
 
 describe('DB constraints & seed (e2e)', () => {
   let prisma: PrismaClient;

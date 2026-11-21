@@ -1,6 +1,7 @@
 import { Body, Controller, Get, INestApplication, Post } from '@nestjs/common';
 import { IsInt, Min } from 'class-validator';
 import request from 'supertest';
+import { Public } from '../src/common/decorators/public.decorator';
 import { createTestApp } from './helpers/app';
 
 class SampleDto {
@@ -10,6 +11,7 @@ class SampleDto {
 }
 
 /** Controller chỉ tồn tại trong test để kích hoạt lỗi nội bộ và validation. */
+@Public()
 @Controller('__test')
 class FaultController {
   @Get('boom')
