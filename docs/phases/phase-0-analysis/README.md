@@ -8,11 +8,11 @@ Không viết code ứng dụng. Mỗi task kết thúc bằng một lệnh ki�
 
 | # | Task | Phụ thuộc | Trạng thái | Ngày xong |
 |---|---|---|---|---|
-| 0.1 | [Khởi tạo repo & audit](task-0.1-khoi-tao-repo-audit.md) | — | `TODO` | |
-| 0.2 | [Requirements + Assumptions](task-0.2-requirements-assumptions.md) | 0.1 | `TODO` | |
-| 0.3 | [Architecture + 11 diagrams + state machines](task-0.3-architecture-11-diagrams-state-machines.md) | 0.2 | `TODO` | |
-| 0.4 | [API contract + shared-contracts](task-0.4-api-contract-shared-contracts.md) | 0.2, 0.3 | `TODO` | |
-| 0.5 | [UI sitemap, test plan, traceability](task-0.5-ui-sitemap-test-plan-traceability.md) | 0.2, 0.3, 0.4 | `TODO` | |
+| 0.1 | [Khởi tạo repo & audit](task-0.1-khoi-tao-repo-audit.md) | — | `DONE` | 2026-11-22 |
+| 0.2 | [Requirements + Assumptions](task-0.2-requirements-assumptions.md) | 0.1 | `DONE` | 2026-11-22 |
+| 0.3 | [Architecture + 11 diagrams + state machines](task-0.3-architecture-11-diagrams-state-machines.md) | 0.2 | `DONE` | 2026-11-22 |
+| 0.4 | [API contract + shared-contracts](task-0.4-api-contract-shared-contracts.md) | 0.2, 0.3 | `DONE` | 2026-11-22 |
+| 0.5 | [UI sitemap, test plan, traceability](task-0.5-ui-sitemap-test-plan-traceability.md) | 0.2, 0.3, 0.4 | `DONE` | 2026-11-22 |
 
 Cách làm: mở file task đầu tiên có phụ thuộc đã `DONE` → làm từng Step → chạy lệnh Verify → tick DoD → đổi `TODO` thành `DONE` ở cả file task lẫn bảng trên → commit.
 

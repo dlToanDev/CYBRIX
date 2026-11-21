@@ -1,6 +1,6 @@
 # Task 0.5 — UI sitemap, test plan, traceability
 
-**Phase:** [PHASE 0 — Phân tích, kiến trúc, quản trị phạm vi](README.md) · **Trạng thái:** `TODO` · **Phụ thuộc:** 0.2, 0.3, 0.4
+**Phase:** [PHASE 0 — Phân tích, kiến trúc, quản trị phạm vi](README.md) · **Trạng thái:** `DONE` · **Phụ thuộc:** 0.2, 0.3, 0.4
 
 > Trước khi làm: đọc [Global Constraints + hợp đồng dùng chung](../../implementation-plan.md) và spec `CYBERGUARD_MASTER_SPEC.md`. Làm đúng thứ tự Step; mỗi Step xong thì tick `[x]`.
 
