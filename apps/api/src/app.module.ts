@@ -4,6 +4,9 @@ import type { Request, Response } from 'express';
 import { ClsModule } from 'nestjs-cls';
 import { AuthenticationGuard } from './common/guards/authentication.guard';
 import { CsrfGuard } from './common/guards/csrf.guard';
+import { PermissionsGuard } from './common/guards/permissions.guard';
+import { InternalPingController } from './modules/health/internal-ping.controller';
+import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { requestIdFrom } from './common/request-id';
@@ -32,12 +35,14 @@ import { PrismaModule } from './prisma/prisma.module';
     EventsModule,
     AuditModule,
     AuthModule,
+    UsersModule,
   ],
-  controllers: [HealthController],
+  controllers: [HealthController, InternalPingController],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: APP_GUARD, useClass: AuthenticationGuard },
     { provide: APP_GUARD, useClass: CsrfGuard },
+    { provide: APP_GUARD, useClass: PermissionsGuard },
   ],
 })
 export class AppModule {}
