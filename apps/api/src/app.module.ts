@@ -5,6 +5,8 @@ import { ClsModule } from 'nestjs-cls';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { requestIdFrom } from './common/request-id';
 import { ENV, loadEnv } from './config/env';
+import { AuditModule } from './modules/audit/audit.module';
+import { EventsModule } from './modules/events/events.module';
 import { HealthController } from './modules/health/health.controller';
 import { PrismaModule } from './prisma/prisma.module';
 
@@ -23,6 +25,8 @@ import { PrismaModule } from './prisma/prisma.module';
       },
     }),
     PrismaModule,
+    EventsModule,
+    AuditModule,
   ],
   controllers: [HealthController],
   providers: [
