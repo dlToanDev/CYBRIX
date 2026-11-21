@@ -5,5 +5,9 @@
   "description": "Enums, event types, permissions, rule thresholds and JSON schemas shared by API, web, scripts and Python services",
   "main": "src/index.js",
   "types": "src/index.d.ts",
-  "files": ["*.json", "schemas", "src"]
+  "files": [
+    "*.json",
+    "schemas",
+    "src"
+  ]
 }

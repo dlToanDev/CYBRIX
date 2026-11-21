@@ -4,9 +4,28 @@
   "title": "AnomalyCandidate",
   "type": "object",
   "additionalProperties": false,
-  "required": ["rule_id", "rule_version", "group_key", "window_start", "window_end", "source_event_ids", "severity", "summary", "producer"],
+  "required": [
+    "rule_id",
+    "rule_version",
+    "group_key",
+    "window_start",
+    "window_end",
+    "source_event_ids",
+    "severity",
+    "summary",
+    "producer"
+  ],
   "properties": {
-    "rule_id": { "enum": ["failed_login_burst", "access_denied_burst", "off_hours_sensitive_change", "seat_session_mismatch", "refund_repeat", "isolation_forest"] },
+    "rule_id": {
+      "enum": [
+        "failed_login_burst",
+        "access_denied_burst",
+        "off_hours_sensitive_change",
+        "seat_session_mismatch",
+        "refund_repeat",
+        "isolation_forest"
+      ]
+    },
     "rule_version": { "type": "string" },
     "group_key": { "type": "string", "maxLength": 200 },
     "window_start": { "type": "string", "format": "date-time" },

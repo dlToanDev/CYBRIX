@@ -31,9 +31,19 @@
   "roles": {
     "ADMIN": "*",
     "STAFF": [
-      "zones.read", "stations.read", "pricing.read", "seats.read", "sessions.read",
-      "stations.maintenance", "sessions.operate", "customers.read", "customers.manage",
-      "wallet.topup", "payments.confirm", "transactions.read.any", "alerts.operational.manage",
+      "zones.read",
+      "stations.read",
+      "pricing.read",
+      "seats.read",
+      "sessions.read",
+      "stations.maintenance",
+      "sessions.operate",
+      "customers.read",
+      "customers.manage",
+      "wallet.topup",
+      "payments.confirm",
+      "transactions.read.any",
+      "alerts.operational.manage",
       "self.read"
     ],
     "CUSTOMER": ["self.read"]

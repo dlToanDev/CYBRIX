@@ -4,7 +4,16 @@
   "title": "SeatObservation",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "event_id", "camera_id", "seat_id", "occupancy", "confidence", "observed_at", "source"],
+  "required": [
+    "schema_version",
+    "event_id",
+    "camera_id",
+    "seat_id",
+    "occupancy",
+    "confidence",
+    "observed_at",
+    "source"
+  ],
   "properties": {
     "schema_version": { "const": "1.0" },
     "event_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$" },
@@ -16,6 +25,15 @@
     "source": { "enum": ["CAMERA", "VIDEO_DEMO", "SIMULATED"] }
   },
   "examples": [
-    { "schema_version": "1.0", "event_id": "demo-seat-obs-0001", "camera_id": "cam-a", "seat_id": "S-08", "occupancy": "OCCUPIED", "confidence": 0.93, "observed_at": "2026-11-22T03:00:00Z", "source": "VIDEO_DEMO" }
+    {
+      "schema_version": "1.0",
+      "event_id": "demo-seat-obs-0001",
+      "camera_id": "cam-a",
+      "seat_id": "S-08",
+      "occupancy": "OCCUPIED",
+      "confidence": 0.93,
+      "observed_at": "2026-11-22T03:00:00Z",
+      "source": "VIDEO_DEMO"
+    }
   ]
 }
