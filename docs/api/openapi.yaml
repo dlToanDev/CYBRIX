@@ -174,6 +174,26 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
+  /users/{id}:
+    patch:
+      tags: [users]
+      operationId: updateUser
+      summary: Sửa email tài khoản (UC-A04)
+      x-permission: users.manage
+      parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { email: { type: string, format: email, maxLength: 120 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
   /users/{id}/role:
     patch:
       tags: [users]
@@ -314,6 +334,25 @@ paths:
               schema: { $ref: '#/components/schemas/Zone' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /zones/{id}:
+    patch:
+      tags: [operations]
+      operationId: updateZone
+      summary: Đổi tên khu (UC-B01)
+      x-permission: zones.manage
+      parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/CsrfToken' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [name], properties: { name: { type: string, minLength: 1, maxLength: 80 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Zone' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /stations:
     get:
       tags: [operations]
@@ -624,6 +663,41 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
+  /payments:
+    get:
+      tags: [operations]
+      operationId: listPayments
+      summary: Danh sách khoản thanh toán (lọc trạng thái, ví dụ PENDING)
+      x-permission: sessions.read
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [PENDING, CONFIRMED, FAILED, REFUNDED] } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Limit' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Payment' } }
+                  total: { type: integer }
+                  page: { type: integer }
+  /payments/{id}:
+    get:
+      tags: [operations]
+      operationId: getPayment
+      summary: Chi tiết khoản thanh toán
+      x-permission: sessions.read
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Payment' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /payments/{id}/confirm:
     post:
       tags: [operations]
@@ -948,6 +1022,21 @@ paths:
                     occupancy: { $ref: '#/components/schemas/SeatOccupancy' }
                     confidence: { type: number }
                     lastObservedAt: { type: [string, 'null'], format: date-time }
+  /internal/ping:
+    post:
+      tags: [internal]
+      operationId: internalPing
+      summary: Kiểm tra service token (SEC-06)
+      x-scope: health:read
+      security: [{ serviceToken: [] }]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, properties: { ok: { type: boolean } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /internal/seat-observations:
     post:
       tags: [vision]

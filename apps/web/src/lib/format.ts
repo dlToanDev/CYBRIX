@@ -23,3 +23,10 @@ export function formatLocal(isoUtc: string | null | undefined): string {
   const p = Object.fromEntries(dateParts.formatToParts(new Date(isoUtc)).map((x) => [x.type, x.value]));
   return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`;
 }
+
+/** 5400 → "1 giờ 30 phút"; < 1 giờ → "N phút". */
+export function formatDuration(seconds: number): string {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  return h > 0 ? `${h} giờ ${m} phút` : `${m} phút`;
+}

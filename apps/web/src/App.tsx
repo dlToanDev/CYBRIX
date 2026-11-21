@@ -7,6 +7,11 @@ import { ChangePasswordPage } from './pages/account/ChangePasswordPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
 import { LoginPage } from './pages/login/LoginPage';
 import { UsersPage } from './pages/users/UsersPage';
+import { CustomersPage } from './pages/customers/CustomersPage';
+import { FloorPage } from './pages/floor/FloorPage';
+import { PricingPage } from './pages/pricing/PricingPage';
+import { SessionsPage } from './pages/sessions/SessionsPage';
+import { StationsPage } from './pages/stations/StationsPage';
 
 const Forbidden = <NotFoundPage title="Bạn không có quyền xem trang này" />;
 const guard = (code: string, el: ReactNode) => (
@@ -28,6 +33,11 @@ export function App() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="users" element={guard('users.read', <UsersPage />)} />
+        <Route path="floor" element={guard('stations.read', <FloorPage />)} />
+        <Route path="sessions" element={guard('sessions.read', <SessionsPage />)} />
+        <Route path="customers" element={guard('customers.read', <CustomersPage />)} />
+        <Route path="stations" element={guard('stations.read', <StationsPage />)} />
+        <Route path="pricing" element={guard('pricing.read', <PricingPage />)} />
         <Route path="account" element={<ChangePasswordPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

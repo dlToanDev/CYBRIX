@@ -10,14 +10,14 @@ export const ADMIN_USER: CurrentUser = {
   role: 'ADMIN',
   permissions: [
     'users.read', 'users.manage', 'roles.manage', 'stations.read', 'sessions.read', 'customers.read',
-    'pricing.read', 'pricing.manage', 'events.read', 'analytics.read', 'cameras.manage', 'automation.read',
+    'pricing.read', 'pricing.manage', 'zones.read', 'zones.manage', 'stations.manage', 'stations.maintenance', 'sessions.operate', 'customers.manage', 'wallet.topup', 'payments.confirm', 'events.read', 'analytics.read', 'cameras.manage', 'automation.read',
   ],
 };
 export const STAFF_USER: CurrentUser = {
   id: 'u-staff',
   username: 'staff1',
   role: 'STAFF',
-  permissions: ['stations.read', 'sessions.read', 'customers.read', 'pricing.read', 'sessions.operate'],
+  permissions: ['zones.read', 'stations.read', 'stations.maintenance', 'sessions.read', 'sessions.operate', 'customers.read', 'customers.manage', 'pricing.read', 'wallet.topup', 'payments.confirm', 'transactions.read.any', 'self.read'],
 };
 
 export function renderWithProviders(ui: ReactElement, opts: { user?: CurrentUser | null; route?: string; auth?: Partial<AuthState> } = {}) {
