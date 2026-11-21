@@ -29,7 +29,8 @@ describe('Operations schema & seed (e2e)', () => {
 
   it('seed: 2 zone, 24 máy (STD PC-01→20, VIP PC-21→24), 24 ghế gán 1-1', async () => {
     const zones = await prisma.zone.findMany({ where: { code: { in: ['STD', 'VIP'] } }, include: { stations: true } });
-    const byCode = Object.fromEntries(zones.map((z) => [z.code, z.stations.map((s) => s.code).sort()]));
+    const seeded = /^PC-(0[1-9]|1\d|2[0-4])$/; // suite khác có thể tạo thêm máy
+    const byCode = Object.fromEntries(zones.map((z) => [z.code, z.stations.map((s) => s.code).filter((c) => seeded.test(c)).sort()]));
     expect(byCode.STD).toHaveLength(20);
     expect(byCode.STD[0]).toBe('PC-01');
     expect(byCode.VIP).toEqual(['PC-21', 'PC-22', 'PC-23', 'PC-24']);
@@ -57,7 +58,8 @@ describe('Operations schema & seed (e2e)', () => {
 
   it('seed chạy lại không tạo trùng', async () => {
     await runSeed(prisma, TEST_SEED);
-    expect(await prisma.station.count({ where: { code: { startsWith: 'PC-' } } })).toBe(24);
+    const codes = Array.from({ length: 24 }, (_, i) => `PC-${String(i + 1).padStart(2, '0')}`);
+    expect(await prisma.station.count({ where: { code: { in: codes } } })).toBe(24);
     expect(await prisma.customer.count({ where: { displayName: { startsWith: 'Khách demo ' } } })).toBe(20);
     expect(await prisma.pricingRule.count({ where: { zone: { code: 'STD' } } })).toBe(1);
   });
