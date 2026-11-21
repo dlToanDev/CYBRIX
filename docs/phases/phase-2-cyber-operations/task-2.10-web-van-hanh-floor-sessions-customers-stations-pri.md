@@ -1,6 +1,6 @@
 # Task 2.10 — Web vận hành — Floor, Sessions, Customers, Stations, Pricing, Dashboard (UC-B04, B05, B07, B08, C01–C03, B01–B03, B06, B10)
 
-**Phase:** [PHASE 2 — Cyber Operations MVP](README.md) · **Trạng thái:** `TODO` · **Phụ thuộc:** 2.2 → 2.9
+**Phase:** [PHASE 2 — Cyber Operations MVP](README.md) · **Trạng thái:** `DONE` · **Phụ thuộc:** 2.2 → 2.9
 
 > Trước khi làm: đọc [Global Constraints + hợp đồng dùng chung](../../implementation-plan.md) và spec `CYBERGUARD_MASTER_SPEC.md`. Làm đúng thứ tự Step; mỗi Step xong thì tick `[x]`.
 
