@@ -7,11 +7,14 @@ import { CsrfGuard } from './common/guards/csrf.guard';
 import { PermissionsGuard } from './common/guards/permissions.guard';
 import { InternalPingController } from './modules/health/internal-ping.controller';
 import { PricingModule } from './modules/pricing/pricing.module';
+import { ClockModule } from './common/clock';
+import { FaultInjectorModule } from './common/testing/fault-injector';
 import { IdempotencyModule } from './common/util/idempotency.module';
 import { CustomersModule } from './modules/customers/customers.module';
 import { WalletModule } from './modules/wallet/wallet.module';
 import { SessionsModule } from './modules/sessions/sessions.module';
 import { StreamModule } from './modules/stream/stream.module';
+import { FloorModule } from './modules/floor/floor.module';
 import { StationsModule } from './modules/stations/stations.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
@@ -45,11 +48,14 @@ import { PrismaModule } from './prisma/prisma.module';
     UsersModule,
     StationsModule,
     PricingModule,
+    ClockModule,
+    FaultInjectorModule,
     IdempotencyModule,
     WalletModule,
     CustomersModule,
     StreamModule,
     SessionsModule,
+    FloorModule,
   ],
   controllers: [HealthController, InternalPingController],
   providers: [

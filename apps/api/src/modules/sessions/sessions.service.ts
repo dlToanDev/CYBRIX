@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { Clock } from '../../common/clock';
 import { Errors } from '../../common/errors';
 import { isUniqueViolation } from '../../common/prisma-errors';
 import { IdempotencyService, IdempotentResult } from '../../common/util/idempotency';
@@ -20,6 +21,7 @@ export class SessionsService {
     protected readonly audit: AuditService,
     protected readonly stream: StreamService,
     protected readonly idem: IdempotencyService,
+    protected readonly clock: Clock,
   ) {}
 
   /** UC-B07: mở phiên. Khóa dòng station (FOR UPDATE) + partial unique index chặn 2 phiên mở trên 1 máy. */
@@ -34,7 +36,7 @@ export class SessionsService {
         throw Errors.notFound('Không tìm thấy khách hàng');
       }
       if (await tx.gamingSession.count({ where: { stationId: dto.stationId, status: { in: ['ACTIVE', 'PAUSED'] } } })) throw busy();
-      const now = new Date();
+      const now = this.clock.now();
       const rate = await this.pricing.getEffectiveRate(st.zone_id, now, tx);
       const s = await tx.gamingSession.create({
         data: {

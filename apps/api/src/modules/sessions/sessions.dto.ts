@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsDate, IsIn, IsInt, IsOptional, IsUUID, Max, Min, ValidateIf } from 'class-validator';
+import { IsBoolean, IsDate, IsIn, IsInt, IsOptional, IsUUID, Max, Min, ValidateIf } from 'class-validator';
 
 export class StartSessionDto {
   @IsUUID() stationId!: string;
@@ -14,4 +14,9 @@ export class ListSessionsDto {
   @IsOptional() @Type(() => Date) @IsDate() to?: Date;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit = 20;
+}
+
+export class EndSessionDto {
+  @IsIn(['WALLET', 'CASH', 'DEFERRED']) paymentMethod!: 'WALLET' | 'CASH' | 'DEFERRED';
+  @IsOptional() @IsBoolean() cashReceivedConfirmed?: boolean;
 }
