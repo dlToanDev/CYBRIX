@@ -1,6 +1,6 @@
 # Task 1.6 — RBAC, service tokens, quản lý tài khoản (UC-A04, A05, A06)
 
-**Phase:** [PHASE 1 — Foundation & Web Security](README.md) · **Trạng thái:** `TODO` · **Phụ thuộc:** 1.5
+**Phase:** [PHASE 1 — Foundation & Web Security](README.md) · **Trạng thái:** `DONE` · **Phụ thuộc:** 1.5
 
 > Trước khi làm: đọc [Global Constraints + hợp đồng dùng chung](../../implementation-plan.md) và spec `CYBERGUARD_MASTER_SPEC.md`. Làm đúng thứ tự Step; mỗi Step xong thì tick `[x]`.
 

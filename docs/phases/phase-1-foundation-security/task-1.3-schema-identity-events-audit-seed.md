@@ -1,6 +1,6 @@
 # Task 1.3 — Schema identity + events/audit + seed
 
-**Phase:** [PHASE 1 — Foundation & Web Security](README.md) · **Trạng thái:** `TODO` · **Phụ thuộc:** 1.2
+**Phase:** [PHASE 1 — Foundation & Web Security](README.md) · **Trạng thái:** `DONE` · **Phụ thuộc:** 1.2
 
 > Trước khi làm: đọc [Global Constraints + hợp đồng dùng chung](../../implementation-plan.md) và spec `CYBERGUARD_MASTER_SPEC.md`. Làm đúng thứ tự Step; mỗi Step xong thì tick `[x]`.
 

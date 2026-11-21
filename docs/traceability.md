@@ -4,13 +4,13 @@ Cập nhật mỗi khi một task xong. Cột **Trạng thái** theo `docs/phase
 
 | UC | UI | API | DB | Service / Test | Học phần | Trạng thái |
 |---|---|---|---|---|---|---|
-| UC-A01 | `/login` | `POST /auth/login` | users, auth_sessions, system_events | AuthService · `auth.e2e-spec` | Web | TODO |
-| UC-A02 | user menu | `POST /auth/logout` | auth_sessions | AuthService · `auth.e2e-spec` | Web | TODO |
-| UC-A03 | `/change-password` | `POST /auth/change-password` | users, auth_sessions | AuthService · `auth.e2e-spec` | Web | TODO |
-| UC-A04 | `/users` | `GET/POST /users` | users | UsersService · `users.e2e-spec` | Web | TODO |
-| UC-A05 | `/users` | `PATCH /users/:id/role`, `GET /roles` | roles, permissions, role_permissions | UsersService · `users.e2e-spec` (TC-13) | Web | TODO |
-| UC-A06 | `/users` | `POST /users/:id/lock`, `/unlock` | users, auth_sessions | UsersService · `users.e2e-spec` | Web | TODO |
-| UC-A07 | `/security` (log) | `GET /events` | audit_logs, system_events | AuditService, EventsService · `db-constraints`, `events.e2e-spec` | Web | TODO |
+| UC-A01 | `/login` | `POST /auth/login` | users, auth_sessions, system_events | AuthService · `auth.e2e-spec` | Web | DONE |
+| UC-A02 | user menu | `POST /auth/logout` | auth_sessions | AuthService · `auth.e2e-spec` | Web | DONE |
+| UC-A03 | `/account` | `POST /auth/change-password` | users, auth_sessions | AuthService · `auth.e2e-spec` | Web | DONE |
+| UC-A04 | `/users` | `GET/POST /users` | users | UsersService · `users.e2e-spec` | Web | DONE |
+| UC-A05 | `/users` | `PATCH /users/:id/role`, `GET /roles` | roles, permissions, role_permissions | UsersService · `users.e2e-spec` (TC-13) | Web | DONE |
+| UC-A06 | `/users` | `POST /users/:id/lock`, `/unlock` | users, auth_sessions | UsersService · `users.e2e-spec` | Web | DONE |
+| UC-A07 | `/security` (log) | `GET /events` | audit_logs, system_events | AuditService, EventsService · `db-constraints`, `events.e2e-spec` | Web | DONE |
 | UC-B01 | `/stations` | `GET/POST /zones` | zones | ZonesService · `stations.e2e-spec` | Web | TODO |
 | UC-B02 | `/stations` | `GET/POST/PATCH /stations` | stations | StationsService · `stations.e2e-spec` | Web | TODO |
 | UC-B03 | `/stations` | `PUT /stations/:id/seat` | seats | StationsService · `stations.e2e-spec` | Web | TODO |
