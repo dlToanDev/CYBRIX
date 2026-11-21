@@ -85,6 +85,8 @@ export interface Payment {
   amountVnd: number;
   confirmedAt: string | null;
   createdAt: string;
+  stationCode?: string | null;
+  customerName?: string | null;
 }
 export interface SettlementPreview {
   sessionId: string;

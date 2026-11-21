@@ -3,7 +3,6 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { sha256 } from '../crypto';
 import { Errors } from '../errors';
-import { isUniqueViolation } from '../prisma-errors';
 import { stableStringify } from './stable-json';
 
 export const IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9_.:-]{8,128}$/;
@@ -53,10 +52,10 @@ export class IdempotencyService {
         return { ...result, replayed: false };
       });
     } catch (e) {
-      if (isUniqueViolation(e)) {
-        const again = await this.replay<T>(scope, key, requestHash);
-        if (again) return again;
-      }
+      // Bên thua race cùng key có thể lỗi ở unique violation HOẶC ở kiểm tra nghiệp vụ (vd. STATION_BUSY vì bên thắng
+      // đã tạo xong). Nếu bản ghi idempotency đã có → phát lại kết quả của bên thắng.
+      const again = await this.replay<T>(scope, key, requestHash);
+      if (again) return again;
       throw e;
     }
   }

@@ -46,6 +46,11 @@ export function EndSessionDialog({ sessionId, stationCode, hasCustomer, onClose 
     const s = end.data;
     return (
       <Dialog title={`Đã kết thúc phiên ${stationCode}`} onClose={onClose}>
+        {method === 'WALLET' && s.payment?.method === 'DEFERRED' && (
+          <p role="alert" className="mb-3 rounded bg-amber-50 p-2 text-sm text-amber-900">
+            Ví không đủ tiền — đã ghi nợ {formatVnd(s.amountDueVnd ?? s.totalAmountVnd)}. Thu tiền mặt ở mục "Khoản chờ thanh toán" (Phiên chơi).
+          </p>
+        )}
         <dl className="space-y-1 text-sm">
           <Row label="Thời lượng" value={formatDuration(s.activeSeconds)} />
           <Row label="Tổng tiền" value={formatVnd(s.totalAmountVnd)} />

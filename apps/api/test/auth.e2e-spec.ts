@@ -144,4 +144,13 @@ describe('Authentication (e2e)', () => {
     const res = await http().post('/api/v1/auth/login').send(ADMIN).expect(200);
     expect(JSON.stringify(res.body)).not.toMatch(/argon2|passwordHash|password_hash/);
   });
+
+  it('Review F1: 10 lần sai song song vẫn khóa tài khoản (bộ đếm atomic)', async () => {
+    await Promise.all(
+      Array.from({ length: 10 }, () => http().post('/api/v1/auth/login').send({ username: 'staff2', password: 'wrong-password' })),
+    );
+    const u = await prisma.user.findUniqueOrThrow({ where: { username: 'staff2' } });
+    expect(u.lockedUntil).not.toBeNull();
+    await http().post('/api/v1/auth/login').send({ username: 'staff2', password: TEST_SEED.SEED_STAFF_PASSWORD }).expect(401);
+  });
 });

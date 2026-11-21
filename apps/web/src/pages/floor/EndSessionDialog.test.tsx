@@ -72,4 +72,18 @@ describe('EndSessionDialog', () => {
     await waitFor(() => expect(screen.getByText(/Chờ thanh toán/)).toBeInTheDocument());
     expect(screen.getByText('Còn nợ').closest('div')).toHaveTextContent('Còn nợ15.000 ₫');
   });
+
+  it('Review F3: chọn Ví nhưng ví không đủ → báo rõ "Ví không đủ" và số tiền đã ghi nợ', async () => {
+    stubFetch({
+      'GET /api/v1/gaming-sessions/g1/preview-settlement': () => ({ status: 200, body: { ...PREVIEW, walletBalanceVnd: 5000 } }),
+      'POST /api/v1/gaming-sessions/g1/end': () => ({
+        status: 200,
+        body: { ...SETTLEMENT, paymentStatus: 'PENDING', amountDueVnd: 15000, walletBalanceVnd: 5000, payment: { id: 'p1', method: 'DEFERRED', status: 'PENDING', amountVnd: 15000 } },
+      }),
+    });
+    renderWithProviders(<EndSessionDialog sessionId="g1" stationCode="PC-08" hasCustomer onClose={() => undefined} />);
+    await screen.findByText('15.000 ₫');
+    await userEvent.click(screen.getByRole('button', { name: 'Xác nhận' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Ví không đủ tiền — đã ghi nợ 15.000 ₫');
+  });
 });

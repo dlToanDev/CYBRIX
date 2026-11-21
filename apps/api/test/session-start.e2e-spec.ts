@@ -108,4 +108,12 @@ describe('Start gaming session (e2e)', () => {
     expect(one.body).toMatchObject({ id: created.body.id, status: 'ACTIVE', totalAmountVnd: null });
     await http().get('/api/v1/gaming-sessions?status=RUNNING').set('Cookie', staff1.cookies).expect(422);
   });
+
+  it('Review F4: 2 request song song cùng Idempotency-Key → cả hai 201 cùng phiên (replay, không 409)', async () => {
+    const s = await station('PC-19');
+    const k = `start-par-${Date.now()}`;
+    const [a, b] = await Promise.all([start(staff1, { stationId: s.id, customerId: null }, k), start(staff1, { stationId: s.id, customerId: null }, k)]);
+    expect([a.status, b.status]).toEqual([201, 201]);
+    expect(a.body.id).toBe(b.body.id);
+  });
 });

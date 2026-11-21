@@ -70,6 +70,8 @@ export function SessionsPage() {
             rows={pending.data.items}
             rowKey={(p) => p.id}
             columns={[
+              { header: 'Máy', cell: (p) => p.stationCode ?? '—' },
+              { header: 'Khách', cell: (p) => p.customerName ?? 'Khách vãng lai' },
               { header: 'Tạo lúc', cell: (p) => formatLocal(p.createdAt) },
               { header: 'Số tiền', cell: (p) => <MoneyText vnd={p.amountVnd} /> },
               {
@@ -106,6 +108,9 @@ function ConfirmPaymentDialog({ payment, onClose }: { payment: Payment; onClose:
   });
   return (
     <Dialog title="Xác nhận thu tiền mặt" onClose={onClose}>
+      <p className="mb-1 text-sm font-medium">
+        {payment.stationCode ?? '—'} · {payment.customerName ?? 'Khách vãng lai'}
+      </p>
       <p className="mb-3 text-sm">
         Số tiền: <MoneyText vnd={payment.amountVnd} />
       </p>

@@ -18,10 +18,20 @@ export class PaymentsService {
   async list(q: ListPaymentsDto) {
     const where = { status: q.status };
     const [rows, total] = await Promise.all([
-      this.prisma.payment.findMany({ where, orderBy: [{ createdAt: 'desc' }, { id: 'asc' }], skip: (q.page - 1) * q.limit, take: q.limit }),
+      this.prisma.payment.findMany({
+        where,
+        include: { session: { select: { station: { select: { code: true } } } }, customer: { select: { displayName: true } } },
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        skip: (q.page - 1) * q.limit,
+        take: q.limit,
+      }),
       this.prisma.payment.count({ where }),
     ]);
-    return { items: rows.map(toPaymentDto), total, page: q.page };
+    return {
+      items: rows.map((p) => ({ ...toPaymentDto(p), stationCode: p.session?.station.code ?? null, customerName: p.customer?.displayName ?? null })),
+      total,
+      page: q.page,
+    };
   }
 
   async get(id: string): Promise<PaymentDto> {

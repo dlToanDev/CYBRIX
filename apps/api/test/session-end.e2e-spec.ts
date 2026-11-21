@@ -214,4 +214,13 @@ describe('End gaming session & payments (e2e)', () => {
     const list = await http().get('/api/v1/payments?status=PENDING').set('Cookie', staff.cookies).expect(200);
     expect(list.body.items.some((x: { sessionId: string }) => x.sessionId === id)).toBe(true);
   });
+
+  it('Review F3: GET /payments trả stationCode + customerName để nhân viên phân biệt khoản nợ', async () => {
+    const c = await freshCustomer(prisma, 'Khách nợ');
+    const id = await openFor((await station('PC-16')).id, c.id, 3600);
+    const ended = await end(id, { paymentMethod: 'DEFERRED' }).expect(200);
+    const list = await http().get('/api/v1/payments?status=PENDING').set('Cookie', staff.cookies).expect(200);
+    const row = list.body.items.find((x: { id: string }) => x.id === ended.body.payment.id);
+    expect(row).toMatchObject({ stationCode: 'PC-16', customerName: c.displayName, sessionId: id });
+  });
 });

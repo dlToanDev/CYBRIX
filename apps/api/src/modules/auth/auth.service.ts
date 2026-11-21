@@ -36,7 +36,7 @@ export class AuthService {
 
     if (!user || locked || !valid) {
       const reason = !user ? 'UNKNOWN_USER' : locked ? 'LOCKED' : 'BAD_CREDENTIALS';
-      if (user && !locked) await this.registerFailure(user.id, user.failedLoginCount);
+      if (user && !locked) await this.registerFailure(user.id);
       await this.events.record({
         eventType: 'AUTH_LOGIN_FAILED',
         actorId: user?.id ?? null,
@@ -60,15 +60,16 @@ export class AuthService {
     return { user: dto, token, csrfToken };
   }
 
-  private async registerFailure(userId: string, current: number): Promise<void> {
-    const count = current + 1;
-    const lock = count >= this.env.LOGIN_MAX_FAILED_ATTEMPTS;
-    await this.prisma.user.update({
-      where: { id: userId },
-      data: lock
-        ? { failedLoginCount: 0, lockedUntil: new Date(Date.now() + this.env.LOGIN_LOCK_MINUTES * 60_000) }
-        : { failedLoginCount: count },
-    });
+  /** Tăng bộ đếm sai bằng một câu SQL atomic (không đọc-rồi-ghi) → request song song đều được tính. */
+  private async registerFailure(userId: string): Promise<void> {
+    const [row] = await this.prisma.$queryRaw<{ failed_login_count: number }[]>`
+      UPDATE users SET failed_login_count = failed_login_count + 1 WHERE id = ${userId}::uuid RETURNING failed_login_count`;
+    if (row && row.failed_login_count >= this.env.LOGIN_MAX_FAILED_ATTEMPTS) {
+      await this.prisma.user.update({
+        where: { id: userId },
+        data: { failedLoginCount: 0, lockedUntil: new Date(Date.now() + this.env.LOGIN_LOCK_MINUTES * 60_000) },
+      });
+    }
   }
 
   async logout(sessionId: string, userId: string): Promise<void> {

@@ -58,3 +58,16 @@ p50 **4,1 ms** · p95 **5,0 ms** · max 7,1 ms (`tmp/perf-floor-plan.json`). Rea
 ## Tồn đọng
 - Tạm dừng/tiếp tục phiên chưa có endpoint (billing đã hỗ trợ `pausedAt`); hủy phiên ở Backlog P1.
 - Trạng thái ghế trên Floor luôn `UNKNOWN` cho tới Phase 3 (Vision).
+
+## Review toàn branch (reviewer độc lập, model Opus)
+Kết luận: **sẵn sàng merge sau khi sửa** — 0 Critical, 4 Important (đã sửa, mỗi lỗi có test đỏ → xanh):
+
+| # | Lỗi | Sửa | Test |
+|---|---|---|---|
+| F1 | Đếm đăng nhập sai không atomic → đoán song song né khóa tài khoản | `UPDATE … SET failed_login_count = failed_login_count + 1 RETURNING` | `auth.e2e-spec` "10 lần sai song song vẫn khóa" |
+| F2 | Cursor `/events` có thể bỏ sót event của transaction commit muộn | Consumer service chỉ nhận event cũ hơn 10 s (timeout tx 5 s) | `rbac.e2e-spec` "Review F2" |
+| F3 | Danh sách nợ không phân biệt được; ví thiếu tiền bị ghi nợ âm thầm | `GET /payments` trả `stationCode`, `customerName`; UI hiện máy/khách + cảnh báo "Ví không đủ tiền — đã ghi nợ" | `session-end.e2e-spec`, `SessionsPage.test`, `EndSessionDialog.test` |
+| F4 | 2 request mở phiên song song cùng key → 409 thay vì replay | `withIdempotency` kiểm tra lại bản ghi khi có lỗi | `session-start.e2e-spec` "Review F4" |
+
+Sau sửa: API e2e **167/167**, API unit 17/17, Web unit **41/41**, Playwright 6/6, lint + build OK.
+12 mục Minor ghi trong ledger để xử lý ở phase sau.

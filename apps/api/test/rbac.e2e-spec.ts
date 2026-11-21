@@ -82,4 +82,20 @@ describe('RBAC & service tokens (e2e)', () => {
   it('service token không gọi được route dành cho người dùng', async () => {
     await http().get('/api/v1/users').set('Authorization', `Bearer ${TEST_SEED.SEED_WORKER_TOKEN}`).expect(403);
   });
+
+  it('Review F2: consumer service chỉ nhận event đã "lắng" (cũ hơn horizon) để cursor không bỏ sót tx commit muộn', async () => {
+    const auth = `Bearer ${TEST_SEED.SEED_WORKER_TOKEN}`;
+    const fresh = await prisma.systemEvent.create({
+      data: { eventId: `evt_fresh_${Date.now()}`, eventType: 'AUTH_LOGOUT', severity: 'INFO', source: 'API', actorType: 'SYSTEM', occurredAt: new Date(), metadata: {} },
+    });
+    const old = await prisma.systemEvent.create({
+      data: { eventId: `evt_old_${Date.now()}`, eventType: 'AUTH_LOGOUT', severity: 'INFO', source: 'API', actorType: 'SYSTEM', occurredAt: new Date(Date.now() - 60_000), metadata: {} },
+    });
+    const svc = await http().get('/api/v1/events?eventType=AUTH_LOGOUT&limit=500').set('Authorization', auth).expect(200);
+    const svcIds = svc.body.items.map((e: { eventId: string }) => e.eventId);
+    expect(svcIds).toContain(old.eventId);
+    expect(svcIds).not.toContain(fresh.eventId);
+    const adm = await http().get(`/api/v1/events?eventType=AUTH_LOGOUT&limit=500&from=${new Date(Date.now() - 5000).toISOString()}`).set('Cookie', admin.cookies).expect(200);
+    expect(adm.body.items.map((e: { eventId: string }) => e.eventId)).toContain(fresh.eventId);
+  });
 });
