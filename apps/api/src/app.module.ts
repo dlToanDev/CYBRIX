@@ -6,6 +6,7 @@ import { AuthenticationGuard } from './common/guards/authentication.guard';
 import { CsrfGuard } from './common/guards/csrf.guard';
 import { PermissionsGuard } from './common/guards/permissions.guard';
 import { InternalPingController } from './modules/health/internal-ping.controller';
+import { PricingModule } from './modules/pricing/pricing.module';
 import { StationsModule } from './modules/stations/stations.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
@@ -38,6 +39,7 @@ import { PrismaModule } from './prisma/prisma.module';
     AuthModule,
     UsersModule,
     StationsModule,
+    PricingModule,
   ],
   controllers: [HealthController, InternalPingController],
   providers: [
