@@ -19,6 +19,7 @@ const EnvSchema = z.object({
   LOGIN_LOCK_MINUTES: z.coerce.number().int().positive().default(15),
   ENFORCE_HTTPS: bool,
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+  PUBLIC_BASE_URL: z.string().url().startsWith('https://').optional(),
   SEAT_MISMATCH_THRESHOLD_SECONDS: z.coerce.number().int().positive().default(180),
   CAMERA_STALE_SECONDS: z.coerce.number().int().positive().default(30),
 });
