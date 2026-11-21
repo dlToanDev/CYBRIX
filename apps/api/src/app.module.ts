@@ -7,6 +7,9 @@ import { CsrfGuard } from './common/guards/csrf.guard';
 import { PermissionsGuard } from './common/guards/permissions.guard';
 import { InternalPingController } from './modules/health/internal-ping.controller';
 import { PricingModule } from './modules/pricing/pricing.module';
+import { IdempotencyModule } from './common/util/idempotency.module';
+import { CustomersModule } from './modules/customers/customers.module';
+import { WalletModule } from './modules/wallet/wallet.module';
 import { StationsModule } from './modules/stations/stations.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
@@ -40,6 +43,9 @@ import { PrismaModule } from './prisma/prisma.module';
     UsersModule,
     StationsModule,
     PricingModule,
+    IdempotencyModule,
+    WalletModule,
+    CustomersModule,
   ],
   controllers: [HealthController, InternalPingController],
   providers: [
