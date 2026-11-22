@@ -1,0 +1,57 @@
+[
+  {
+    "rule_id": "failed_login_burst",
+    "rule_version": "1.0.0",
+    "group_key": "demo-user|192.0.2.10",
+    "window_start": "2026-11-21T03:00:00.000Z",
+    "window_end": "2026-11-21T03:04:00.000Z",
+    "source_event_ids": ["demo-login-1", "demo-login-2", "demo-login-3", "demo-login-4", "demo-login-5"],
+    "score": 1,
+    "severity": "HIGH",
+    "summary": "[SIMULATED] failed_login_burst: 5 event(s); cần kiểm tra"
+  },
+  {
+    "rule_id": "access_denied_burst",
+    "rule_version": "1.0.0",
+    "group_key": "demo-user",
+    "window_start": "2026-11-21T03:10:00.000Z",
+    "window_end": "2026-11-21T03:10:40.000Z",
+    "source_event_ids": ["demo-denied-1", "demo-denied-2", "demo-denied-3"],
+    "score": 1,
+    "severity": "MEDIUM",
+    "summary": "[SIMULATED] access_denied_burst: 3 event(s); cần kiểm tra"
+  },
+  {
+    "rule_id": "off_hours_sensitive_change",
+    "rule_version": "1.0.0",
+    "group_key": "demo-user",
+    "window_start": "2026-11-21T16:30:00.000Z",
+    "window_end": "2026-11-21T16:30:00.000Z",
+    "source_event_ids": ["demo-price-night"],
+    "score": 1,
+    "severity": "MEDIUM",
+    "summary": "[SIMULATED] off_hours_sensitive_change: 1 event(s); cần kiểm tra"
+  },
+  {
+    "rule_id": "seat_session_mismatch",
+    "rule_version": "1.0.0",
+    "group_key": "S-08",
+    "window_start": "2026-11-21T03:30:00.000Z",
+    "window_end": "2026-11-21T03:30:00.000Z",
+    "source_event_ids": ["demo-mismatch"],
+    "score": 1,
+    "severity": "LOW",
+    "summary": "[SIMULATED] seat_session_mismatch: 1 event(s); cần kiểm tra"
+  },
+  {
+    "rule_id": "refund_repeat",
+    "rule_version": "1.0.0",
+    "group_key": "demo-user",
+    "window_start": "2026-11-21T03:20:00.000Z",
+    "window_end": "2026-11-21T03:22:00.000Z",
+    "source_event_ids": ["demo-refund-1", "demo-refund-2", "demo-refund-3"],
+    "score": 1,
+    "severity": "MEDIUM",
+    "summary": "[SIMULATED] refund_repeat: 3 event(s); cần kiểm tra"
+  }
+]

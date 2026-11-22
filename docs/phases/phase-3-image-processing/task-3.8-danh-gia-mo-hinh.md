@@ -1,6 +1,6 @@
 # Task 3.8 — Đánh giá mô hình (UC-D11)
 
-**Phase:** [PHASE 3 — Image Processing MVP (học phần Xử lý ảnh)](README.md) · **Trạng thái:** `TODO` · **Phụ thuộc:** 3.7
+**Phase:** [PHASE 3 — Image Processing MVP (học phần Xử lý ảnh)](README.md) · **Trạng thái:** `IN_PROGRESS` · **Phụ thuộc:** 3.7
 
 > Trước khi làm: đọc [Global Constraints + hợp đồng dùng chung](../../implementation-plan.md) và spec `CYBERGUARD_MASTER_SPEC.md`. Làm đúng thứ tự Step; mỗi Step xong thì tick `[x]`.
 
@@ -28,3 +28,5 @@
 - [ ] UI (nếu có): loading / empty / error / success
 - [ ] Không secret trong code/log
 - [ ] Cập nhật `docs/traceability.md` và bảng tiến độ trong `README.md` của phase
+
+**Cập nhật 2026-11-23:** Công cụ/evaluator và benchmark `SIMULATED` đã có; người dùng chưa có video thật và đã chọn chạy demo mô phỏng trước. Chưa hoàn thành Step 5/thực nghiệm YOLO thật, không công bố metric detector giả thành độ chính xác mô hình. Xem [evaluation.md](../../subjects/02-image-processing/evaluation.md).

@@ -8,7 +8,7 @@ export default tseslint.config(
     ignores: [
       '**/node_modules/**', '**/dist/**', '**/coverage/**', '**/build/**', 'tmp/**',
       'apps/api/prisma/migrations/**', '**/playwright-report/**', '**/test-results/**',
-      'services/**', 'scripts/**',
+      'services/**',
     ],
   },
   js.configs.recommended,

@@ -1,0 +1,2 @@
+export const commandNames = ['logs:collect', 'logs:process', 'seats:sync', 'rules:detect', 'report:daily', 'health:check', 'db:backup', 'alerts:send', 'jobs:retry', 'scheduler:start', 'jobs:history'];
+export const scriptCommands = { 'collect-logs': 'logs:collect', 'process-logs': 'logs:process', 'sync-seats': 'seats:sync', 'detect-rules': 'rules:detect', 'generate-report': 'report:daily', 'check-status': 'health:check', 'health-check': 'health:check', 'daily-report': 'report:daily', 'backup-database': 'db:backup', 'send-alerts': 'alerts:send', 'retry-jobs': 'jobs:retry' };

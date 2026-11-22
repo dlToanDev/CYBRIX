@@ -1,0 +1,301 @@
+TAP version 13
+# Subtest: strict flags, required arguments, boolean defaults and help
+ok 1 - strict flags, required arguments, boolean defaults and help
+  ---
+  duration_ms: 2.377678
+  type: 'test'
+  ...
+# Subtest: redacts recursive sensitive keys, serialized JSON, Bearer, credential URIs and env values
+ok 2 - redacts recursive sensitive keys, serialized JSON, Bearer, credential URIs and env values
+  ---
+  duration_ms: 3.656845
+  type: 'test'
+  ...
+# Subtest: HTTP 503,503,200 retry; 400 never retries; Retry-After respected and bounded
+ok 3 - HTTP 503,503,200 retry; 400 never retries; Retry-After respected and bounded
+  ---
+  duration_ms: 36.892402
+  type: 'test'
+  ...
+# Subtest: HTTP timeout retries are bounded
+ok 4 - HTTP timeout retries are bounded
+  ---
+  duration_ms: 55.925109
+  type: 'test'
+  ...
+# Subtest: atomic outputs reject traversal, sibling prefixes, symlinks and dangling symlinks
+ok 5 - atomic outputs reject traversal, sibling prefixes, symlinks and dangling symlinks
+  ---
+  duration_ms: 16.214621
+  type: 'test'
+  ...
+# Subtest: atomic generator crash preserves original and cleans temporary file
+ok 6 - atomic generator crash preserves original and cleans temporary file
+  ---
+  duration_ms: 4.703634
+  type: 'test'
+  ...
+# Subtest: locks reject overlap, reclaim dead/stale owners and release only their own lock
+ok 7 - locks reject overlap, reclaim dead/stale owners and release only their own lock
+  ---
+  duration_ms: 6.615547
+  type: 'test'
+  ...
+# Subtest: CSV quoted commas, escaped quotes, CRLF, multiline and invalid quote
+ok 8 - CSV quoted commas, escaped quotes, CRLF, multiline and invalid quote
+  ---
+  duration_ms: 3.410372
+  type: 'test'
+  ...
+# Subtest: 1200 events across 3 pages; TC-12 duplicate-safe replay and future tail events
+ok 9 - 1200 events across 3 pages; TC-12 duplicate-safe replay and future tail events
+  ---
+  duration_ms: 71.221187
+  type: 'test'
+  ...
+# Subtest: page 2 failure preserves flushed page 1 checkpoint, restart has no duplicates
+ok 10 - page 2 failure preserves flushed page 1 checkpoint, restart has no duplicates
+  ---
+  duration_ms: 15.520227
+  type: 'test'
+  ...
+# Subtest: crash after fsync before checkpoint plus torn tail recovers duplicate-safe
+ok 11 - crash after fsync before checkpoint plus torn tail recovers duplicate-safe
+  ---
+  duration_ms: 11.708164
+  type: 'test'
+  ...
+# Subtest: dry-run counts without output, checkpoint, locks or history
+ok 12 - dry-run counts without output, checkpoint, locks or history
+  ---
+  duration_ms: 3.923925
+  type: 'test'
+  ...
+# Subtest: complete final record without newline is retained before appending
+ok 13 - complete final record without newline is retained before appending
+  ---
+  duration_ms: 7.032105
+  type: 'test'
+  ...
+# Subtest: normalizes camelCase, timezone offset, enum validation and metadata redaction
+ok 14 - normalizes camelCase, timezone offset, enum validation and metadata redaction
+  ---
+  duration_ms: 1.229576
+  type: 'test'
+  ...
+# Subtest: mixed JSONL: byte-exact normalized output, rejects and dedup; strict exit 1
+ok 15 - mixed JSONL: byte-exact normalized output, rejects and dedup; strict exit 1
+  ---
+  duration_ms: 359.041148
+  type: 'test'
+  ...
+# Subtest: CSV output roundtrips nested JSON, commas, quotes and multiline strings
+ok 16 - CSV output roundtrips nested JSON, commas, quotes and multiline strings
+  ---
+  duration_ms: 16.493994
+  type: 'test'
+  ...
+# Subtest: process dry-run creates no output siblings
+ok 17 - process dry-run creates no output siblings
+  ---
+  duration_ms: 5.369309
+  type: 'test'
+  ...
+# Subtest: 100,000 events stream in a real Node subprocess limited to 64 MiB heap
+ok 18 - 100,000 events stream in a real Node subprocess limited to 64 MiB heap
+  ---
+  duration_ms: 22439.003559
+  type: 'test'
+  ...
+# Subtest: seat batch schema rejects locally, retries 503, preserves all API statuses and resumes
+ok 19 - seat batch schema rejects locally, retries 503, preserves all API statuses and resumes
+  ---
+  duration_ms: 16.337364
+  type: 'test'
+  ...
+# Subtest: replay after remote success with lost checkpoint is duplicate-safe
+ok 20 - replay after remote success with lost checkpoint is duplicate-safe
+  ---
+  duration_ms: 13.764632
+  type: 'test'
+  ...
+# Subtest: dry seat sync sends nothing and writes no checkpoint
+ok 21 - dry seat sync sends nothing and writes no checkpoint
+  ---
+  duration_ms: 2.081128
+  type: 'test'
+  ...
+# Subtest: five failures in four minutes trigger; six minutes do not; ten continuous hits obey cooldown
+ok 22 - five failures in four minutes trigger; six minutes do not; ten continuous hits obey cooldown
+  ---
+  duration_ms: 0.796929
+  type: 'test'
+  ...
+# Subtest: group key isolates identities and IPs, access burst and VN off-hours boundaries
+ok 23 - group key isolates identities and IPs, access burst and VN off-hours boundaries
+  ---
+  duration_ms: 13.753116
+  type: 'test'
+  ...
+# Subtest: seat rule requires known mismatch, duration >=180, and cooldown; UNKNOWN does not imply EMPTY
+ok 24 - seat rule requires known mismatch, duration >=180, and cooldown; UNKNOWN does not imply EMPTY
+  ---
+  duration_ms: 0.313629
+  type: 'test'
+  ...
+# Subtest: shared parity fixture is exact, covers all five rules, and marks simulated provenance
+ok 25 - shared parity fixture is exact, covers all five rules, and marks simulated provenance
+  ---
+  duration_ms: 3.068091
+  type: 'test'
+  ...
+# Subtest: post includes WORKER, schema-valid payload and stable idempotency header; dry-run never posts/writes
+ok 26 - post includes WORKER, schema-valid payload and stable idempotency header; dry-run never posts/writes
+  ---
+  duration_ms: 16.195686
+  type: 'test'
+  ...
+# Subtest: overlapping job records SKIPPED; stop waits for active completion
+ok 27 - overlapping job records SKIPPED; stop waits for active completion
+  ---
+  duration_ms: 32.811444
+  type: 'test'
+  ...
+# Subtest: job failure and timeout record FAILED without stopping other jobs
+ok 28 - job failure and timeout record FAILED without stopping other jobs
+  ---
+  duration_ms: 45.721426
+  type: 'test'
+  ...
+# Subtest: actual allowlisted child exit 1 is FAILED and scheduler runs next child successfully
+ok 29 - actual allowlisted child exit 1 is FAILED and scheduler runs next child successfully
+  ---
+  duration_ms: 355.023255
+  type: 'test'
+  ...
+# Subtest: safe spawn forbids shell commands and child import has no execution side effects
+ok 30 - safe spawn forbids shell commands and child import has no execution side effects
+  ---
+  duration_ms: 0.505812
+  type: 'test'
+  ...
+# [warn] Automation API unavailable; run saved in local history {"status":"RUNNING","runKey":"failed-original"}
+# [warn] Automation API unavailable; run saved in local history {"status":"FAILED","runKey":"failed-original"}
+# [warn] Automation history API unavailable; using local history
+# Subtest: recordRun writes camelCase RUNNING then FAILED locally when API is down; sanitizes diagnostics
+ok 31 - recordRun writes camelCase RUNNING then FAILED locally when API is down; sanitizes diagnostics
+  ---
+  duration_ms: 15.32301
+  type: 'test'
+  ...
+# Subtest: health metadata is posted only with terminal FAILED; terminal run keys cannot regress
+ok 32 - health metadata is posted only with terminal FAILED; terminal run keys cannot regress
+  ---
+  duration_ms: 12.243836
+  type: 'test'
+  ...
+# Subtest: history pages camelCase API records and merges local terminal state over stale RUNNING
+ok 33 - history pages camelCase API records and merges local terminal state over stale RUNNING
+  ---
+  duration_ms: 3.873678
+  type: 'test'
+  ...
+# Subtest: daily Markdown snapshot uses VN date, integer revenue, session dedup and SIMULATED provenance
+ok 34 - daily Markdown snapshot uses VN date, integer revenue, session dedup and SIMULATED provenance
+  ---
+  duration_ms: 11.528286
+  type: 'test'
+  ...
+# Subtest: health checks retain all targets and timeout failing probes
+ok 35 - health checks retain all targets and timeout failing probes
+  ---
+  duration_ms: 21.768422
+  type: 'test'
+  ...
+# Subtest: backup checksum, credential environment, retention touches only own filename pattern
+ok 36 - backup checksum, credential environment, retention touches only own filename pattern
+  ---
+  duration_ms: 47.07664
+  type: 'test'
+  ...
+# Subtest: pg_dump spawn is argv-only with no password and handles exit failure
+ok 37 - pg_dump spawn is argv-only with no password and handles exit failure
+  ---
+  duration_ms: 0.871288
+  type: 'test'
+  ...
+# Subtest: alerts page through all OPEN entries, simulated deterministic outbox, checkpoint dedup
+ok 38 - alerts page through all OPEN entries, simulated deterministic outbox, checkpoint dedup
+  ---
+  duration_ms: 25.058619
+  type: 'test'
+  ...
+# Subtest: explicit webhook sends JSON with stable idempotency key and retry does not lose dedup
+ok 39 - explicit webhook sends JSON with stable idempotency key and retry does not lose dedup
+  ---
+  duration_ms: 13.157086
+  type: 'test'
+  ...
+# Subtest: retry uses new run keys, backoff bound and never exceeds max across invocations
+ok 40 - retry uses new run keys, backoff bound and never exceeds max across invocations
+  ---
+  duration_ms: 24.760429
+  type: 'test'
+  ...
+# Subtest: retry stops on success and does not retry a recovered original again
+ok 41 - retry stops on success and does not retry a recovered original again
+  ---
+  duration_ms: 13.752281
+  type: 'test'
+  ...
+# Subtest: database endpoint derives DATABASE_URL host/port and honors explicit PG overrides
+ok 42 - database endpoint derives DATABASE_URL host/port and honors explicit PG overrides
+  ---
+  duration_ms: 0.271116
+  type: 'test'
+  ...
+# Subtest: API health HTTP 200 with degraded database is unhealthy
+ok 43 - API health HTTP 200 with degraded database is unhealthy
+  ---
+  duration_ms: 5.638879
+  type: 'test'
+  ...
+# Subtest: global help and every command standalone --help succeeds
+ok 44 - global help and every command standalone --help succeeds
+  ---
+  duration_ms: 1780.684926
+  type: 'test'
+  ...
+# Subtest: invalid command/flags/values/missing token all exit 2 without leaking environment
+ok 45 - invalid command/flags/values/missing token all exit 2 without leaking environment
+  ---
+  duration_ms: 1320.531782
+  type: 'test'
+  ...
+# Subtest: CLI dry collection GET only: no automatic runs POST, output, lock or checkpoint
+ok 46 - CLI dry collection GET only: no automatic runs POST, output, lock or checkpoint
+  ---
+  duration_ms: 182.788368
+  type: 'test'
+  ...
+# Subtest: CLI scheduler dry-run does not start cron or write history
+ok 47 - CLI scheduler dry-run does not start cron or write history
+  ---
+  duration_ms: 144.674848
+  type: 'test'
+  ...
+# Subtest: CLI automatic health history sends SERVICE_UNHEALTHY only on FAILED terminal record
+ok 48 - CLI automatic health history sends SERVICE_UNHEALTHY only on FAILED terminal record
+  ---
+  duration_ms: 240.960335
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27612.549096

@@ -1,3 +1,4 @@
+import { redactText } from './redact-text';
 const SENSITIVE = /pass(word)?|token|secret|cookie|authorization|csrf|card|hash/i;
 
 /** Che giá trị của các key nhạy cảm (đệ quy, không mutate input). Date → ISO string. */
@@ -13,5 +14,5 @@ export function redact(value: unknown): unknown {
     }
     return out;
   }
-  return value;
+  return typeof value === 'string' ? redactText(value) : value;
 }

@@ -70,7 +70,7 @@ describe('Events & Audit services (e2e)', () => {
     let cursor: string | undefined;
     let pages = 0;
     do {
-      const page = await events.list({ eventType: 'SCRIPT_COMPLETED', limit: 20, cursor });
+      const page = await events.list({ eventType: 'SCRIPT_COMPLETED', from: new Date(base), to: new Date(base + 14000), limit: 20, cursor });
       seen.push(...page.items.map((e) => e.eventId));
       cursor = page.nextCursor ?? undefined;
       pages++;

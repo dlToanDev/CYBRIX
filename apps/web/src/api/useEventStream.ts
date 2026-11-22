@@ -4,7 +4,7 @@ import { API_BASE } from './client';
 
 const INVALIDATE: Record<string, string[][]> = {
   'station.updated': [['floor-plan'], ['dashboard'], ['sessions'], ['payments']],
-  'seat.updated': [['floor-plan']],
+  'seat.updated': [['floor-plan'], ['seat-states'], ['cameras']],
   'alert.created': [['dashboard'], ['alerts']],
   'alert.updated': [['dashboard'], ['alerts']],
 };

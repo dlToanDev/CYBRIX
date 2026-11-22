@@ -935,7 +935,8 @@ paths:
         '401': { $ref: '#/components/responses/Unauthenticated' }
   /cameras:
     get:
-      tags: [vision]
+      tags:
+      - vision
       operationId: listCameras
       summary: Danh sách camera
       x-permission: cameras.manage
@@ -944,64 +945,154 @@ paths:
           description: OK
           content:
             application/json:
-              schema: { type: array, items: { $ref: '#/components/schemas/Camera' } }
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Camera'
     post:
-      tags: [vision]
+      tags:
+      - vision
       operationId: createCamera
       summary: Khai báo camera/video (UC-D01); source_ref được mã hóa, chỉ trả bản che
       x-permission: cameras.manage
-      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      parameters:
+      - $ref: '#/components/parameters/CsrfToken'
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [code, name, sourceType, sourceRef]
+              required:
+              - code
+              - name
+              - sourceType
+              - sourceRef
               properties:
-                code: { type: string, pattern: '^[a-z0-9-]{2,32}$' }
-                name: { type: string }
-                sourceType: { type: string, enum: [VIDEO_FILE, RTSP, SIMULATED] }
-                sourceRef: { type: string, maxLength: 500 }
+                code:
+                  type: string
+                  pattern: ^[a-z0-9-]{2,32}$
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 80
+                sourceType:
+                  type: string
+                  enum:
+                  - VIDEO_FILE
+                  - RTSP
+                  - SIMULATED
+                sourceRef:
+                  type: string
+                  maxLength: 2048
+              additionalProperties: false
       responses:
         '201':
           description: Created
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Camera' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-  /camera-seat-regions:
-    get:
-      tags: [vision]
-      operationId: listRegions
-      summary: Danh sách ROI ghế
+              schema:
+                $ref: '#/components/schemas/Camera'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /cameras/{id}:
+    patch:
+      tags:
+      - vision
+      operationId: updateCamera
+      summary: Sửa nguồn/cấu hình camera; tắt hoặc đổi nguồn chuyển ghế về UNKNOWN
       x-permission: cameras.manage
       parameters:
-        - { name: cameraId, in: query, schema: { type: string, format: uuid } }
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema: { type: array, items: { $ref: '#/components/schemas/CameraSeatRegion' } }
-    put:
-      tags: [vision]
-      operationId: upsertRegion
-      summary: Gán ROI ghế (UC-D02) — 3..20 điểm, toạ độ chuẩn hóa 0..1
-      x-permission: cameras.manage
-      parameters: [{ $ref: '#/components/parameters/CsrfToken' }]
+      - $ref: '#/components/parameters/Id'
+      - $ref: '#/components/parameters/CsrfToken'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/CameraSeatRegion' }
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 80
+                sourceType:
+                  type: string
+                  enum:
+                  - VIDEO_FILE
+                  - RTSP
+                  - SIMULATED
+                sourceRef:
+                  type: string
+                  minLength: 1
+                  maxLength: 2048
+                status:
+                  type: string
+                  enum:
+                  - ACTIVE
+                  - DISABLED
+      responses:
+        '200':
+          description: Đã cập nhật, chỉ trả sourceRefMasked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Camera'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /camera-seat-regions:
+    get:
+      tags:
+      - vision
+      operationId: listRegions
+      summary: Danh sách ROI ghế
+      x-permission: cameras.manage
+      parameters:
+      - name: cameraId
+        in: query
+        schema:
+          type: string
+          format: uuid
+        required: true
       responses:
         '200':
           description: OK
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/CameraSeatRegion' }
-        '422': { $ref: '#/components/responses/ValidationFailed' }
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CameraSeatRegion'
+    put:
+      tags:
+      - vision
+      operationId: upsertRegion
+      summary: Gán ROI ghế (UC-D02) — 3..20 điểm, toạ độ chuẩn hóa 0..1
+      x-permission: cameras.manage
+      parameters:
+      - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CameraSeatRegion'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CameraSeatRegion'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /seat-states:
     get:
       tags: [vision]
@@ -1039,25 +1130,31 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
   /internal/seat-observations:
     post:
-      tags: [vision]
+      tags:
+      - vision
       operationId: ingestSeatObservations
       summary: Nhận quan sát ghế từ Camera AI (UC-D06). Thiếu token → 401, sai scope → 403 (SEC-06)
       x-scope: seat:observe
-      security: [{ serviceToken: [] }]
+      security:
+      - serviceToken: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
               oneOf:
-                - $ref: '../../packages/shared-contracts/schemas/seat-observation.schema.json'
-                - type: object
-                  required: [observations]
-                  properties:
-                    observations:
-                      type: array
-                      maxItems: 100
-                      items: { $ref: '../../packages/shared-contracts/schemas/seat-observation.schema.json' }
+              - $ref: ../../packages/shared-contracts/schemas/seat-observation.schema.json
+              - type: object
+                required:
+                - observations
+                properties:
+                  observations:
+                    type: array
+                    maxItems: 100
+                    items:
+                      $ref: ../../packages/shared-contracts/schemas/seat-observation.schema.json
+                    minItems: 1
+                additionalProperties: false
       responses:
         '202':
           description: Accepted
@@ -1071,24 +1168,44 @@ paths:
                     items:
                       type: object
                       properties:
-                        eventId: { type: string }
-                        status: { type: string, enum: [accepted, duplicate, stale, rejected] }
-                        reason: { type: string }
-        '401': { $ref: '#/components/responses/Unauthenticated' }
-        '403': { $ref: '#/components/responses/Forbidden' }
+                        eventId:
+                          type:
+                          - string
+                          - 'null'
+                        status:
+                          type: string
+                          enum:
+                          - accepted
+                          - duplicate
+                          - stale
+                          - rejected
+                        reason:
+                          type: string
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+      description: camera_id và seat_id là code. Từ chối từng dòng sai schema/thời gian/ROI; quá 100 dòng hoặc batch
+        rỗng → 422. Cùng timestamp không ghi đè; event cũ lưu is_stale. UNKNOWN không suy thành EMPTY.
   /internal/anomalies:
     post:
-      tags: [security]
+      tags:
+      - security
       operationId: ingestAnomaly
       summary: Nhận kết quả phân tích (UC-E01..E07), tạo security_alert nếu chưa có
       x-scope: anomaly:write
-      security: [{ serviceToken: [] }]
-      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      security:
+      - serviceToken: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '../../packages/shared-contracts/schemas/anomaly-result.schema.json' }
+            schema:
+              $ref: ../../packages/shared-contracts/schemas/anomaly-result.schema.json
       responses:
         '201':
           description: Created
@@ -1097,23 +1214,37 @@ paths:
               schema:
                 type: object
                 properties:
-                  anomalyId: { type: string }
-                  alertId: { type: string }
-                  alertCreated: { type: boolean }
-        '401': { $ref: '#/components/responses/Unauthenticated' }
-        '403': { $ref: '#/components/responses/Forbidden' }
+                  id:
+                    type: string
+                    format: uuid
+                  alertId:
+                    type: string
+                    format: uuid
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /security-alerts:
     get:
-      tags: [security]
+      tags:
+      - security
       operationId: listAlerts
       summary: Danh sách cảnh báo (UC-E08)
       x-permission: alerts.security.manage | alerts.operational.manage
       parameters:
-        - { name: status, in: query, schema: { $ref: '#/components/schemas/SecurityAlertStatus' } }
-        - { name: category, in: query, schema: { type: string, enum: [SECURITY, OPERATIONAL] } }
-        - { name: severity, in: query, schema: { $ref: '#/components/schemas/Severity' } }
-        - { $ref: '#/components/parameters/Page' }
-        - { $ref: '#/components/parameters/Limit' }
+      - name: status
+        in: query
+        schema:
+          $ref: '#/components/schemas/SecurityAlertStatus'
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/Limit'
+      - name: since
+        in: query
+        schema:
+          type: string
+          format: date-time
       responses:
         '200':
           description: OK
@@ -1122,48 +1253,83 @@ paths:
               schema:
                 type: object
                 properties:
-                  items: { type: array, items: { $ref: '#/components/schemas/SecurityAlert' } }
-                  total: { type: integer }
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SecurityAlert'
+                  total:
+                    type: integer
+      x-scope: alerts:read
+      security:
+      - cookieAuth: []
+      - serviceToken: []
+      description: Staff chỉ đọc OPERATIONAL; Admin và service alerts:read đọc theo quyền. Lifecycle PATCH triển khai
+        ở Phase 5.
   /security-alerts/{id}:
     get:
-      tags: [security]
+      tags:
+      - security
       operationId: getAlert
       summary: Chi tiết cảnh báo + bằng chứng
       x-permission: alerts.security.manage | alerts.operational.manage
-      parameters: [{ $ref: '#/components/parameters/Id' }]
+      parameters:
+      - $ref: '#/components/parameters/Id'
       responses:
         '200':
           description: OK
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/SecurityAlert' }
-        '404': { $ref: '#/components/responses/NotFound' }
+              schema:
+                $ref: '#/components/schemas/SecurityAlert'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-scope: alerts:read
+      security:
+      - cookieAuth: []
+      - serviceToken: []
+      description: Staff chỉ đọc OPERATIONAL; Admin và service alerts:read đọc theo quyền. Lifecycle PATCH triển khai
+        ở Phase 5.
     patch:
-      tags: [security]
+      tags:
+      - security
       operationId: updateAlert
       summary: Chuyển trạng thái cảnh báo (UC-E08); RESOLVED/FALSE_POSITIVE cần note ≥ 10 ký tự
       x-permission: alerts.security.manage (SECURITY) | alerts.operational.manage (OPERATIONAL)
-      parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/CsrfToken' }]
+      parameters:
+      - $ref: '#/components/parameters/Id'
+      - $ref: '#/components/parameters/CsrfToken'
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [status]
+              required:
+              - status
               properties:
-                status: { $ref: '#/components/schemas/SecurityAlertStatus' }
-                note: { type: string, maxLength: 1000 }
-                assignedTo: { type: [string, 'null'], format: uuid }
+                status:
+                  $ref: '#/components/schemas/SecurityAlertStatus'
+                note:
+                  type: string
+                  maxLength: 1000
+                assignedTo:
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
       responses:
         '200':
           description: OK
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/SecurityAlert' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
-        '422': { $ref: '#/components/responses/ValidationFailed' }
+              schema:
+                $ref: '#/components/schemas/SecurityAlert'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
   /analytics/overview:
     get:
       tags: [security]
@@ -1182,7 +1348,8 @@ paths:
         '422': { $ref: '#/components/responses/ValidationFailed' }
   /automation/runs:
     get:
-      tags: [automation]
+      tags:
+      - automation
       operationId: listRuns
       summary: Lịch sử tác vụ script (UC-F12)
       x-permission: automation.read
@@ -1191,32 +1358,105 @@ paths:
           description: OK
           content:
             application/json:
-              schema: { type: object }
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ScriptRun'
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+      x-scope: automation:write
+      security:
+      - cookieAuth: []
+      - serviceToken: []
+      parameters:
+      - name: scriptName
+        in: query
+        schema:
+          type: string
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - RUNNING
+          - SUCCEEDED
+          - FAILED
+          - SKIPPED
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/Limit'
     post:
-      tags: [automation]
+      tags:
+      - automation
       operationId: upsertRun
       summary: Ghi lịch sử tác vụ script (UC-F12), upsert theo run_key
       x-scope: automation:write
-      security: [{ serviceToken: [] }]
+      security:
+      - serviceToken: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [scriptName, runKey, status]
+              additionalProperties: false
+              required:
+              - scriptName
+              - runKey
+              - startedAt
+              - status
+              - host
               properties:
-                scriptName: { type: string }
-                runKey: { type: string }
-                status: { type: string, enum: [RUNNING, SUCCEEDED, FAILED, SKIPPED] }
-                processedCount: { type: integer }
-                failedCount: { type: integer }
-                errorSummary: { type: [string, 'null'] }
+                scriptName:
+                  type: string
+                  pattern: ^[a-zA-Z0-9:_-]{1,80}$
+                runKey:
+                  type: string
+                  pattern: ^[a-zA-Z0-9:_.-]{1,200}$
+                startedAt:
+                  type: string
+                  format: date-time
+                finishedAt:
+                  type: string
+                  format: date-time
+                status:
+                  type: string
+                  enum:
+                  - RUNNING
+                  - SUCCEEDED
+                  - FAILED
+                  - SKIPPED
+                processedCount:
+                  type: integer
+                  minimum: 0
+                failedCount:
+                  type: integer
+                  minimum: 0
+                errorSummary:
+                  type: string
+                  maxLength: 2000
+                host:
+                  type: string
+                  maxLength: 200
+                metadata:
+                  type: object
       responses:
-        '200':
-          description: OK
-        '401': { $ref: '#/components/responses/Unauthenticated' }
-        '403': { $ref: '#/components/responses/Forbidden' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '201':
+          description: Upsert; trạng thái kết thúc không thể quay lại RUNNING
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScriptRun'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
 components:
   securitySchemes:
     cookieAuth:
@@ -1460,13 +1700,33 @@ components:
     Camera:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        code: { type: string }
-        name: { type: string }
-        sourceType: { type: string }
-        sourceRefMasked: { type: string }
-        health: { type: string, enum: [OK, STALE, UNKNOWN] }
-        lastSeenAt: { type: [string, 'null'], format: date-time }
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name:
+          type: string
+        sourceType:
+          type: string
+        sourceRefMasked:
+          type: string
+        health:
+          type: string
+          enum:
+          - OK
+          - STALE
+          - UNKNOWN
+        lastSeenAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        status:
+          type: string
+          enum:
+          - ACTIVE
+          - DISABLED
     CameraSeatRegion:
       type: object
       required: [cameraId, seatId, polygon]
@@ -1494,3 +1754,43 @@ components:
         evidence: { type: object }
         resolutionNote: { type: [string, 'null'] }
         createdAt: { type: string, format: date-time }
+
+    ScriptRun:
+      type: object
+      properties:
+        scriptName:
+          type: string
+          pattern: ^[a-zA-Z0-9:_-]{1,80}$
+        runKey:
+          type: string
+          pattern: ^[a-zA-Z0-9:_.-]{1,200}$
+        startedAt:
+          type: string
+          format: date-time
+        finishedAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - RUNNING
+          - SUCCEEDED
+          - FAILED
+          - SKIPPED
+        processedCount:
+          type: integer
+          minimum: 0
+        failedCount:
+          type: integer
+          minimum: 0
+        errorSummary:
+          type: string
+          maxLength: 2000
+        host:
+          type: string
+          maxLength: 200
+        metadata:
+          type: object
+        id:
+          type: string
+          format: uuid

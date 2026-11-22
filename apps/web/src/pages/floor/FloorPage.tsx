@@ -135,6 +135,7 @@ function StationDrawer({ sel, onClose }: { sel: Sel; onClose: () => void }) {
       <dl className="space-y-2 text-sm">
         <div>Phiên: {SESSION_LABEL[st]}</div>
         <div>Ghế: {s.seat ? `${s.seat.code} · ${SEAT_LABEL[s.seat.occupancy]}` : 'Chưa gán ghế'}</div>
+        {s.seat?.hint && <div className="rounded bg-amber-50 p-2 text-amber-900">{s.seat.hint === 'SEAT_EMPTY_WITH_SESSION' ? 'Gợi ý kiểm tra: ghế trống nhưng có phiên' : 'Cần kiểm tra: ghế có người nhưng chưa có phiên'}</div>}
         {s.seat?.lastObservedAt && <div>Quan sát lúc: {formatLocal(s.seat.lastObservedAt)}</div>}
         {s.session && (
           <>

@@ -18,6 +18,8 @@ export function StationCard({ station, onSelect }: { station: FloorStation; onSe
       </span>
       <span className={clsx('w-fit rounded px-2 py-0.5 text-xs font-medium', SESSION_TONE[st])}>Phiên: {SESSION_LABEL[st]}</span>
       <span className={clsx('w-fit rounded px-2 py-0.5 text-xs font-medium', SEAT_TONE[occ])}>Ghế: {SEAT_LABEL[occ]}</span>
+      {station.seat?.hint === 'SEAT_EMPTY_WITH_SESSION' && <span className="text-xs text-amber-800">Gợi ý kiểm tra: ghế trống nhưng có phiên</span>}
+      {station.seat?.hint === 'SEAT_OCCUPIED_NO_SESSION' && <span className="text-xs text-amber-800">Cần kiểm tra: ghế có người nhưng chưa có phiên</span>}
       {station.session && (
         <span className="text-xs text-slate-600">
           {station.session.customerName ?? 'Khách vãng lai'} · {formatDuration(station.session.elapsedSeconds)}

@@ -1,0 +1,10 @@
+{
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "python": "3.12.3",
+  "opencv": "5.0.0",
+  "numpy": "2.5.3",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "accelerator": "none (FakeDetector)",
+  "timing": "fps=sampled frames/wall time including decode/output; latency=detect+mapping+tracker+event construction, excludes decode and publishing",
+  "limitations": "Single untuned synthetic test video; no owned labelled real video, no YOLO, no train/test accuracy claim"
+}

@@ -4,6 +4,12 @@
 **Trọng tâm:** camera/video, ROI ghế, phát hiện người (YOLO), lọc nhiễu theo thời gian, trạng thái `OCCUPIED/EMPTY/UNKNOWN`, đánh giá.
 **Sản phẩm bảo vệ:** demo video + pipeline Python/OpenCV/YOLO + metric đo thật.
 
+Triển khai Phase 3.4–3.8: [README service](../../../services/image-processing/README.md),
+[phương pháp và kết quả synthetic đã đo](evaluation.md), [JUnit test evidence](reports/pytest.xml).
+Kiểm chứng hiện tại: **53 passed, 1 skipped**. Real-model evaluation còn mở vì chưa có
+video thật được phép sử dụng/gán nhãn, ultralytics và weights. Không coi metric synthetic
+là độ chính xác mô hình thật.
+
 ## Mã nguồn thuộc môn
 - `services/image-processing/cyberguard_vision/` (config, frames, detector, roi, tracker, publisher, simulate, run, evaluate, roi_tool)
 - `services/image-processing/tests/`, `configs/`, nhãn ở `datasets/samples/labels/` (video không commit)

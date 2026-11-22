@@ -14,7 +14,7 @@ export interface FloorStation {
     priceSnapshotVnd: number;
     elapsedSeconds: number;
   };
-  seat: null | { id: string; code: string; occupancy: Occupancy; confidence: number | null; lastObservedAt: string | null; source: string | null };
+  seat: null | { id: string; code: string; occupancy: Occupancy; confidence: number | null; lastObservedAt: string | null; source: string | null; hint?: 'SEAT_EMPTY_WITH_SESSION' | 'SEAT_OCCUPIED_NO_SESSION' | null };
 }
 export interface FloorZone {
   id: string;
@@ -118,4 +118,24 @@ export interface Page<T> {
   items: T[];
   total: number;
   page: number;
+}
+
+export interface Camera {
+  id: string; code: string; name: string;
+  sourceType: 'VIDEO_FILE' | 'RTSP' | 'SIMULATED';
+  sourceRefMasked: string;
+  status: 'ACTIVE' | 'DISABLED';
+  health: 'OK' | 'STALE' | 'UNKNOWN';
+  lastSeenAt: string | null;
+}
+export interface CameraRegion {
+  id: string; cameraId: string; seatId: string; polygon: [number, number][]; seat?: { code: string };
+}
+export interface SeatState {
+  seatId: string; seatCode: string; stationId: string | null; occupancy: Occupancy;
+}
+export interface ScriptRun {
+  id: string; scriptName: string; runKey: string; startedAt: string; finishedAt: string | null;
+  status: 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'SKIPPED';
+  processedCount: number; failedCount: number; errorSummary: string | null; host: string;
 }

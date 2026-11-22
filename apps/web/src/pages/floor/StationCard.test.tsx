@@ -33,3 +33,9 @@ describe('StationCard', () => {
     expect(screen.getByText('DEMO')).toBeInTheDocument();
   });
 });
+
+it('shows empty-with-session as a suggestion without an automatic close action',()=>{
+  renderWithProviders(<StationCard station={{...base,seat:{...base.seat!,occupancy:'EMPTY',hint:'SEAT_EMPTY_WITH_SESSION'}}} onSelect={()=>undefined}/>);
+  expect(screen.getByText('Gợi ý kiểm tra: ghế trống nhưng có phiên')).toBeVisible();
+  expect(screen.queryByRole('button',{name:/tự đóng/i})).not.toBeInTheDocument();
+});

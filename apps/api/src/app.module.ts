@@ -1,3 +1,5 @@
+import { AutomationModule } from './modules/automation/automation.module';
+import { VisionModule } from './modules/cameras/vision.module';
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import type { Request, Response } from 'express';
@@ -56,6 +58,8 @@ import { PrismaModule } from './prisma/prisma.module';
     StreamModule,
     SessionsModule,
     FloorModule,
+    VisionModule,
+    AutomationModule,
   ],
   controllers: [HealthController, InternalPingController],
   providers: [

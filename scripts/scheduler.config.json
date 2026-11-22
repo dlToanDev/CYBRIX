@@ -1,0 +1,22 @@
+[
+  { "name": "collect-logs", "cron": "*/5 * * * *", "command": "logs:collect", "args": [] },
+  {
+    "name": "process-logs",
+    "cron": "*/10 * * * *",
+    "command": "logs:process",
+    "args": ["--input=datasets/synthetic/events.jsonl", "--output=tmp/cleaned.jsonl"]
+  },
+  {
+    "name": "detect-rules",
+    "cron": "*/10 * * * *",
+    "command": "rules:detect",
+    "args": ["--input=tmp/cleaned.jsonl", "--output=tmp/candidates.json", "--post"]
+  },
+  { "name": "health-check", "cron": "* * * * *", "command": "health:check", "args": [] },
+  {
+    "name": "daily-report",
+    "cron": "5 0 * * *",
+    "command": "report:daily",
+    "args": ["--output=tmp/daily-report.md"]
+  }
+]

@@ -11,7 +11,12 @@ describe('redact', () => {
 
   it('bao phủ secret, cookie, authorization, csrf, card, newPassword', () => {
     const out = redact({
-      clientSecret: 's', Cookie: 'c', authorization: 'Bearer x', csrfToken: 'y', cardNumber: '4111', newPassword: 'p',
+      clientSecret: 's',
+      Cookie: 'c',
+      authorization: 'Bearer x',
+      csrfToken: 'y',
+      cardNumber: '4111',
+      newPassword: 'p',
     }) as Record<string, unknown>;
     expect(Object.values(out).every((v) => v === '[REDACTED]')).toBe(true);
   });

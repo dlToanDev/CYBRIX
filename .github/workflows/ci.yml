@@ -26,8 +26,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest opencv-python-headless numpy pyyaml requests jsonschema
+      - run: python -m pip install -e services/image-processing --no-deps
       - run: npm ci
+      - run: npx -w apps/web playwright install --with-deps chromium
       - run: npm run lint
+      - run: node --test infra/test/*.test.mjs
       - run: npm test
+      - run: python -m pytest services/image-processing -q
       - run: npm run test:e2e
       - run: npm run build

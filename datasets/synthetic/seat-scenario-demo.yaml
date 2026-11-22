@@ -1,0 +1,11 @@
+# SIMULATED: observations only. Session setup belongs to the backend demo.
+camera_id: cam-a
+start_at: '2026-11-22T03:00:00Z'
+heartbeat_seconds: 10
+silent_at_s: 300
+seats: [S-08, S-09]
+timeline:
+  - { at_s: 0, seat_id: S-08, occupancy: EMPTY, confidence: 1.0 }
+  - { at_s: 0, seat_id: S-09, occupancy: EMPTY, confidence: 1.0 }
+  - { at_s: 10, seat_id: S-08, occupancy: OCCUPIED, confidence: 0.93 }
+  - { at_s: 20, seat_id: S-09, occupancy: OCCUPIED, confidence: 0.91 }

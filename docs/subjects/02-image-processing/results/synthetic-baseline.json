@@ -1,0 +1,54 @@
+{
+  "source": "SIMULATED",
+  "real_model_evaluation_complete": false,
+  "measurement": "Generated 40s MJPG grayscale video, 2 seats, scripted boxes, 6s black segment; no real person inference",
+  "report": {
+    "confusion": {
+      "OCCUPIED": {
+        "OCCUPIED": 17,
+        "EMPTY": 3
+      },
+      "EMPTY": {
+        "OCCUPIED": 3,
+        "EMPTY": 55
+      }
+    },
+    "per_class": {
+      "OCCUPIED": {
+        "precision": 0.85,
+        "recall": 0.85,
+        "f1": 0.85
+      },
+      "EMPTY": {
+        "precision": 0.9482758620689655,
+        "recall": 0.9482758620689655,
+        "f1": 0.9482758620689655
+      }
+    },
+    "unknown_rate": 0.025,
+    "coverage": 0.975,
+    "samples": 80,
+    "unknown_samples": 2,
+    "sample_hz": 1.0,
+    "split": "test",
+    "provenance": "SIMULATED"
+  },
+  "runtime": {
+    "source": "SIMULATED",
+    "processed_frames": 200,
+    "usable_frames": 170,
+    "failed_frames": 0,
+    "unusable_frames": 30,
+    "state_changes": 26,
+    "heartbeats": 3,
+    "events": 29,
+    "accepted": 0,
+    "duplicate": 0,
+    "rejected": 0,
+    "spooled": 0,
+    "wall_seconds": 0.11881078700025682,
+    "fps": 1683.3488359905207,
+    "latency_ms_mean": 0.17246276505829883,
+    "latency_ms_max": 0.5414890001702588
+  }
+}

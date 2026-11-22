@@ -225,6 +225,10 @@ model Seat {
   station   Station? @relation(fields: [stationId], references: [id])
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
+  regions      CameraSeatRegion[]
+  observations SeatObservation[]
+  currentState SeatCurrentState?
+
   @@map("seats")
 }
 
@@ -352,4 +356,191 @@ model IdempotencyRecord {
 
   @@id([scope, key])
   @@map("idempotency_records")
+}
+
+// ============ Vision (Phase 3) ============
+enum CameraSourceType {
+  VIDEO_FILE
+  RTSP
+  SIMULATED
+}
+
+enum CameraStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum CameraHealth {
+  OK
+  STALE
+  UNKNOWN
+}
+
+enum SeatOccupancy {
+  EMPTY
+  OCCUPIED
+  UNKNOWN
+}
+
+enum ObservationSource {
+  CAMERA
+  VIDEO_DEMO
+  SIMULATED
+}
+
+model Camera {
+  id                 String             @id @default(uuid()) @db.Uuid
+  code               String             @unique
+  name               String
+  sourceType         CameraSourceType   @map("source_type")
+  sourceRefEncrypted String             @map("source_ref_encrypted")
+  status             CameraStatus       @default(ACTIVE)
+  lastSeenAt         DateTime?          @map("last_seen_at") @db.Timestamptz(3)
+  health             CameraHealth       @default(UNKNOWN)
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+  regions            CameraSeatRegion[]
+  observations       SeatObservation[]
+  states             SeatCurrentState[]
+
+  @@map("cameras")
+}
+
+model CameraSeatRegion {
+  id       String @id @default(uuid()) @db.Uuid
+  cameraId String @map("camera_id") @db.Uuid
+  seatId   String @map("seat_id") @db.Uuid
+  camera   Camera @relation(fields: [cameraId], references: [id])
+  seat     Seat   @relation(fields: [seatId], references: [id])
+  polygon  Json
+
+  @@unique([cameraId, seatId])
+  @@map("camera_seat_regions")
+}
+
+model SeatObservation {
+  id         String            @id @default(uuid()) @db.Uuid
+  eventId    String            @unique @map("event_id")
+  cameraId   String            @map("camera_id") @db.Uuid
+  seatId     String            @map("seat_id") @db.Uuid
+  camera     Camera            @relation(fields: [cameraId], references: [id])
+  seat       Seat              @relation(fields: [seatId], references: [id])
+  occupancy  SeatOccupancy
+  confidence Decimal           @db.Decimal(4, 3)
+  observedAt DateTime          @map("observed_at") @db.Timestamptz(3)
+  receivedAt DateTime          @default(now()) @map("received_at") @db.Timestamptz(3)
+  source     ObservationSource
+  isStale    Boolean           @default(false) @map("is_stale")
+
+  @@index([seatId, observedAt])
+  @@map("seat_observations")
+}
+
+model SeatCurrentState {
+  seatId         String            @id @map("seat_id") @db.Uuid
+  seat           Seat              @relation(fields: [seatId], references: [id])
+  cameraId       String            @map("camera_id") @db.Uuid
+  camera         Camera            @relation(fields: [cameraId], references: [id])
+  occupancy      SeatOccupancy
+  confidence     Decimal           @db.Decimal(4, 3)
+  lastObservedAt DateTime          @map("last_observed_at") @db.Timestamptz(3)
+  stateSince     DateTime          @map("state_since") @db.Timestamptz(3)
+  occupiedSince  DateTime?         @map("occupied_since") @db.Timestamptz(3)
+  source         ObservationSource
+
+  @@map("seat_current_states")
+}
+
+// ============ Alerts, anomalies and automation ============
+enum AlertCategory {
+  SECURITY
+  OPERATIONAL
+}
+
+enum AlertStatus {
+  OPEN
+  INVESTIGATING
+  RESOLVED
+  FALSE_POSITIVE
+}
+
+model AnomalyResult {
+  id             String          @id @default(uuid()) @db.Uuid
+  candidateKey   String          @unique @map("candidate_key")
+  ruleId         String          @map("rule_id")
+  ruleVersion    String          @map("rule_version")
+  groupKey       String          @map("group_key")
+  windowStart    DateTime        @map("window_start") @db.Timestamptz(3)
+  windowEnd      DateTime        @map("window_end") @db.Timestamptz(3)
+  sourceEventIds String[]        @map("source_event_ids")
+  score          Float?
+  severity       Severity
+  summary        String
+  producer       EventSource
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  alerts         SecurityAlert[]
+
+  @@map("anomaly_results")
+}
+
+model SecurityAlert {
+  id             String               @id @default(uuid()) @db.Uuid
+  alertKey       String               @unique @map("alert_key")
+  category       AlertCategory
+  type           String
+  severity       Severity
+  status         AlertStatus          @default(OPEN)
+  anomalyId      String?              @map("anomaly_id") @db.Uuid
+  anomaly        AnomalyResult?       @relation(fields: [anomalyId], references: [id])
+  entityType     String               @map("entity_type")
+  entityId       String               @map("entity_id")
+  summary        String
+  evidence       Json
+  assignedTo     String?              @map("assigned_to")
+  resolutionNote String?              @map("resolution_note")
+  resolvedBy     String?              @map("resolved_by")
+  resolvedAt     DateTime?            @map("resolved_at") @db.Timestamptz(3)
+  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime             @updatedAt @map("updated_at") @db.Timestamptz(3)
+  history        AlertStatusHistory[]
+
+  @@index([status, createdAt])
+  @@map("security_alerts")
+}
+
+model AlertStatusHistory {
+  id         String        @id @default(uuid()) @db.Uuid
+  alertId    String        @map("alert_id") @db.Uuid
+  alert      SecurityAlert @relation(fields: [alertId], references: [id])
+  fromStatus AlertStatus?  @map("from_status")
+  toStatus   AlertStatus   @map("to_status")
+  actorId    String        @map("actor_id")
+  note       String?
+  at         DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@map("alert_status_history")
+}
+
+enum ScriptRunStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+  SKIPPED
+}
+
+model ScriptRun {
+  id             String          @id @default(uuid()) @db.Uuid
+  scriptName     String          @map("script_name")
+  runKey         String          @unique @map("run_key")
+  startedAt      DateTime        @map("started_at") @db.Timestamptz(3)
+  finishedAt     DateTime?       @map("finished_at") @db.Timestamptz(3)
+  status         ScriptRunStatus
+  processedCount Int             @default(0) @map("processed_count")
+  failedCount    Int             @default(0) @map("failed_count")
+  errorSummary   String?         @map("error_summary")
+  host           String
+  metadata       Json            @default("{}")
+
+  @@index([scriptName, startedAt])
+  @@map("script_runs")
 }

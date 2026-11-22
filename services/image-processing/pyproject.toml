@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberguard-vision"
+version = "0.1.0"
+description = "Seat occupancy observations; no identity or session management"
+requires-python = ">=3.11"
+dependencies = ["opencv-python-headless>=4.8", "numpy>=1.24", "pyyaml>=6", "requests>=2.31", "jsonschema>=4.18", "ultralytics>=8.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["cyberguard_vision*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = ["model: requires an explicitly supplied local YOLO model and ultralytics"]
+testpaths = ["tests"]

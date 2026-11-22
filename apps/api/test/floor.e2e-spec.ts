@@ -45,7 +45,7 @@ describe('Floor plan & dashboard (e2e)', () => {
     expect(vip.stations.map((s: FloorStation) => s.code)).toEqual(['PC-21', 'PC-22', 'PC-23', 'PC-24']);
     const pc01 = findStation(body, 'PC-01');
     expect(pc01.session).toBeNull();
-    expect(pc01.seat).toEqual({ id: expect.any(String), code: 'S-01', occupancy: 'UNKNOWN', confidence: null, lastObservedAt: null, source: null });
+    expect(pc01.seat).toEqual({ id: expect.any(String), code: 'S-01', occupancy: 'UNKNOWN', confidence: null, lastObservedAt: null, source: null, hint: null });
     expect(new Date(body.generatedAt).getTime()).toBeGreaterThan(Date.now() - 10_000);
   });
 
@@ -95,8 +95,9 @@ describe('Floor plan & dashboard (e2e)', () => {
   });
 
   it('dashboard/summary: đếm máy/phiên/bảo trì và doanh thu hôm nay từ payments CONFIRMED', async () => {
+    const openAlerts = await prisma.securityAlert.count({ where: { status: { in: ['OPEN', 'INVESTIGATING'] } } });
     const before = (await http().get('/api/v1/dashboard/summary').set('Cookie', staff.cookies).expect(200)).body;
-    expect(before).toMatchObject({ sessionsActive: 0, sessionsPaused: 0, stationsMaintenance: 0, openAlerts: 0, isDemoData: true });
+    expect(before).toMatchObject({ sessionsActive: 0, sessionsPaused: 0, stationsMaintenance: 0, openAlerts, isDemoData: true });
     expect(before.stationsTotal).toBeGreaterThanOrEqual(24);
 
     const st = await prisma.station.findUniqueOrThrow({ where: { code: 'PC-03' } });

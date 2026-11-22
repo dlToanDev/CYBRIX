@@ -26,14 +26,17 @@ Cập nhật mỗi khi một task xong. Cột **Trạng thái** theo `docs/phase
 | UC-C03 | `/customers` dialog | `POST /wallets/:id/top-ups` | wallet_transactions, idempotency_records | LedgerService · `topup.e2e-spec` (TC-05, SEC-08) | Web | DONE |
 | UC-C04 | — | (trong end session) | wallet_transactions | LedgerService · `session-end.e2e-spec` | Web | DONE |
 | UC-C05 | `/sessions` | `POST /payments/:id/confirm`, `GET /transactions` | payments, wallet_transactions | PaymentsService · `session-end.e2e-spec` | Web | DONE |
-| UC-D01 | `/cameras` | `GET/POST /cameras` | cameras | CamerasService · `cameras.e2e-spec` | Ảnh | TODO |
-| UC-D02 | `/cameras` ROI editor | `PUT /camera-seat-regions` | camera_seat_regions | CamerasService · `cameras.e2e-spec`, `test_roi.py` | Ảnh | TODO |
-| UC-D03 | — | — | — | vision.frames · `test_frames.py` | Ảnh | TODO |
-| UC-D04 | — | — | — | vision.detector, roi · `test_detector.py`, `test_roi.py` | Ảnh | TODO |
-| UC-D05 | — | — | — | vision.tracker · `test_tracker.py` | Ảnh | TODO |
-| UC-D06 | — | `POST /internal/seat-observations` | seat_observations, seat_current_states | vision.publisher · `test_publisher.py`, `seat-observations.e2e-spec` | Ảnh | TODO |
-| UC-D07 | `/floor` badge ghế | `GET /floor-plan`, `GET /seat-states` | seat_current_states | `StationCard.test` | Ảnh | TODO |
-| UC-D08 | `/floor` gợi ý | — | system_events, security_alerts | SeatMonitorService · `seat-monitor.e2e-spec` (TC-09..11) | Ảnh | TODO |
+| UC-D01 | `/cameras` | `GET/POST /cameras` | cameras | CamerasService · `cameras.e2e-spec` | Ảnh | DONE |
+| UC-D02 | `/cameras` ROI editor | `PUT /camera-seat-regions` | camera_seat_regions | CamerasService · `cameras.e2e-spec`, `test_roi.py` | Ảnh | DONE |
+| UC-D03 | — | — | — | vision.frames · `test_frames.py` | Ảnh | DONE |
+| UC-D04 | — | — | — | vision.detector, roi · `test_detector.py`, `test_roi.py` | Ảnh | DONE |
+| UC-D05 | — | — | — | vision.tracker · `test_tracker.py` | Ảnh | DONE |
+| UC-D06 | — | `POST /internal/seat-observations` | seat_observations, seat_current_states | vision.publisher · `test_publisher.py`, `seat-observations.e2e-spec` | Ảnh | DONE |
+| UC-D07 | `/floor` badge ghế | `GET /floor-plan`, `GET /seat-states` | seat_current_states | `StationCard.test` | Ảnh | DONE |
+| UC-D08 | `/floor` gợi ý | — | system_events, security_alerts | SeatMonitorService · `seat-monitor.e2e-spec` (TC-09..11) | Ảnh | DONE |
+| UC-D09 | — | — | — | vision.tracker · `test_tracker.py` (smoothing) | Ảnh | DONE |
+| UC-D10 | `/floor`, `/cameras` | `POST /internal/seat-observations` | cameras, seat_current_states | `test_frames.py`, `test_tracker.py`, `seat-monitor.e2e-spec` (TC-10) | Ảnh | DONE |
+| UC-D11 | — | — | — | vision.evaluate · `test_evaluate.py`; benchmark SIMULATED, chưa có video thật | Ảnh | IN_PROGRESS |
 | UC-E01 | — | `GET /events` (service) | — | analytics.ingest · `test_ingest.py` | Dữ liệu | TODO |
 | UC-E02 | — | — | — | analytics.quality · `test_quality.py` | Dữ liệu | TODO |
 | UC-E03 | `/analytics` | `GET /analytics/overview` | system_events | AnalyticsService · `analytics.e2e-spec` | Dữ liệu | TODO |
@@ -42,9 +45,15 @@ Cập nhật mỗi khi một task xong. Cột **Trạng thái** theo `docs/phase
 | UC-E06 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.off_hours · `test_rules.py` | Dữ liệu | TODO |
 | UC-E07 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.seat_mismatch · `test_rules.py` | Dữ liệu | TODO |
 | UC-E08 | `/security` | `GET/PATCH /security-alerts` | security_alerts, alert_status_history | AlertsService · `alerts.e2e-spec` (TC-08, TC-15) | Dữ liệu | TODO |
-| UC-F01 | — | `GET /events` | — | `collect-logs.test.js` (TC-12) | Script | TODO |
-| UC-F02 | — | — | — | `process-logs.test.js` | Script | TODO |
-| UC-F03 | — | `POST /internal/seat-observations` | — | `sync-seats.test.js` | Script | TODO |
-| UC-F04 | `/automation` | `POST /automation/runs` | script_runs | `scheduler.test.js` | Script | TODO |
-| UC-F05 | — | `POST /internal/anomalies` | — | `detect-rules.test.js` | Script | TODO |
-| UC-F06 | — | — | — | `cli.test.js` | Script | TODO |
+| UC-F01 | — | `GET /events` | — | `collect-logs.test.js` (TC-12) | Script | DONE |
+| UC-F02 | — | — | — | `process-logs.test.js` | Script | DONE |
+| UC-F03 | — | `POST /internal/seat-observations` | — | `sync-seats.test.js` | Script | DONE |
+| UC-F04 | `/automation` | `POST /automation/runs` | script_runs | `scheduler.test.js` | Script | DONE |
+| UC-F05 | — | `POST /internal/anomalies` | — | `detect-rules.test.js` | Script | DONE |
+| UC-F06 | — | — | — | `cli.test.js` | Script | DONE |
+| UC-F07 | — | — | — | `generate-report.js` · `p1.test.js` (ngày VN, số tiền nguyên, DEMO) | Script | DONE |
+| UC-F08 | — | — | — | `backup-database.js` · `p1.test.js` (safe args/checksum/retention, producer giả) | Script | DONE |
+| UC-F09 | — | `GET /health`, `POST /automation/runs` | script_runs, system_events | `check-status.js` · `p1.test.js` | Script | DONE |
+| UC-F10 | — | `GET /security-alerts` | — | `send-alerts.js` · `p1.test.js` (local outbox/webhook localhost/dedup) | Script | DONE |
+| UC-F11 | — | — | — | `retry-jobs.js` · `p1.test.js` (bounded retry/new key) | Script | DONE |
+| UC-F12 | `/automation` | `GET/POST /automation/runs` | script_runs | `job-history.js`, `scheduler.test.js`, `automation.e2e-spec` | Script | DONE |

@@ -44,3 +44,13 @@ Các mục ở đây là giả định **có thể cấu hình**; đổi giả �
 - Không có PC Agent: trạng thái máy chỉ gồm `NORMAL/MAINTENANCE`, không có Online/Offline.
 - Một instance API (không cần distributed lock ngoài DB).
 - Hủy phiên (`CANCELLED`) để ở Backlog P1.
+
+
+## Phase 3–4 (2026-11-23)
+
+- Thời điểm `state_since` tách khỏi `last_observed_at`: heartbeat làm mới tình trạng kết nối mà không khởi động lại bộ đếm lệch ghế/phiên. Quan sát cùng timestamp được lưu stale để không lật trạng thái theo thứ tự request.
+- Monitor xử lý camera stale trước mismatch, khóa camera trước ghế và phát SSE sau commit. Camera mới chưa nhận quan sát giữ UNKNOWN; camera tắt/đổi nguồn đưa trạng thái ghế về UNKNOWN.
+- `CAMERA_SECRET_KEY` là base64 32 byte AES-256-GCM, giữ ổn định qua lần khởi động. API không có endpoint trả nguồn camera thô. Python dùng cấu hình nguồn cục bộ; ảnh mẫu vẽ ROI không tải lên API.
+- API tạo anomaly và đọc cảnh báo được triển khai tối thiểu sớm để `rules:detect --post`/`alerts:send` ở Phase 4 chạy thật. Dashboard phân tích, vòng đời xử lý cảnh báo và đánh giá analytics vẫn ở Phase 5.
+- Chưa có video phòng máy có nhãn/quyền sử dụng trong repo. Công cụ đánh giá được kiểm thử và có đo baseline/smoothing bằng FakeDetector trên video tổng hợp, ghi rõ SIMULATED. Các số này không đại diện độ chính xác/FPS của YOLO; task 3.8 và gate dữ liệu thật còn mở.
+- Mã hiện thực nằm trong feature branch hiện có; chưa tạo commit, push hay merge trong lượt này. Evidence/báo cáo được lưu trong docs để người dùng kiểm tra.

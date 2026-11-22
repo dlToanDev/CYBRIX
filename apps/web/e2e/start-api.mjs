@@ -1,5 +1,6 @@
 // Dựng API thật cho Playwright: schema riêng `e2e_web` trong DB test → migrate → seed → chạy API cổng 3100.
 // Chỉ đụng tới schema e2e_web (do chính script này tạo), không đụng dữ liệu khác.
+import { randomBytes } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -26,6 +27,7 @@ const env = {
   NODE_ENV: 'test',
   DATABASE_URL,
   PORT: '3100',
+  CAMERA_SECRET_KEY: randomBytes(32).toString('base64'),
   CORS_ORIGINS: 'http://localhost:5174',
   LOGIN_RATE_LIMIT_PER_MINUTE: '1000',
 };

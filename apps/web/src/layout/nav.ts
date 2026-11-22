@@ -15,5 +15,6 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/users', label: 'Người dùng', permission: 'users.read' },
   { to: '/security', label: 'Security', permission: 'events.read' },
   { to: '/cameras', label: 'Camera', permission: 'cameras.manage' },
+  { to: '/automation', label: 'Tự động hóa', permission: 'automation.read' },
   { to: '/analytics', label: 'Analytics', permission: 'analytics.read' },
 ];
