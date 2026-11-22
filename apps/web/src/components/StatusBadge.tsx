@@ -8,6 +8,10 @@ const TONES: Record<string, string> = {
   PAUSED: 'bg-amber-100 text-amber-800',
   MAINTENANCE: 'bg-slate-200 text-slate-700',
   ENDED: 'bg-slate-100 text-slate-600',
+  OPEN: 'bg-rose-100 text-rose-800',
+  INVESTIGATING: 'bg-amber-100 text-amber-800',
+  RESOLVED: 'bg-emerald-100 text-emerald-800',
+  FALSE_POSITIVE: 'bg-slate-100 text-slate-600',
 };
 const LABELS: Record<string, string> = {
   ACTIVE: 'Hoạt động',
@@ -17,6 +21,10 @@ const LABELS: Record<string, string> = {
   PAUSED: 'Tạm dừng',
   MAINTENANCE: 'Bảo trì',
   ENDED: 'Đã kết thúc',
+  OPEN: 'Chưa xử lý',
+  INVESTIGATING: 'Đang điều tra',
+  RESOLVED: 'Đã giải quyết',
+  FALSE_POSITIVE: 'Báo động giả',
 };
 
 export function StatusBadge({ status, label }: { status: string; label?: string }) {

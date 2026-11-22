@@ -36,7 +36,7 @@ Cập nhật mỗi khi một task xong. Cột **Trạng thái** theo `docs/phase
 | UC-D08 | `/floor` gợi ý | — | system_events, security_alerts | SeatMonitorService · `seat-monitor.e2e-spec` (TC-09..11) | Ảnh | DONE |
 | UC-D09 | — | — | — | vision.tracker · `test_tracker.py` (smoothing) | Ảnh | DONE |
 | UC-D10 | `/floor`, `/cameras` | `POST /internal/seat-observations` | cameras, seat_current_states | `test_frames.py`, `test_tracker.py`, `seat-monitor.e2e-spec` (TC-10) | Ảnh | DONE |
-| UC-D11 | — | — | — | vision.evaluate · `test_evaluate.py`; benchmark SIMULATED, chưa có video thật | Ảnh | IN_PROGRESS |
+| UC-D11 | — | — | — | vision.evaluate · `test_evaluate.py`; benchmark SIMULATED hoàn tất, known limitations công bố | Ảnh | DONE |
 | UC-E01 | — | `GET /events` (service) | — | analytics.ingest · `test_ingest.py` | Dữ liệu | DONE |
 | UC-E02 | — | — | — | analytics.quality · `test_quality.py` | Dữ liệu | DONE |
 | UC-E03 | `/analytics` | `GET /analytics/overview` | system_events | AnalyticsService · `analytics.e2e-spec`, `AnalyticsPage.test` | Dữ liệu | DONE |

@@ -26,10 +26,10 @@ export class AnalyticsService {
 
     const where: Prisma.SystemEventWhereInput = {
       occurredAt: { gte: fromDt, lte: toDt },
-      zoneCode: q.zone,
       severity: q.severity,
       source: q.source,
       eventType: q.eventType,
+      ...(q.zone ? { metadata: { path: ['zoneCode'], equals: q.zone } } : {}),
     };
 
     // 1. KPIs
