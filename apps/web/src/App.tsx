@@ -1,6 +1,7 @@
 import { CamerasPage } from './pages/cameras/CamerasPage';
 import { AutomationPage } from './pages/automation/AutomationPage';
 import { SecurityPage } from './pages/security/SecurityPage';
+import { AnalyticsPage } from './pages/analytics/AnalyticsPage';
 import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { RequireAuth, RequirePermission } from './auth/RequirePermission';
@@ -44,6 +45,7 @@ export function App() {
         <Route path="cameras" element={guard('cameras.manage', <CamerasPage />)} />
         <Route path="automation" element={guard('automation.read', <AutomationPage />)} />
         <Route path="security" element={guard('events.read', <SecurityPage />)} />
+        <Route path="analytics" element={guard('analytics.read', <AnalyticsPage />)} />
         <Route path="account" element={<ChangePasswordPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

@@ -64,6 +64,16 @@ export class AnomaliesController {
           producer: candidate.producer,
         },
       });
+      const targetEids = (candidate.source_event_ids || []).slice(0, 50);
+      const matchedEvents = targetEids.length > 0
+        ? await tx.systemEvent.findMany({
+            where: { eventId: { in: targetEids } },
+            take: 50,
+          })
+        : [];
+      const matchedMap = new Set(matchedEvents.map((e) => e.eventId));
+      const missingEventIds = targetEids.filter((eid) => !matchedMap.has(eid));
+
       const { alert, created } = await this.alerts.createIfAbsent(
         {
           alertKey: `anomaly:${anomaly.id}`,
@@ -77,6 +87,8 @@ export class AnomaliesController {
             sourceEventIds: candidate.source_event_ids,
             ruleVersion: candidate.rule_version,
             producer: candidate.producer,
+            events: matchedEvents,
+            missingEventIds,
           },
           anomalyId: anomaly.id,
         },

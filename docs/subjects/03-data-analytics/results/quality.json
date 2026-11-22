@@ -1,0 +1,27 @@
+{
+  "rows": 1000,
+  "duplicates_removed": 0,
+  "missing_by_column": {
+    "event_id": 0,
+    "event_type": 0,
+    "occurred_at": 0,
+    "actor_id": 0,
+    "actor_type": 0,
+    "entity_type": 727,
+    "entity_id": 725,
+    "request_id": 16,
+    "severity": 0,
+    "source": 0,
+    "zone_code": 0,
+    "metadata": 0
+  },
+  "invalid_timestamps": 0,
+  "unknown_event_types": 0,
+  "time_range": {
+    "min": "2026-11-15T00:17:36.000Z",
+    "max": "2026-11-21T16:30:00.000Z"
+  },
+  "events_by_source": {
+    "SIMULATED": 1000
+  }
+}

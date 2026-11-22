@@ -37,14 +37,18 @@ Cập nhật mỗi khi một task xong. Cột **Trạng thái** theo `docs/phase
 | UC-D09 | — | — | — | vision.tracker · `test_tracker.py` (smoothing) | Ảnh | DONE |
 | UC-D10 | `/floor`, `/cameras` | `POST /internal/seat-observations` | cameras, seat_current_states | `test_frames.py`, `test_tracker.py`, `seat-monitor.e2e-spec` (TC-10) | Ảnh | DONE |
 | UC-D11 | — | — | — | vision.evaluate · `test_evaluate.py`; benchmark SIMULATED, chưa có video thật | Ảnh | IN_PROGRESS |
-| UC-E01 | — | `GET /events` (service) | — | analytics.ingest · `test_ingest.py` | Dữ liệu | TODO |
-| UC-E02 | — | — | — | analytics.quality · `test_quality.py` | Dữ liệu | TODO |
-| UC-E03 | `/analytics` | `GET /analytics/overview` | system_events | AnalyticsService · `analytics.e2e-spec` | Dữ liệu | TODO |
-| UC-E04 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.failed_login · `test_rules.py`, `detect-rules.test.js` | Dữ liệu | TODO |
-| UC-E05 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.access_denied · `test_rules.py` | Dữ liệu | TODO |
-| UC-E06 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.off_hours · `test_rules.py` | Dữ liệu | TODO |
-| UC-E07 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.seat_mismatch · `test_rules.py` | Dữ liệu | TODO |
-| UC-E08 | `/security` | `GET/PATCH /security-alerts` | security_alerts, alert_status_history | AlertsService · `alerts.e2e-spec` (TC-08, TC-15) | Dữ liệu | TODO |
+| UC-E01 | — | `GET /events` (service) | — | analytics.ingest · `test_ingest.py` | Dữ liệu | DONE |
+| UC-E02 | — | — | — | analytics.quality · `test_quality.py` | Dữ liệu | DONE |
+| UC-E03 | `/analytics` | `GET /analytics/overview` | system_events | AnalyticsService · `analytics.e2e-spec`, `AnalyticsPage.test` | Dữ liệu | DONE |
+| UC-E04 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.failed_login · `test_rules.py`, `detect-rules.test.js` | Dữ liệu | DONE |
+| UC-E05 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.access_denied · `test_rules.py` | Dữ liệu | DONE |
+| UC-E06 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.off_hours · `test_rules.py` | Dữ liệu | DONE |
+| UC-E07 | `/security` | `POST /internal/anomalies` | anomaly_results | rules.seat_mismatch · `test_rules.py` | Dữ liệu | DONE |
+| UC-E08 | `/security` | `GET/PATCH /security-alerts` | security_alerts, alert_status_history | AlertsService · `alerts.e2e-spec` (TC-08, TC-15), `AlertDetailDrawer.test` | Dữ liệu | DONE |
+| UC-E09 | — | — | — | features.build · `test_features.py` | Dữ liệu | DONE |
+| UC-E10 | `/analytics` | — | — | EDA notebook 01 · `01_eda.ipynb` | Dữ liệu | DONE |
+| UC-E11 | — | — | — | Evaluation pipeline · `test_evaluate.py`, `02_rules_evaluation.ipynb` | Dữ liệu | DONE |
+| UC-E13 | — | — | — | Isolation Forest · `test_ml.py`, `03_isolation_forest.ipynb` | Dữ liệu | DONE |
 | UC-F01 | — | `GET /events` | — | `collect-logs.test.js` (TC-12) | Script | DONE |
 | UC-F02 | — | — | — | `process-logs.test.js` | Script | DONE |
 | UC-F03 | — | `POST /internal/seat-observations` | — | `sync-seats.test.js` | Script | DONE |

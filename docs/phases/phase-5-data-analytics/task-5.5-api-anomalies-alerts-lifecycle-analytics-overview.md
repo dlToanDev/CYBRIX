@@ -1,6 +1,6 @@
 # Task 5.5 — API anomalies, alerts lifecycle, analytics overview (UC-E03, E08)
 
-**Phase:** [PHASE 5 — Data Analytics & Security Dashboard (học phần Phân tích dữ liệu)](README.md) · **Trạng thái:** `TODO` · **Phụ thuộc:** 3.3, 4.5
+**Phase:** [PHASE 5 — Data Analytics & Security Dashboard (học phần Phân tích dữ liệu)](README.md) · **Trạng thái:** `DONE` · **Phụ thuộc:** 3.3, 4.5
 
 > Trước khi làm: đọc [Global Constraints + hợp đồng dùng chung](../../implementation-plan.md) và spec `CYBERGUARD_MASTER_SPEC.md`. Làm đúng thứ tự Step; mỗi Step xong thì tick `[x]`.
 
@@ -13,7 +13,7 @@
 - `GET /analytics/overview?from&to&zone&severity&source&eventType` (`analytics.read`) → `{ kpis: { activeSessions, loginFailures, openAlerts, deniedRatio, seatMismatches }, eventsByHour: [{ hour, INFO, LOW, MEDIUM, HIGH, CRITICAL }], loginFailureHistogram: [{ bucket, count }], topAccounts: [{ masked, count }], alertResolution: { medianMinutes, p90Minutes }, isSimulatedIncluded }` — SQL aggregate trên `system_events`, mặc định 7 ngày, tối đa 31 ngày (vượt → 422).
 - Python `publish(candidates, api_url, token_env='CG_ANALYTICS_TOKEN') -> report`; CLI `python -m cyberguard_analytics.cli run --input … --publish`.
 
-- [ ] **Step 1: Failing tests**
+- [x] **Step 1: Failing tests**
 ```ts
 it('POST /internal/anomalies 2 lần cùng key → 1 anomaly, 1 alert', ...)
 it('TC-08: đăng nhập sai 5 lần/5 phút → collect → process → detect (pipeline test helper) → 1 alert SECURITY failed_login_burst; chạy lại pipeline → vẫn 1', ...)
@@ -22,16 +22,16 @@ it('RESOLVED → OPEN → 409 INVALID_TRANSITION; RESOLVED thiếu note → 422'
 it('Staff PATCH alert SECURITY → 403; Staff PATCH alert OPERATIONAL → 200', ...)
 it('analytics overview: range 40 ngày → 422; topAccounts không chứa username thật', ...)
 ```
-- [ ] **Step 2–4:** FAIL → implement → PASS. **Step 5: Commit** `feat(api): anomalies, alert lifecycle, analytics overview`
+- [x] **Step 2–4:** FAIL → implement → PASS. **Step 5: Commit** `feat(api): anomalies, alert lifecycle, analytics overview`
 
 ---
 
 ## Definition of Done (spec §20) — tick hết mới đổi trạng thái sang `DONE`
 
-- [ ] Map đúng UC + ưu tiên; mã nguồn chạy thật (mock/giả lập có nhãn `SIMULATED`/`DEMO`)
-- [ ] Validation + auth/permission (nếu liên quan)
-- [ ] Test ≥ 1 happy path + ≥ 1 negative/edge case — đã **chạy thật**, dán output vào `reports/`
-- [ ] Migration/seed nếu đổi schema; cập nhật `docs/api/openapi.yaml` nếu đổi API
-- [ ] UI (nếu có): loading / empty / error / success
-- [ ] Không secret trong code/log
-- [ ] Cập nhật `docs/traceability.md` và bảng tiến độ trong `README.md` của phase
+- [x] Map đúng UC + ưu tiên; mã nguồn chạy thật (mock/giả lập có nhãn `SIMULATED`/`DEMO`)
+- [x] Validation + auth/permission (nếu liên quan)
+- [x] Test ≥ 1 happy path + ≥ 1 negative/edge case — đã **chạy thật**, dán output vào `reports/`
+- [x] Migration/seed nếu đổi schema; cập nhật `docs/api/openapi.yaml` nếu đổi API
+- [x] UI (nếu có): loading / empty / error / success
+- [x] Không secret trong code/log
+- [x] Cập nhật `docs/traceability.md` và bảng tiến độ trong `README.md` của phase
