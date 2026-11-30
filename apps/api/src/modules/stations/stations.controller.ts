@@ -3,7 +3,7 @@ import type { UserActor } from '../../common/actor';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator';
 import { RequirePermissions } from '../../common/decorators/require.decorator';
 import { UuidParam } from '../../common/pipes';
-import { AssignSeatDto, CreateStationDto, ListStationsDto, MaintenanceDto, UpdateStationDto } from './stations.dto';
+import { AssignSeatDto, BulkCreateStationsDto, CreateStationDto, ListStationsDto, MaintenanceDto, UpdateStationDto } from './stations.dto';
 import { StationsService } from './stations.service';
 
 @Controller('stations')
@@ -26,6 +26,12 @@ export class StationsController {
   @RequirePermissions('stations.manage')
   create(@CurrentActor() actor: UserActor, @Body() dto: CreateStationDto) {
     return this.stations.create(actor.id, dto);
+  }
+
+  @Post('bulk')
+  @RequirePermissions('stations.manage')
+  createBulk(@CurrentActor() actor: UserActor, @Body() dto: BulkCreateStationsDto) {
+    return this.stations.createBulk(actor.id, dto);
   }
 
   @Patch(':id')

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CyberGuard · IoT Lab</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"
+        ><span class="logo">C</span><span>CyberGuard <small>IoT Lab</small></span></a
+      >
+      <div class="header-right">
+        <span class="demo-badge">SIMULATED</span><span id="mode" class="mode">Đang kết nối…</span>
+      </div>
+    </header>
+    <main>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">KHÔNG GIAN THỬ NGHIỆM</p>
+          <h1>Ghế thông minh, không cần phần cứng.</h1>
+          <p class="intro">
+            Điều chỉnh cảm biến, quan sát tín hiệu đi qua ESP32 và theo dõi trạng thái từng ghế.
+          </p>
+        </div>
+        <a class="text-link" href="http://localhost:5173/floor" target="_blank" rel="noreferrer"
+          >Mở sơ đồ CyberGuard ↗</a
+        >
+      </div>
+      <div id="error" role="alert" class="error hidden"></div>
+      <section class="toolbar" aria-label="Điều khiển thiết bị">
+        <div>
+          <span id="connection-dot" class="dot"></span
+          ><strong id="connection-label">ESP32 đang khởi động</strong
+          ><small id="transport-caption">Mô phỏng tại máy · không gửi vào API</small>
+        </div>
+        <div class="toolbar-actions">
+          <label
+            >Nguồn dữ liệu
+            <select id="source" disabled>
+              <option value="virtual">Cảm biến ảo tại máy</option>
+              <option value="wokwi">ESP32 / Wokwi</option>
+            </select></label
+          ><button id="connection" class="secondary" disabled>Ngắt ESP32</button>
+        </div>
+      </section>
+      <div class="workspace">
+        <div class="left-column">
+          <section class="panel room-panel" aria-labelledby="room-title">
+            <div class="panel-head">
+              <div>
+                <h2 id="room-title">Phòng máy 3D</h2>
+                <p>Hai góc máy, một ESP32 · đồng bộ trực tiếp với cảm biến</p>
+              </div>
+              <span class="small-tag">SIMULATED</span>
+            </div>
+            <div class="room-tools" role="group" aria-label="Góc nhìn 3D">
+              <div class="room-views">
+                <button type="button" class="secondary" data-view="perspective" aria-pressed="true">
+                  Phối cảnh
+                </button>
+                <button type="button" class="secondary" data-view="front" aria-pressed="false">
+                  Mặt trước
+                </button>
+                <button type="button" class="secondary" data-view="top" aria-pressed="false">Từ trên</button>
+              </div>
+              <div class="room-zoom">
+                <button type="button" class="secondary" id="room-zoom-in" aria-label="Phóng to cảnh 3D">
+                  +
+                </button>
+                <button type="button" class="secondary" id="room-zoom-out" aria-label="Thu nhỏ cảnh 3D">
+                  −
+                </button>
+                <button type="button" class="secondary" id="room-reset">Đặt lại</button>
+              </div>
+            </div>
+            <div class="room-viewport">
+              <canvas
+                id="room-canvas"
+                tabindex="0"
+                aria-label="Mô phỏng phòng máy 3D. Kéo để xoay, dùng phím mũi tên để đổi góc; phím cộng và trừ để thu phóng. Trạng thái từng ghế có ở ngay bên dưới."
+              >
+                Trình duyệt không hỗ trợ canvas. Dùng bảng điều khiển ghế bên dưới để xem và thử cảm biến.
+              </canvas>
+              <span class="room-watermark">CYBERGUARD <b>/ DIGITAL LAB</b></span>
+              <span id="room-link" class="room-link">Đang đợi cảm biến…</span>
+              <p class="room-gesture">Kéo để xoay · Cuộn để thu phóng</p>
+            </div>
+            <div class="room-seat-list" role="group" aria-label="Trạng thái ghế trong cảnh 3D">
+              <button type="button" id="room-seat-S-08" class="room-seat" aria-pressed="true">
+                <i></i><b>S-08</b><span class="room-seat-status">Chưa rõ</span
+                ><small class="room-seat-distance">— cm</small>
+              </button>
+              <button type="button" id="room-seat-S-09" class="room-seat" aria-pressed="false">
+                <i></i><b>S-09</b><span class="room-seat-status">Chưa rõ</span
+                ><small class="room-seat-distance">— cm</small>
+              </button>
+            </div>
+            <div class="room-bottom">
+              <label><input id="room-beams" type="checkbox" checked /> Hiện tia đo</label>
+              <a id="room-edit" href="#card-S-08">Điều chỉnh S-08 ↓</a>
+            </div>
+            <p class="room-explanation">
+              Người và màu ghế thể hiện kết quả sau bộ lọc 3 mẫu. Tia đo thể hiện khoảng cách hiện tại; mất
+              tín hiệu hiển thị Chưa rõ.
+            </p>
+          </section>
+          <details class="panel circuit-panel">
+            <summary class="circuit-summary">Xem sơ đồ mạch ESP32 và đường đi tín hiệu</summary>
+            <div class="panel-head">
+              <div>
+                <h2>Đường đi của một tín hiệu</h2>
+                <p>Cảm biến khoảng cách → ESP32 → adapter → trạng thái ghế</p>
+              </div>
+              <span class="small-tag">HC-SR04 × 2</span>
+            </div>
+            <svg
+              viewBox="0 0 800 330"
+              class="circuit"
+              role="img"
+              aria-label="Sơ đồ ESP32 kết nối hai cảm biến khoảng cách của ghế S-08 và S-09"
+            >
+              <defs>
+                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <circle cx="1" cy="1" r="1" fill="#dce4ed" />
+                </pattern>
+              </defs>
+              <rect width="800" height="330" fill="url(#grid)" />
+              <path class="wire wire-a" d="M220 105H290V145H340" />
+              <path class="wire wire-b" d="M220 245H290V205H340" />
+              <path class="wire wire-output" d="M464 175H550" />
+              <g transform="translate(60 65)">
+                <rect width="160" height="80" rx="12" class="sensor-board" />
+                <circle cx="44" cy="40" r="24" class="transducer" />
+                <circle cx="115" cy="40" r="24" class="transducer" />
+                <circle cx="44" cy="40" r="16" class="sensor-inner" />
+                <circle cx="115" cy="40" r="16" class="sensor-inner" />
+                <text x="80" y="110" text-anchor="middle" class="svg-label">S-08 · TRIG 18 / ECHO 19</text>
+              </g>
+              <g transform="translate(60 205)">
+                <rect width="160" height="80" rx="12" class="sensor-board" />
+                <circle cx="44" cy="40" r="24" class="transducer" />
+                <circle cx="115" cy="40" r="24" class="transducer" />
+                <circle cx="44" cy="40" r="16" class="sensor-inner" />
+                <circle cx="115" cy="40" r="16" class="sensor-inner" />
+                <text x="80" y="110" text-anchor="middle" class="svg-label">S-09 · TRIG 22 / ECHO 23</text>
+              </g>
+              <g transform="translate(340 90)">
+                <rect width="124" height="170" rx="12" class="esp-board" />
+                <rect x="14" y="15" width="96" height="80" rx="5" class="esp-shield" />
+                <path d="M34 34H92V47H48V60H92V73H34" fill="none" stroke="#b7c9d9" stroke-width="3" />
+                <text x="62" y="119" text-anchor="middle" class="esp-text">ESP32</text>
+                <text x="62" y="139" text-anchor="middle" class="esp-sub">Wi-Fi · HTTP</text>
+                <circle id="esp-led" cx="97" cy="151" r="4" fill="#34d399" />
+              </g>
+              <g transform="translate(550 115)">
+                <rect width="195" height="120" rx="14" class="adapter-box" />
+                <text x="98" y="37" text-anchor="middle" class="adapter-title">CYBERGUARD</text>
+                <text x="98" y="63" text-anchor="middle" class="adapter-sub">Adapter quan sát ghế</text>
+                <rect x="28" y="78" width="139" height="25" rx="6" fill="#edf5ff" />
+                <text id="diagram-state" x="98" y="95" text-anchor="middle" class="adapter-code">
+                  BẢN XEM TẠI MÁY
+                </text>
+              </g>
+            </svg>
+            <div class="legend">
+              <span><i class="swatch green"></i> Có người ≤ 70 cm</span
+              ><span><i class="swatch blue"></i> Trống ≥ 100 cm</span
+              ><span><i class="swatch gray"></i> Không có mẫu hợp lệ → Chưa rõ</span>
+            </div>
+          </details>
+          <div id="seats" class="seat-grid"></div>
+          <section class="note">
+            <span class="note-icon">i</span>
+            <p>
+              Ba mẫu liên tiếp mới đổi trạng thái; vùng 70–100 cm giữ trạng thái trước đó. Mất cảm biến 5 giây
+              → <b>Chưa rõ</b>. Khi ngắt cả thiết bị, backend dùng ngưỡng mất tín hiệu mặc định 30 giây. Cảnh
+              báo có người nhưng không có phiên giữ ngưỡng 180 giây.
+            </p>
+          </section>
+        </div>
+        <aside class="right-column">
+          <section class="panel delivery-panel">
+            <div class="panel-head">
+              <h2>Kết nối hệ thống</h2>
+              <span id="api-badge" class="small-tag">XEM TRƯỚC</span>
+            </div>
+            <p id="api-detail" class="muted">Dữ liệu được mô phỏng tại máy. API chưa được kết nối.</p>
+            <div class="stats">
+              <div><b id="accepted">0</b><span>API nhận</span></div>
+              <div><b id="queued">0</b><span>Chờ gửi</span></div>
+              <div><b id="rejected">0</b><span>Từ chối</span></div>
+            </div>
+            <p class="subtle">Nguồn luôn là SIMULATED. Adapter chỉ gửi quan sát ghế.</p>
+          </section>
+          <section class="panel event-panel">
+            <div class="panel-head">
+              <h2>Nhật ký tín hiệu</h2>
+              <span id="event-count" class="small-tag">0 sự kiện</span>
+            </div>
+            <div id="events" class="event-list" aria-live="polite">
+              <p class="muted">Đang đợi tín hiệu đầu tiên…</p>
+            </div>
+            <details>
+              <summary>Xem payload quan sát gần nhất</summary>
+              <pre id="payload">Chưa có dữ liệu</pre>
+            </details>
+          </section>
+          <details class="panel wokwi-panel">
+            <summary>Chạy bằng ESP32 trong Wokwi</summary>
+            <p>
+              Tải hai file, tạo dự án ESP32 trong Wokwi và dùng Private Gateway để nối về máy. Khóa dưới đây
+              chỉ ghép nối bản demo này.
+            </p>
+            <div class="download-links">
+              <a href="/wokwi/diagram.json" download>Sơ đồ mạch ↓</a
+              ><a href="/wokwi/sketch.ino" download>Mã ESP32 ↓</a>
+            </div>
+            <label
+              >Khóa ghép nối tạm thời
+              <input id="pairing-key" type="password" readonly autocomplete="off" /></label
+            ><button id="copy-key" class="secondary">Sao chép khóa</button>
+            <p class="subtle">
+              Điền khóa vào DEMO_KEY trong sketch, chọn nguồn ESP32 / Wokwi phía trên. Bản cảm biến ảo tại máy
+              không cần tài khoản Wokwi.
+            </p>
+          </details>
+        </aside>
+      </div>
+      <footer>
+        CyberGuard IoT Lab <span>·</span> ESP32 + HC-SR04 <span>·</span> Mô phỏng tín hiệu cảm biến, không
+        đánh giá độ chính xác YOLO.
+      </footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -16,6 +16,14 @@ import { FloorPage } from './pages/floor/FloorPage';
 import { PricingPage } from './pages/pricing/PricingPage';
 import { SessionsPage } from './pages/sessions/SessionsPage';
 import { StationsPage } from './pages/stations/StationsPage';
+import { QrPaymentsPage } from './pages/payments/QrPaymentsPage';
+import { ClientPage } from './pages/client/ClientPage';
+import { ChatPage } from './pages/chat/ChatPage';
+import { MenuPage } from './pages/orders/MenuPage';
+import { OrdersPage } from './pages/orders/OrdersPage';
+import { AnnouncementsPage } from './pages/announcements/AnnouncementsPage';
+import { AnnouncementPopup } from './pages/announcements/AnnouncementPopup';
+import { CustomerHome } from './pages/account/CustomerHome';
 
 const Forbidden = <NotFoundPage title="Bạn không có quyền xem trang này" />;
 const guard = (code: string, el: ReactNode) => (
@@ -26,30 +34,40 @@ const guard = (code: string, el: ReactNode) => (
 
 export function App() {
   return (
-    <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route
-        element={
-          <RequireAuth>
-            <AppLayout />
-          </RequireAuth>
-        }
-      >
-        <Route index element={<DashboardPage />} />
-        <Route path="users" element={guard('users.read', <UsersPage />)} />
-        <Route path="floor" element={guard('stations.read', <FloorPage />)} />
-        <Route path="sessions" element={guard('sessions.read', <SessionsPage />)} />
-        <Route path="customers" element={guard('customers.read', <CustomersPage />)} />
-        <Route path="stations" element={guard('stations.read', <StationsPage />)} />
-        <Route path="pricing" element={guard('pricing.read', <PricingPage />)} />
-        <Route path="cameras" element={guard('cameras.manage', <CamerasPage />)} />
-        <Route path="automation" element={guard('automation.read', <AutomationPage />)} />
-        <Route path="security" element={guard('events.read', <SecurityPage />)} />
-        <Route path="analytics" element={guard('analytics.read', <AnalyticsPage />)} />
-        <Route path="account" element={<ChangePasswordPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      <AnnouncementPopup />
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/client" element={<ClientPage />} />
+        <Route
+          element={
+            <RequireAuth>
+              <AppLayout />
+            </RequireAuth>
+          }
+        >
+          <Route index element={<DashboardPage />} />
+          <Route path="member" element={guard('self.read', <CustomerHome />)} />
+          <Route path="users" element={guard('users.read', <UsersPage />)} />
+          <Route path="floor" element={guard('stations.read', <FloorPage />)} />
+          <Route path="sessions" element={guard('sessions.read', <SessionsPage />)} />
+          <Route path="qr-payments" element={guard('payments.confirm', <QrPaymentsPage />)} />
+          <Route path="chat" element={<ChatPage />} />
+          <Route path="menu" element={guard('menu.manage', <MenuPage />)} />
+          <Route path="announcements" element={guard('announcements.manage', <AnnouncementsPage />)} />
+          <Route path="orders" element={<OrdersPage />} />
+          <Route path="customers" element={guard('customers.read', <CustomersPage />)} />
+          <Route path="stations" element={guard('stations.read', <StationsPage />)} />
+          <Route path="pricing" element={guard('pricing.read', <PricingPage />)} />
+          <Route path="cameras" element={guard('cameras.manage', <CamerasPage />)} />
+          <Route path="automation" element={guard('automation.read', <AutomationPage />)} />
+          <Route path="security" element={guard('events.read', <SecurityPage />)} />
+          <Route path="analytics" element={guard('analytics.read', <AnalyticsPage />)} />
+          <Route path="account" element={<ChangePasswordPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }

@@ -54,6 +54,7 @@ export class PaymentsService {
         data: { status: 'CONFIRMED', method: 'CASH', confirmedBy: actorId, confirmedAt: this.clock.now() },
       });
       if (p.sessionId) await tx.gamingSession.update({ where: { id: p.sessionId }, data: { paymentStatus: 'CONFIRMED' } });
+      await tx.qrTransfer.updateMany({ where: { paymentId: id, status: 'PENDING' }, data: { status: 'CANCELLED' } });
       await this.audit.log(
         {
           actorId,

@@ -32,15 +32,16 @@
 
 ## Kết quả đánh giá 6 nhóm quy luật bất thường (Evaluation Metrics)
 
-| Quy luật bất thường | TP | FP | FN | Precision | Recall | F1 Score |
-|---|---|---|---|---|---|---|
-| `brute_force_login` | 5 | 0 | 0 | 100.0% | 100.0% | 1.000 |
-| `access_denied_burst` | 4 | 0 | 0 | 100.0% | 100.0% | 1.000 |
-| `off_hours_price_change` | 3 | 0 | 0 | 100.0% | 100.0% | 1.000 |
-| `off_hours_role_change` | 4 | 0 | 0 | 100.0% | 100.0% | 1.000 |
-| `seat_occupied_no_session` | 3 | 0 | 0 | 100.0% | 100.0% | 1.000 |
-| `refund_repeat` | 4 | 1 | 0 | 80.0% | 100.0% | 0.889 |
-| **Tổng thể (Overall)** | **23** | **1** | **0** | **95.8%** | **100.0%** | **0.979** |
+Đơn vị đánh giá: scenario trong phạm vi từng rule (mỗi scenario anomaly tối đa 1 TP; candidate trùng scenario đếm riêng ở cột *Trùng*, không tính TP/FP). Số liệu chạy lại 2026-11-30 từ `02_rules_evaluation.ipynb`:
+
+| Rule | Scenario | Candidate | TP | FP | FN | Trùng | Precision | Recall | F1 Score |
+|---|---|---|---|---|---|---|---|---|---|
+| `failed_login_burst` (`brute_force_login`) | 4 | 4 | 4 | 0 | 0 | 0 | 100.0% | 100.0% | 1.000 |
+| `access_denied_burst` | 4 | 4 | 4 | 0 | 0 | 0 | 100.0% | 100.0% | 1.000 |
+| `off_hours_sensitive_change` (`off_hours_price_change` + `off_hours_role_change`) | 7 | 7 | 7 | 0 | 0 | 0 | 100.0% | 100.0% | 1.000 |
+| `seat_session_mismatch` (`seat_occupied_no_session`) | 4 | 4 | 4 | 0 | 0 | 0 | 100.0% | 100.0% | 1.000 |
+| `refund_repeat` | 4 | 5 | 4 | 1 | 0 | 0 | 80.0% | 100.0% | 0.889 |
+| **Tổng thể (Overall)** | **23** | **24** | **23** | **1** | **0** | **0** | **95.8%** | **100.0%** | **0.979** |
 
 *Ghi chú:*
 - Trường hợp False Positive duy nhất của `refund_repeat` đến từ một ca thử nghiệm cố tình tạo 3 giao dịch hoàn tiền rải rác trong ca làm việc bình thường của nhân viên hỗ trợ khách hàng, phản ánh đúng đặc tính phát hiện nhạy của ngưỡng trong môi trường vận hành thực tế.

@@ -1,0 +1,3 @@
+ALTER TABLE "zones"
+  ADD COLUMN "floor_layout" JSONB NOT NULL DEFAULT '{}',
+  ADD COLUMN "layout_version" INTEGER NOT NULL DEFAULT 0;

@@ -18,10 +18,10 @@ export class SessionStore {
   ) {}
 
   /** Tạo phiên đăng nhập; DB chỉ lưu sha256 của token. */
-  async create(userId: string, ip?: string, userAgent?: string) {
+  async create(userId: string, ip?: string, userAgent?: string, tx?: Prisma.TransactionClient) {
     const token = randomToken();
     const csrfToken = randomToken();
-    const session = await this.prisma.authSession.create({
+    const session = await (tx ?? this.prisma).authSession.create({
       data: {
         userId,
         tokenHash: sha256(token),
@@ -38,7 +38,9 @@ export class SessionStore {
   async validate(token: string): Promise<ValidSession | null> {
     const s = await this.prisma.authSession.findUnique({
       where: { tokenHash: sha256(token) },
-      include: { user: { include: { role: { include: { permissions: { include: { permission: true } } } } } } },
+      include: {
+        user: { include: { role: { include: { permissions: { include: { permission: true } } } } } },
+      },
     });
     if (!s || s.revokedAt) return null;
     const now = Date.now();
@@ -54,10 +56,17 @@ export class SessionStore {
   }
 
   async revoke(sessionId: string): Promise<void> {
-    await this.prisma.authSession.updateMany({ where: { id: sessionId, revokedAt: null }, data: { revokedAt: new Date() } });
+    await this.prisma.authSession.updateMany({
+      where: { id: sessionId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
   }
 
-  async revokeAllForUser(userId: string, exceptSessionId?: string, tx?: Prisma.TransactionClient): Promise<void> {
+  async revokeAllForUser(
+    userId: string,
+    exceptSessionId?: string,
+    tx?: Prisma.TransactionClient,
+  ): Promise<void> {
     await (tx ?? this.prisma).authSession.updateMany({
       where: { userId, revokedAt: null, ...(exceptSessionId ? { id: { not: exceptSessionId } } : {}) },
       data: { revokedAt: new Date() },

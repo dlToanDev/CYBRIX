@@ -9,6 +9,7 @@
     "db:migrate": "dotenv -e ../../.env -- prisma migrate deploy",
     "db:migrate:dev": "dotenv -e ../../.env -- prisma migrate dev",
     "db:seed": "dotenv -e ../../.env -- ts-node --transpile-only prisma/seed.ts",
+    "db:seed:menu": "dotenv -e ../../.env -- ts-node --transpile-only prisma/menu-seed.ts",
     "test": "jest --config jest.config.js",
     "test:e2e": "jest --config jest.e2e.config.js --runInBand"
   },
@@ -30,7 +31,9 @@
     "nestjs-cls": "4.5.0",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
+    "sharp": "^0.35.5",
     "ulid": "2.4.0",
+    "vietqr": "^1.2.0",
     "zod": "3.25.76"
   },
   "devDependencies": {

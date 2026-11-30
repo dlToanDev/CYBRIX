@@ -10,6 +10,7 @@ const DEFAULT_CODES: Record<number, [string, string]> = {
   403: ['FORBIDDEN', 'Bạn không có quyền thực hiện thao tác này'],
   404: ['NOT_FOUND', 'Không tìm thấy'],
   409: ['CONFLICT', 'Xung đột dữ liệu'],
+  413: ['PAYLOAD_TOO_LARGE', 'Dữ liệu tải lên quá lớn'],
   422: ['VALIDATION_FAILED', 'Dữ liệu không hợp lệ'],
   429: ['RATE_LIMITED', 'Quá nhiều yêu cầu, vui lòng thử lại sau'],
 };
@@ -23,7 +24,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const res = ctx.getResponse<Response>();
     const req = ctx.getRequest<Request>();
-    const requestId = ClsServiceManager.getClsService().getId() ?? String(res.getHeader('x-request-id') ?? '');
+    const requestId =
+      ClsServiceManager.getClsService().getId() ?? String(res.getHeader('x-request-id') ?? '');
 
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
     let code = 'INTERNAL';
@@ -41,6 +43,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
     } else if (exception instanceof HttpException) {
       status = exception.getStatus();
       [code, message] = DEFAULT_CODES[status] ?? ['ERROR', 'Yêu cầu không thực hiện được'];
+    } else if (isBodySizeError(exception)) {
+      status = 413;
+      [code, message] = DEFAULT_CODES[413];
     } else if (isBodyParserError(exception)) {
       status = 400;
       [code, message] = DEFAULT_CODES[400];
@@ -58,4 +63,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
 function isBodyParserError(e: unknown): boolean {
   return typeof e === 'object' && e !== null && (e as { type?: string }).type === 'entity.parse.failed';
+}
+
+function isBodySizeError(e: unknown): boolean {
+  return typeof e === 'object' && e !== null && (e as { type?: string }).type === 'entity.too.large';
 }

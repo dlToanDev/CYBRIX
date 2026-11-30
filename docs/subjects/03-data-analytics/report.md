@@ -22,14 +22,20 @@
 
 Đánh giá trên tập dữ liệu Ground Truth có nhãn bao gồm 5 nhóm bất thường chính và các trường hợp biên gần ngưỡng (near-threshold) để kiểm tra False Positive (FP):
 
-| Quy luật phát hiện (Rule ID) | Kịch bản bất thường | TP | FP | FN | Precision | Recall | F1-Score |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| `failed_login_burst` | Brute-force đăng nhập sai (≥ 5 lần/5 phút) | 4 | 0 | 0 | 100% | 100% | 1.00 |
-| `access_denied_burst` | Truy cập trái phép liên tiếp (≥ 3 lần/1 phút) | 4 | 0 | 0 | 100% | 100% | 1.00 |
-| `off_hours_sensitive_change` | Đổi giá/quyền ngoài giờ hành chính (23:00 - 07:00 VN) | 7 | 0 | 0 | 100% | 100% | 1.00 |
-| `seat_session_mismatch` | Ghế có người nhưng không có phiên (≥ 180 giây) | 4 | 0 | 0 | 100% | 100% | 1.00 |
-| `refund_repeat` | Hoàn tiền lặp lại (≥ 3 lần/24 giờ) | 4 | 1 | 0 | 80% | 100% | 0.89 |
-| **Tổng thể (Overall)** | **Toàn bộ hệ thống** | **23** | **1** | **0** | **95.8%** | **100%** | **0.979** |
+Đơn vị đánh giá là **scenario trong phạm vi từng rule** (`evaluate.py`): mỗi scenario anomaly đóng góp tối đa 1 TP cho rule tương ứng; FN = số scenario anomaly chưa được candidate nào phát hiện; FP = số candidate không chứa sự kiện nào của scenario anomaly đúng loại. Candidate trùng một scenario đã được phát hiện không tăng TP và không bị tính FP — được đếm riêng ở cột *Trùng* để đánh giá độ nhiễu. Candidate chứa sự kiện của nhiều scenario được ghi nhận cho từng scenario đó (mỗi scenario vẫn tối đa 1 TP); việc so khớp dùng tập scenario nên không phụ thuộc thứ tự `source_event_ids`/candidate. Precision = `null` khi rule không phát sinh candidate nào.
+
+Kết quả chạy lại ngày 2026-11-30 (`notebooks/02_rules_evaluation.ipynb` → `results/02_rules_evaluation.html`), 24 candidate:
+
+| Quy luật phát hiện (Rule ID) | Kịch bản bất thường | Scenario | Candidate | TP | FP | FN | Trùng | Precision | Recall | F1-Score |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `failed_login_burst` | Brute-force đăng nhập sai (≥ 5 lần/5 phút) | 4 | 4 | 4 | 0 | 0 | 0 | 100% | 100% | 1.00 |
+| `access_denied_burst` | Truy cập trái phép liên tiếp (≥ 3 lần/1 phút) | 4 | 4 | 4 | 0 | 0 | 0 | 100% | 100% | 1.00 |
+| `off_hours_sensitive_change` | Đổi giá/quyền ngoài giờ hành chính (23:00 - 07:00 VN) | 7 | 7 | 7 | 0 | 0 | 0 | 100% | 100% | 1.00 |
+| `seat_session_mismatch` | Ghế có người nhưng không có phiên (≥ 180 giây) | 4 | 4 | 4 | 0 | 0 | 0 | 100% | 100% | 1.00 |
+| `refund_repeat` | Hoàn tiền lặp lại (≥ 3 lần/24 giờ) | 4 | 5 | 4 | 1 | 0 | 0 | 80% | 100% | 0.89 |
+| **Tổng thể (Overall)** | **Toàn bộ hệ thống** | **23** | **24** | **23** | **1** | **0** | **0** | **95.8%** | **100%** | **0.979** |
+
+> Trên dataset hiện tại không có candidate trùng scenario, nên số liệu theo đơn vị scenario trùng với cách đếm cũ (theo candidate). Với dữ liệu có cảnh báo lặp, cách đếm cũ sẽ thổi phồng TP/recall; cách mới không.
 
 ### Phân tích trường hợp False Positive (FP)
 - Trường hợp `refund_repeat` ghi nhận 1 FP do một người dùng thực hiện 3 lần hoàn tiền cách quãng gần sát ngưỡng 24 giờ trong kịch bản mô phỏng khách hàng khiếu nại nhiều lần. Đây là hành vi hợp lý cần nhân viên kiểm tra xác minh thực tế, đúng với nguyên tắc cốt lõi: *"Cảnh báo là dấu hiệu cần kiểm tra, không phải kết luận gian lận"*.

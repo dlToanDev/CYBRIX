@@ -1,0 +1,47 @@
+{
+  "brand": "CYBRIX Gaming",
+  "date": "2026-11-26",
+  "publicDirectory": "apps/web/public/brand",
+  "rebuildCommand": "node apps/web/scripts/prepare-brand-assets.mjs",
+  "processing": "Originals are preserved. Responsive WebP copies are resized with alpha preserved; display crops use CSS object-fit. No photos of the venue were generated or retouched.",
+  "sources": [
+    { "source": "images/logo.png", "output": "cybrix-original.webp", "use": "Original brand reference" },
+    {
+      "source": "images/brand/cybrix-mark-v1.png",
+      "output": "cybrix-mark.webp",
+      "use": "Sidebar, login, client, announcements and favicon"
+    },
+    {
+      "source": "images/916986121_1888525655830092_4238229441195254327_n.png",
+      "output": "room-lounge.webp",
+      "use": "Login photo switcher, member welcome, sidebar and gallery"
+    },
+    {
+      "source": "images/924252247_4743507195975353_3892917456199278674_n.png",
+      "output": "room-arena.webp",
+      "use": "Login, management overview, client and announcement popup"
+    },
+    {
+      "source": "images/328d7434-cbf8-461d-b482-dcdf98895544.png",
+      "output": "menu-poster.webp",
+      "use": "Food service banners and expandable gallery"
+    },
+    {
+      "source": "images/926360491_29726983560324659_7335690605692511577_n.png",
+      "output": "pricing-poster.webp",
+      "use": "Reference artwork preview; operational prices remain in the live table"
+    },
+    {
+      "source": "images/927468081_1712588220459596_2896387462113242706_n.png",
+      "output": "offers-poster.webp",
+      "use": "Reference artwork preview; live promotions are configured separately"
+    }
+  ],
+  "generatedMark": {
+    "mode": "Built-in image_gen tool; background-extraction edit",
+    "input": "images/logo.png",
+    "output": "images/brand/cybrix-mark-v1.png",
+    "transparentBackground": true,
+    "prompt": "Use case: background-extraction. Asset type: small website brand mark on a transparent background. Edit target: the attached local CYBRIX logo image. Extract ONLY the upper metallic angular letter C emblem with its cyan/blue orbit. Remove the entire rectangular background, all corner decorations, and all lettering below the emblem. Preserve the original C geometry, silver materials and recognizable orbit exactly; do not redesign or invent another logo. Center the isolated C emblem in a square canvas with a little transparent padding. Reduce the excessive outer blue bloom slightly for sharp legibility at 40px. Real transparent alpha background, no checkerboard painted into the image, no text, no drop shadow, no extra elements."
+  }
+}

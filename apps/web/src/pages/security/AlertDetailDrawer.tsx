@@ -1,3 +1,4 @@
+import { AlertTriangle } from 'lucide-react';
 import { useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useAuth } from '../../auth/AuthProvider';
@@ -100,51 +101,57 @@ export function AlertDetailDrawer({
 
   return (
     <Drawer title="Chi tiết cảnh báo" onClose={onClose}>
-      <div className="space-y-4 text-sm">
-        <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-amber-900">
-          Cảnh báo là dấu hiệu cần kiểm tra, không phải kết luận gian lận.
+      <div className="space-y-3.5 text-xs text-slate-700 dark:text-zinc-300">
+        <div className="flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 p-2.5 font-medium text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-300">
+          <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+          <span>Cảnh báo là dấu hiệu cần kiểm tra, không phải kết luận gian lận.</span>
         </div>
 
         {errorMsg && (
-          <div role="alert" className="rounded bg-rose-50 p-2 text-rose-700">
+          <div role="alert" className="rounded-md bg-rose-50 p-2.5 font-medium text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">
             {errorMsg}
           </div>
         )}
 
-        <div className="space-y-1">
-          <div className="text-xs font-semibold text-slate-500 uppercase">Tiêu đề</div>
-          <div className="font-medium text-slate-800">{alert.summary}</div>
+        {/* Summary Card */}
+        <div className="rounded-lg border border-slate-200/80 bg-slate-50/70 p-3 dark:border-white/[0.07] dark:bg-zinc-900/50">
+          <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+            Tiêu đề
+          </div>
+          <div className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-zinc-100">
+            {alert.summary}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-xs">
-          <div>
-            <span className="text-slate-500">Danh mục: </span>
-            <span className="font-semibold">{alert.category}</span>
+          <div className="rounded-lg border border-slate-100 bg-slate-50/50 p-2 dark:border-white/[0.04] dark:bg-zinc-900/40">
+            <span className="text-slate-400 dark:text-zinc-500">Danh mục: </span>
+            <span className="font-semibold text-slate-900 dark:text-zinc-100">{alert.category}</span>
           </div>
-          <div>
-            <span className="text-slate-500">Mức độ: </span>
-            <span className="font-semibold">{alert.severity}</span>
+          <div className="rounded-lg border border-slate-100 bg-slate-50/50 p-2 dark:border-white/[0.04] dark:bg-zinc-900/40">
+            <span className="text-slate-400 dark:text-zinc-500">Mức độ: </span>
+            <span className="font-semibold text-slate-900 dark:text-zinc-100">{alert.severity}</span>
           </div>
-          <div>
-            <span className="text-slate-500">Trạng thái: </span>
+          <div className="rounded-lg border border-slate-100 bg-slate-50/50 p-2 dark:border-white/[0.04] dark:bg-zinc-900/40">
+            <span className="text-slate-400 dark:text-zinc-500">Trạng thái: </span>
             <StatusBadge status={alert.status} />
           </div>
-          <div>
-            <span className="text-slate-500">Loại: </span>
-            <span>{alert.type}</span>
+          <div className="rounded-lg border border-slate-100 bg-slate-50/50 p-2 dark:border-white/[0.04] dark:bg-zinc-900/40">
+            <span className="text-slate-400 dark:text-zinc-500">Loại: </span>
+            <span className="font-mono">{alert.type}</span>
           </div>
-          <div className="col-span-2">
-            <span className="text-slate-500">Thời gian tạo: </span>
-            <span>{formatLocal(alert.createdAt)}</span>
+          <div className="col-span-2 rounded-lg border border-slate-100 bg-slate-50/50 p-2 dark:border-white/[0.04] dark:bg-zinc-900/40">
+            <span className="text-slate-400 dark:text-zinc-500">Thời gian tạo: </span>
+            <span className="font-mono">{formatLocal(alert.createdAt)}</span>
           </div>
         </div>
 
         {alert.resolutionNote && (
-          <div className="rounded bg-slate-50 p-2 text-xs">
-            <div className="font-semibold text-slate-700">Ghi chú giải quyết:</div>
-            <div className="text-slate-600">{alert.resolutionNote}</div>
+          <div className="rounded-lg border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs dark:border-white/[0.07] dark:bg-zinc-900/50">
+            <div className="font-semibold text-slate-700 dark:text-zinc-300">Ghi chú giải quyết:</div>
+            <div className="mt-0.5 text-slate-600 dark:text-zinc-400">{alert.resolutionNote}</div>
             {alert.resolvedBy && (
-              <div className="mt-1 text-slate-400">
+              <div className="mt-1 text-xs text-slate-400 dark:text-zinc-500">
                 Bởi: {alert.resolvedBy} lúc {alert.resolvedAt ? formatLocal(alert.resolvedAt) : ''}
               </div>
             )}
@@ -153,14 +160,16 @@ export function AlertDetailDrawer({
 
         {/* Transition Buttons */}
         {canManage ? (
-          <div className="border-t pt-3">
-            <div className="mb-2 text-xs font-semibold text-slate-600">Thao tác trạng thái:</div>
-            <div className="flex flex-wrap gap-2">
+          <div className="border-t border-slate-100 pt-3 dark:border-white/[0.06]">
+            <div className="mb-2 text-xs font-semibold text-slate-600 dark:text-zinc-400">
+              Thao tác trạng thái:
+            </div>
+            <div className="flex flex-wrap gap-1.5">
               {alert.status === 'OPEN' && (
                 <>
                   <button
                     type="button"
-                    className="btn-primary text-xs"
+                    className="btn-primary !py-1 !px-2.5 !text-xs font-medium"
                     disabled={isSubmitting}
                     onClick={() => void handleQuickTransition('INVESTIGATING')}
                   >
@@ -168,7 +177,7 @@ export function AlertDetailDrawer({
                   </button>
                   <button
                     type="button"
-                    className="btn-secondary text-xs"
+                    className="btn-secondary !py-1 !px-2.5 !text-xs font-medium"
                     disabled={isSubmitting}
                     onClick={() => {
                       setModalStatus('RESOLVED');
@@ -180,7 +189,7 @@ export function AlertDetailDrawer({
                   </button>
                   <button
                     type="button"
-                    className="btn-secondary text-xs text-slate-600"
+                    className="btn-secondary !py-1 !px-2.5 !text-xs font-medium text-slate-500"
                     disabled={isSubmitting}
                     onClick={() => {
                       setModalStatus('FALSE_POSITIVE');
@@ -197,7 +206,7 @@ export function AlertDetailDrawer({
                 <>
                   <button
                     type="button"
-                    className="btn-secondary text-xs"
+                    className="btn-secondary !py-1 !px-2.5 !text-xs font-medium"
                     disabled={isSubmitting}
                     onClick={() => void handleQuickTransition('OPEN')}
                   >
@@ -205,7 +214,7 @@ export function AlertDetailDrawer({
                   </button>
                   <button
                     type="button"
-                    className="btn-primary text-xs"
+                    className="btn-primary !py-1 !px-2.5 !text-xs font-medium"
                     disabled={isSubmitting}
                     onClick={() => {
                       setModalStatus('RESOLVED');
@@ -217,7 +226,7 @@ export function AlertDetailDrawer({
                   </button>
                   <button
                     type="button"
-                    className="btn-secondary text-xs text-slate-600"
+                    className="btn-secondary !py-1 !px-2.5 !text-xs font-medium text-slate-500"
                     disabled={isSubmitting}
                     onClick={() => {
                       setModalStatus('FALSE_POSITIVE');
@@ -231,29 +240,34 @@ export function AlertDetailDrawer({
               )}
 
               {['RESOLVED', 'FALSE_POSITIVE'].includes(alert.status) && (
-                <div className="text-xs text-slate-500 italic">
+                <div className="text-xs text-slate-400 italic">
                   Cảnh báo đã kết thúc xử lý ({alert.status}). Không thể thay đổi.
                 </div>
               )}
             </div>
           </div>
         ) : (
-          <div className="rounded bg-slate-100 p-2 text-xs text-slate-600 italic">
+          <div className="rounded-lg bg-slate-100 p-2.5 text-xs italic text-slate-500 dark:bg-zinc-800/60 dark:text-zinc-400">
             Bạn chỉ có quyền xem cảnh báo này, không có quyền chuyển trạng thái.
           </div>
         )}
 
         {/* Evidence Events */}
         {evidenceEvents.length > 0 && (
-          <div className="border-t pt-3">
-            <div className="mb-2 text-xs font-semibold text-slate-700">
+          <div className="border-t border-slate-100 pt-3 dark:border-white/[0.06]">
+            <div className="mb-2 text-xs font-semibold text-slate-700 dark:text-zinc-300">
               Sự kiện liên quan ({evidenceEvents.length}):
             </div>
-            <div className="max-h-40 space-y-1 overflow-y-auto text-xs">
+            <div className="max-h-36 space-y-1 overflow-y-auto text-xs">
               {evidenceEvents.map((ev: any, idx: number) => (
-                <div key={ev.eventId || idx} className="rounded border bg-slate-50 p-1.5">
-                  <div className="font-mono text-slate-800">{ev.eventType}</div>
-                  <div className="text-slate-500">
+                <div
+                  key={ev.eventId || idx}
+                  className="rounded-md border border-slate-200/70 bg-slate-50/70 p-2 dark:border-white/[0.06] dark:bg-zinc-900/40"
+                >
+                  <div className="font-mono font-medium text-slate-900 dark:text-zinc-100">
+                    {ev.eventType}
+                  </div>
+                  <div className="text-xs text-slate-400 dark:text-zinc-500">
                     {formatLocal(ev.occurredAt)} · {ev.severity}
                   </div>
                 </div>
@@ -264,19 +278,25 @@ export function AlertDetailDrawer({
 
         {/* History */}
         {alert.history && alert.history.length > 0 && (
-          <div className="border-t pt-3">
-            <div className="mb-2 text-xs font-semibold text-slate-700">Lịch sử trạng thái:</div>
-            <div className="space-y-1.5 text-xs text-slate-600">
+          <div className="border-t border-slate-100 pt-3 dark:border-white/[0.06]">
+            <div className="mb-2 text-xs font-semibold text-slate-700 dark:text-zinc-300">
+              Lịch sử trạng thái:
+            </div>
+            <div className="space-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
               {alert.history.map((h) => (
-                <div key={h.id} className="border-l-2 border-slate-300 pl-2">
+                <div key={h.id} className="border-l-2 border-blue-500/70 pl-2.5">
                   <div>
-                    <span className="font-medium text-slate-800">
+                    <span className="font-medium text-slate-900 dark:text-zinc-100">
                       {h.fromStatus ? `${h.fromStatus} → ` : ''}
                       {h.toStatus}
                     </span>{' '}
-                    <span className="text-slate-400">({formatLocal(h.at)})</span>
+                    <span className="font-mono text-slate-400">({formatLocal(h.at)})</span>
                   </div>
-                  {h.note && <div className="text-slate-500 italic">"{h.note}"</div>}
+                  {h.note && (
+                    <div className="italic text-slate-500 dark:text-zinc-400">
+                      "{h.note}"
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -290,9 +310,9 @@ export function AlertDetailDrawer({
           title={modalStatus === 'RESOLVED' ? 'Giải quyết cảnh báo' : 'Đánh dấu báo động giả'}
           onClose={() => setModalStatus(null)}
         >
-          <form onSubmit={handleModalSubmit} className="space-y-4">
+          <form onSubmit={handleModalSubmit} className="space-y-3.5 text-xs">
             <div>
-              <label htmlFor="resolution-note" className="mb-1 block text-sm font-medium">
+              <label htmlFor="resolution-note" className="label">
                 Ghi chú xử lý (tối thiểu 10 ký tự):
               </label>
               <textarea
@@ -304,15 +324,15 @@ export function AlertDetailDrawer({
                 placeholder="Nhập lý do hoặc kết quả kiểm tra thực tế..."
                 required
               />
-              <div className="mt-1 text-xs text-slate-500">
+              <div className="mt-1 font-mono text-xs text-slate-400 dark:text-zinc-500">
                 Số ký tự: {note.trim().length} / 10
               </div>
             </div>
 
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
               <button
                 type="button"
-                className="btn-secondary text-sm"
+                className="btn-secondary !py-1.5"
                 onClick={() => setModalStatus(null)}
                 disabled={isSubmitting}
               >
@@ -320,7 +340,7 @@ export function AlertDetailDrawer({
               </button>
               <button
                 type="submit"
-                className="btn-primary text-sm"
+                className="btn-primary !py-1.5"
                 disabled={isSubmitting || note.trim().length < 10}
               >
                 Xác nhận

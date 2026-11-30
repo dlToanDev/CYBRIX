@@ -4,7 +4,7 @@ import { Errors } from '../../common/errors';
 import { isUniqueViolation } from '../../common/prisma-errors';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
-import { CreateStationDto, UpdateStationDto } from './stations.dto';
+import { BulkCreateStationsDto, CreateStationDto, UpdateStationDto } from './stations.dto';
 
 const INCLUDE = { zone: true, seat: true } satisfies Prisma.StationInclude;
 type StationRow = Prisma.StationGetPayload<{ include: typeof INCLUDE }>;
@@ -62,6 +62,7 @@ export class StationsService {
     await this.assertZone(dto.zoneId);
     try {
       return await this.prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM zones WHERE id = ${dto.zoneId}::uuid FOR UPDATE`;
         const s = await tx.station.create({ data: dto, include: INCLUDE });
         await this.audit.log({ actorId, action: 'STATION_CHANGED', entityType: 'station', entityId: s.id, after: snapshot(s) }, tx);
         return toStationDto(s);
@@ -80,6 +81,31 @@ export class StationsService {
       await this.audit.log({ actorId, action: 'STATION_CHANGED', entityType: 'station', entityId: id, before: snapshot(before), after: snapshot(s) }, tx);
       return toStationDto(s);
     });
+  }
+
+  /** Machines and their seats are created together; a code conflict rolls back the entire batch. */
+  async createBulk(actorId: string, dto: BulkCreateStationsDto): Promise<StationDto[]> {
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM zones WHERE id = ${dto.zoneId}::uuid FOR UPDATE`;
+        if (!(await tx.zone.findUnique({ where: { id: dto.zoneId } }))) throw Errors.notFound('Không tìm thấy khu');
+        const last = await tx.station.aggregate({ where: { zoneId: dto.zoneId }, _max: { position: true } });
+        const created: StationDto[] = [];
+        for (let i = 0; i < dto.count; i++) {
+          const code = `${dto.prefix}-${String(dto.startNumber + i).padStart(2, '0')}`;
+          const s = await tx.station.create({ data: {
+            zoneId: dto.zoneId, code, name: `Máy ${code}`, position: (last._max.position ?? -1) + i + 1,
+            seat: { create: { zoneId: dto.zoneId, code: `S-${code}` } },
+          }, include: INCLUDE });
+          await this.audit.log({ actorId, action: 'STATION_CHANGED', entityType: 'station', entityId: s.id, after: snapshot(s) }, tx);
+          created.push(toStationDto(s));
+        }
+        return created;
+      }, { timeout: 30_000 });
+    } catch (e) {
+      if (isUniqueViolation(e)) throw Errors.conflict('CONFLICT', 'Có mã máy hoặc ghế đã tồn tại. Hãy đổi tiền tố hoặc số bắt đầu');
+      throw e;
+    }
   }
 
   /** Gán/bỏ gán ghế (1 máy ↔ 1 ghế). Ghế đang thuộc máy khác → 409 SEAT_ASSIGNED. */

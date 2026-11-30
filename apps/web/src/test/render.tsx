@@ -11,14 +11,14 @@ export const ADMIN_USER: CurrentUser = {
   permissions: [
     'users.read', 'users.manage', 'roles.manage', 'stations.read', 'sessions.read', 'customers.read',
     'pricing.read', 'pricing.manage', 'zones.read', 'zones.manage', 'stations.manage', 'stations.maintenance', 'sessions.operate', 'customers.manage', 'wallet.topup', 'payments.confirm', 'events.read', 'analytics.read', 'cameras.manage', 'automation.read',
-    'alerts.security.manage', 'alerts.operational.manage',
+    'alerts.security.manage', 'alerts.operational.manage', 'payments.settings.manage', 'chat.manage', 'menu.manage', 'orders.manage',
   ],
 };
 export const STAFF_USER: CurrentUser = {
   id: 'u-staff',
   username: 'staff1',
   role: 'STAFF',
-  permissions: ['zones.read', 'stations.read', 'stations.maintenance', 'sessions.read', 'sessions.operate', 'customers.read', 'customers.manage', 'pricing.read', 'wallet.topup', 'payments.confirm', 'transactions.read.any', 'self.read', 'alerts.operational.manage'],
+  permissions: ['zones.read', 'stations.read', 'stations.maintenance', 'sessions.read', 'sessions.operate', 'customers.read', 'customers.manage', 'pricing.read', 'wallet.topup', 'payments.confirm', 'transactions.read.any', 'self.read', 'alerts.operational.manage', 'chat.manage', 'menu.manage', 'orders.manage'],
 };
 
 export function renderWithProviders(ui: ReactElement, opts: { user?: CurrentUser | null; route?: string; auth?: Partial<AuthState> } = {}) {

@@ -1,6 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
-import type { Express } from 'express';
+import type { Express, NextFunction, Request, Response } from 'express';
+import { json } from 'express';
 import helmet from 'helmet';
 import { httpsOnly } from './common/https.middleware';
 import { createValidationPipe } from './common/validation';
@@ -23,6 +24,10 @@ export function configureApp(app: INestApplication): void {
     }),
   );
   app.use(cookieParser());
+  // Only menu writes accept base64 photos; all other APIs retain Nest's default JSON limit.
+  const parseMenuJson = json({ limit: '3mb' });
+  // Wrap the scoped parser so Nest still registers its default parser for every other route.
+  app.use('/api/v1/menu', (req: Request, res: Response, next: NextFunction) => parseMenuJson(req, res, next));
   const allow = new Set(
     env.CORS_ORIGINS.split(',')
       .map((o) => o.trim())

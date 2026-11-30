@@ -3,9 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CyberGuard</title>
+    <meta name="theme-color" content="#071426" />
+    <meta name="description" content="CYBRIX Gaming — tài khoản hội viên, dịch vụ tại máy và quản lý phòng máy." />
+    <link rel="icon" type="image/png" href="/brand/favicon.png" />
+    <title>CYBRIX Gaming — Hội viên & Quản lý phòng máy</title>
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('cg-theme');
+          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900">
+  <body class="min-h-screen antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

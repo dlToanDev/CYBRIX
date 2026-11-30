@@ -5,9 +5,10 @@ import type { Settlement, SettlementPreview } from '../../api/types';
 import { Dialog } from '../../components/Dialog';
 import { ErrorState, LoadingState } from '../../components/States';
 import { formatDuration, formatVnd } from '../../lib/format';
+import { PaymentQrDialog } from '../payments/QrTransferDialog';
 
-type Method = 'WALLET' | 'CASH' | 'DEFERRED';
-const METHOD_LABEL: Record<Method, string> = { WALLET: 'Ví khách hàng', CASH: 'Tiền mặt', DEFERRED: 'Ghi nợ (trả sau)' };
+type Method = 'WALLET' | 'CASH' | 'DEFERRED' | 'BANK_QR';
+const METHOD_LABEL: Record<Method, string> = { WALLET: 'Ví khách hàng', CASH: 'Tiền mặt', DEFERRED: 'Ghi nợ (trả sau)', BANK_QR: 'Chuyển khoản QR' };
 
 export function EndSessionDialog({ sessionId, stationCode, hasCustomer, onClose }: { sessionId: string; stationCode: string; hasCustomer: boolean; onClose: () => void }) {
   const qc = useQueryClient();
@@ -25,7 +26,7 @@ export function EndSessionDialog({ sessionId, stationCode, hasCustomer, onClose 
       apiFetch<Settlement>(`/gaming-sessions/${sessionId}/end`, {
         method: 'POST',
         idempotencyKey: key,
-        json: method === 'CASH' ? { paymentMethod: method, cashReceivedConfirmed: true } : { paymentMethod: method },
+        json: method === 'CASH' ? { paymentMethod: method, cashReceivedConfirmed: true } : { paymentMethod: method === 'BANK_QR' ? 'DEFERRED' : method },
       }),
     onSuccess: () => {
       ['floor-plan', 'dashboard', 'sessions', 'payments', 'customers'].forEach((k) => void qc.invalidateQueries({ queryKey: [k] }));
@@ -40,10 +41,11 @@ export function EndSessionDialog({ sessionId, stationCode, hasCustomer, onClose 
     sent.current = true;
     end.mutate();
   };
-  const methods: Method[] = hasCustomer ? ['WALLET', 'CASH', 'DEFERRED'] : ['CASH', 'DEFERRED'];
+  const methods: Method[] = hasCustomer ? ['WALLET', 'CASH', 'BANK_QR', 'DEFERRED'] : ['CASH', 'BANK_QR', 'DEFERRED'];
 
   if (end.data) {
     const s = end.data;
+    if (method === 'BANK_QR' && s.payment?.status === 'PENDING') return <PaymentQrDialog paymentId={s.payment.id} onClose={onClose} />;
     return (
       <Dialog title={`Đã kết thúc phiên ${stationCode}`} onClose={onClose}>
         {method === 'WALLET' && s.payment?.method === 'DEFERRED' && (
@@ -85,11 +87,12 @@ export function EndSessionDialog({ sessionId, stationCode, hasCustomer, onClose 
             <legend className="label">Phương thức thanh toán</legend>
             {methods.map((m) => (
               <label key={m} className="flex items-center gap-2">
-                <input type="radio" name="method" value={m} checked={method === m} onChange={() => setMethod(m)} />
+                <input type="radio" name="method" value={m} checked={method === m} disabled={end.isPending} onChange={() => setMethod(m)} />
                 {METHOD_LABEL[m]}
               </label>
             ))}
           </fieldset>
+          {method === 'BANK_QR' && <p className="rounded-lg bg-brand/10 p-3 text-xs">Kết thúc phiên để chốt số tiền, sau đó tạo QR chuyển khoản. Hóa đơn chờ thanh toán đến khi nhân viên xác nhận tiền vào ngân hàng.</p>}
           {method === 'CASH' && (
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={cashOk} onChange={(e) => setCashOk(e.target.checked)} />

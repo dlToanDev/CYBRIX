@@ -6,32 +6,47 @@ export interface Column<T> {
   className?: string;
 }
 
-export function DataTable<T>({ columns, rows, rowKey, caption }: { columns: Column<T>[]; rows: T[]; rowKey: (r: T) => string; caption?: string }) {
+export function DataTable<T>({
+  columns,
+  rows,
+  rowKey,
+  caption,
+}: {
+  columns: Column<T>[];
+  rows: T[];
+  rowKey: (r: T) => string;
+  caption?: string;
+}) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-      <table className="min-w-full divide-y divide-slate-200 text-sm">
-        {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
-          <tr>
-            {columns.map((c) => (
-              <th key={c.header} scope="col" className="px-4 py-2">
-                {c.header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {rows.map((r) => (
-            <tr key={rowKey(r)}>
+    <div className="workspace-panel overflow-hidden">
+      <div className="overflow-x-auto">
+        <table className="workspace-table min-w-full text-sm">
+          {caption && <caption className="sr-only">{caption}</caption>}
+          <thead>
+            <tr>
               {columns.map((c) => (
-                <td key={c.header} className={c.className ?? 'px-4 py-2'}>
-                  {c.cell(r)}
-                </td>
+                <th key={c.header} scope="col" className="px-4 py-3">
+                  {c.header}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-slate-100 text-xs dark:divide-white/[0.04]">
+            {rows.map((r) => (
+              <tr
+                key={rowKey(r)}
+                className="transition-colors hover:bg-slate-50/60 dark:hover:bg-white/[0.02]"
+              >
+                {columns.map((c) => (
+                  <td key={c.header} className={c.className ?? 'px-4 py-3 text-slate-700 dark:text-zinc-300'}>
+                    {c.cell(r)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

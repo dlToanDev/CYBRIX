@@ -21,8 +21,8 @@ export class CreateUserDto {
   @MaxLength(128)
   password!: string;
 
-  @IsIn(ROLE_CODES)
-  roleCode!: (typeof ROLE_CODES)[number];
+  @IsIn(['ADMIN', 'STAFF'])
+  roleCode!: 'ADMIN' | 'STAFF';
 }
 
 export class UpdateUserDto {

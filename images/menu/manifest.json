@@ -1,0 +1,164 @@
+[
+  {
+    "code": "MI-TRUNG",
+    "name": "Mì trứng",
+    "category": "FOOD",
+    "original": "Mì Tôm Cyber Gaming Neon.png",
+    "slug": "mi-trung.png",
+    "webpBytes": 234444,
+    "imageKey": "b5f0e55366e90a07891f58c003fddea02a2263b88952adcf8e6f2744a39d5034"
+  },
+  {
+    "code": "COM-DUA-BO",
+    "name": "Cơm rang dưa bò",
+    "category": "FOOD",
+    "original": "Cơm Rang Dưa Bò Neon Gaming.png",
+    "slug": "com-dua-bo.png",
+    "webpBytes": 289116,
+    "imageKey": "9553524f2c86983358c8a44156aa1c4be9e15e1bb683d9cc523c35d8fa0cef3a"
+  },
+  {
+    "code": "BANH-MI",
+    "name": "Bánh mì",
+    "category": "FOOD",
+    "original": "Bánh Mì Neon Phong Cách Cyberpunk.png",
+    "slug": "banh-mi.png",
+    "webpBytes": 270200,
+    "imageKey": "21204dd9a8b1bbfc53160f21c4b7a304c768f628bd9c4bca8e8826f1a6ba748c"
+  },
+  {
+    "code": "GA-RAN",
+    "name": "Gà rán",
+    "category": "FOOD",
+    "original": "Gà Rán Neon Phong Cách Gaming.png",
+    "slug": "ga-ran.png",
+    "webpBytes": 317930,
+    "imageKey": "ba66462a0c6b8a0c9684c6e77eab5a181606069493822a19f505141f89750ba0"
+  },
+  {
+    "code": "COMBO-GA-PEPSI",
+    "name": "Combo gà rán Pepsi",
+    "category": "FOOD",
+    "original": "Combo gà rán Pepsi neon gaming.png",
+    "slug": "combo-ga-pepsi.png",
+    "webpBytes": 322986,
+    "imageKey": "e7e282f4bf6a9be51f35e342e6e761ce0dc47bda1116e75d2869bcb234bed849"
+  },
+  {
+    "code": "KHOAI-TAY-CHIEN",
+    "name": "Khoai tây chiên",
+    "category": "FOOD",
+    "original": "Khoai Tây Chiên Cyberpunk Rực Lửa.png",
+    "slug": "khoai-tay-chien.png",
+    "webpBytes": 270226,
+    "imageKey": "aa57372e69f4bbeb5362f64c3089c988864b40811d4b9f65afa22e39a67c5345"
+  },
+  {
+    "code": "XUC-XICH",
+    "name": "Xúc xích chiên",
+    "category": "FOOD",
+    "original": "Xúc xích neon phong cách gaming.png",
+    "slug": "xuc-xich.png",
+    "webpBytes": 233522,
+    "imageKey": "34b234fd2d6176e5720a1dc7eeae5994a87b8547e729d731ba674a951dda34e8"
+  },
+  {
+    "code": "NUOC-SUOI",
+    "name": "Nước suối",
+    "category": "DRINK",
+    "original": "Nước Khoáng Cybrix Gaming Neon.png",
+    "slug": "nuoc-suoi.png",
+    "webpBytes": 328060,
+    "imageKey": "bcc803a1c96a18db1552b5abcd84df09da28de2fe7cbd85767130addc17b2535"
+  },
+  {
+    "code": "COCA",
+    "name": "Coca-Cola",
+    "category": "DRINK",
+    "original": "Áp Phích Nước Ngọt Cyberpunk Rực Sáng.png",
+    "slug": "coca.png",
+    "webpBytes": 352956,
+    "imageKey": "08b9d1110cff107cb6d4a1d9a7518b5377c52e471a12acd2db7d0121152d7bb1"
+  },
+  {
+    "code": "BO-HUC",
+    "name": "Bò Húc",
+    "category": "DRINK",
+    "original": "Áp Phích Bò Húc Cyberpunk Neon.png",
+    "slug": "bo-huc.png",
+    "webpBytes": 339438,
+    "imageKey": "01d2a51819b158ad54d34666b77455f5ea4d1186bd1c6c26f1ccfd7c3da089cb"
+  },
+  {
+    "code": "CA-PHE-SUA",
+    "name": "Cà phê sữa đá",
+    "category": "DRINK",
+    "original": "Cà phê Cybrix giữa ánh neon.png",
+    "slug": "ca-phe-sua.png",
+    "webpBytes": 281030,
+    "imageKey": "a117bcbc086b929adcfd1f9f693b6b32e54a792b431145475e05961541c82139"
+  },
+  {
+    "code": "BAC-XIU",
+    "name": "Bạc xỉu",
+    "category": "DRINK",
+    "original": "Bạc Xỉu Neon Cybrix Gaming.png",
+    "slug": "bac-xiu.png",
+    "webpBytes": 269704,
+    "imageKey": "6c2208835dc1025b5c385d53e562142f53335787b5aea8be8295912110a62186"
+  },
+  {
+    "code": "TRA-DAO",
+    "name": "Trà đào",
+    "category": "DRINK",
+    "original": "Trà Đào Neon CYBRIX Gaming.png",
+    "slug": "tra-dao.png",
+    "webpBytes": 277680,
+    "imageKey": "3c490c4547bb37bddefb79d74135af6fb7da0a60aa5bfe023d9b535565c10d11"
+  },
+  {
+    "code": "TRA-SUA",
+    "name": "Trà sữa",
+    "category": "DRINK",
+    "original": "Trà Sữa Cybrix Gaming Neon.png",
+    "slug": "tra-sua.png",
+    "webpBytes": 256696,
+    "imageKey": "4b7617aa48954a78a94bf59511f87c43b1c8072b99638b8fd0c05f33e63da9b4"
+  },
+  {
+    "code": "TRA-TAC",
+    "name": "Trà tắc",
+    "category": "DRINK",
+    "original": "Trà Tắc Cyberpunk Rực Sáng.png",
+    "slug": "tra-tac.png",
+    "webpBytes": 270734,
+    "imageKey": "a5b82c698f2d7aed96fd695179b0dea70b6819184938d93c8d89103919d2282f"
+  },
+  {
+    "code": "SNACK",
+    "name": "Snack khoai tây",
+    "category": "OTHER",
+    "original": "Áp phích Bim Bim Gaming Neon.png",
+    "slug": "snack.png",
+    "webpBytes": 248476,
+    "imageKey": "7ba99f82d0e03d78bfb185f87b45ea28ff38922f110f5fcf60ae67ddcda0b423"
+  },
+  {
+    "code": "MI-XAO-BO",
+    "name": "Mì xào bò",
+    "category": "FOOD",
+    "original": "Mì Xào Bò Neon Gaming.png",
+    "slug": "mi-xao-bo.png",
+    "webpBytes": 120688,
+    "imageKey": "db87004ddf007110c4c05e1a97bdba81c8afd3731f481341ac824f29063f4b78"
+  },
+  {
+    "code": "COM-CHIEN",
+    "name": "Cơm chiên trứng",
+    "category": "FOOD",
+    "original": "Cơm Chiên Trứng Neon Gaming.png",
+    "slug": "com-chien.png",
+    "webpBytes": 126008,
+    "imageKey": "0d043542e3b6851b77767367863baab7eb0030391fc7987b43a27475b2095e6b"
+  }
+]

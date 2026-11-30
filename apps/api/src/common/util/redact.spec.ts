@@ -28,6 +28,20 @@ describe('redact', () => {
     expect(input.items[0].token).toBe('a');
   });
 
+  it('che các trường CCCD và số định danh trong metadata lồng nhau', () => {
+    expect(
+      redact({
+        citizenId: '000000001234',
+        nested: { CCCD: '000000005678', national_id: '000000009999' },
+        name: 'Khách demo',
+      }),
+    ).toEqual({
+      citizenId: '[REDACTED]',
+      nested: { CCCD: '[REDACTED]', national_id: '[REDACTED]' },
+      name: 'Khách demo',
+    });
+  });
+
   it('giữ nguyên giá trị nguyên thủy, null, Date', () => {
     const d = new Date('2026-01-01T00:00:00Z');
     expect(redact(5)).toBe(5);

@@ -15,6 +15,13 @@ export class UpdateStationDto {
   @IsOptional() @IsInt() @Min(0) @Max(10_000) position?: number;
 }
 
+export class BulkCreateStationsDto {
+  @IsUUID() zoneId!: string;
+  @UpperCode() @IsString() @Matches(/^[A-Z0-9][A-Z0-9-]{0,7}$/) prefix!: string;
+  @IsInt() @Min(1) @Max(9999) startNumber!: number;
+  @IsInt() @Min(1) @Max(100) count!: number;
+}
+
 export class ListStationsDto {
   @IsOptional() @IsUUID() zoneId?: string;
 }

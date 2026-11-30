@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { ADMIN_USER, renderWithProviders, stubFetch } from '../../test/render';
@@ -140,5 +140,71 @@ describe('AnalyticsPage', () => {
     expect(histTable).toBeVisible();
     expect(screen.getByText('0-2')).toBeVisible();
     expect(screen.getByText('15')).toBeVisible();
+  });
+
+  it('gửi ngày lịch YYYY-MM-DD nguyên vẹn dù trình duyệt ở timezone khác Việt Nam', async () => {
+    const prevTz = process.env.TZ;
+    process.env.TZ = 'America/Los_Angeles';
+    try {
+      const { calls } = stubFetch({
+        'GET /api/v1/analytics/overview': () => ({
+          status: 200,
+          body: {
+            ...mockOverviewData,
+            range: { from: '2026-11-19T17:00:00.000Z', to: '2026-11-20T17:00:00.000Z' },
+          },
+        }),
+      });
+      renderWithProviders(<AnalyticsPage />, { user: ADMIN_USER });
+      fireEvent.change(screen.getByLabelText('Từ ngày'), { target: { value: '2026-11-20' } });
+      fireEvent.change(screen.getByLabelText('Đến ngày'), { target: { value: '2026-11-20' } });
+      await waitFor(() =>
+        expect(calls.some((c) => c.url.endsWith('/analytics/overview?from=2026-11-20&to=2026-11-20'))).toBe(true),
+      );
+      // Khoảng API trả về hiển thị theo giờ VN, cận trên loại trừ.
+      expect(await screen.findByText('20/11/2026 00:00')).toBeVisible();
+      expect(screen.getByText('21/11/2026 00:00')).toBeVisible();
+      expect(screen.getByText('Hiện tại · chỉ lọc theo khu vực')).toBeVisible();
+      expect(screen.getByText('Hiện tại · không theo bộ lọc')).toBeVisible();
+    } finally {
+      process.env.TZ = prevTz;
+    }
+  });
+
+  it('từ ngày lớn hơn đến ngày hoặc vượt 31 ngày → báo lỗi, không gọi API với khoảng sai', async () => {
+    const { calls } = stubFetch({
+      'GET /api/v1/analytics/overview': () => ({ status: 200, body: mockOverviewData }),
+    });
+    renderWithProviders(<AnalyticsPage />, { user: ADMIN_USER });
+    fireEvent.change(screen.getByLabelText('Từ ngày'), { target: { value: '2026-11-21' } });
+    fireEvent.change(screen.getByLabelText('Đến ngày'), { target: { value: '2026-11-20' } });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Từ ngày phải nhỏ hơn hoặc bằng Đến ngày');
+    fireEvent.change(screen.getByLabelText('Từ ngày'), { target: { value: '2026-10-01' } });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Khoảng thời gian tối đa là 31 ngày');
+    const bad = ['from=2026-11-21&to=2026-11-20', 'from=2026-10-01&to=2026-11-20'];
+    expect(calls.some((c) => bad.some((b) => c.url.includes(b)))).toBe(false);
+  });
+
+  it('cùng ngày được chọn cho cùng request ở mọi timezone trình duyệt', async () => {
+    const prevTz = process.env.TZ;
+    const urls: string[] = [];
+    try {
+      for (const tz of ['Asia/Ho_Chi_Minh', 'UTC', 'America/Los_Angeles', 'Pacific/Kiritimati']) {
+        process.env.TZ = tz;
+        const { calls } = stubFetch({
+          'GET /api/v1/analytics/overview': () => ({ status: 200, body: mockOverviewData }),
+        });
+        const { unmount } = renderWithProviders(<AnalyticsPage />, { user: ADMIN_USER });
+        fireEvent.change(screen.getByLabelText('Từ ngày'), { target: { value: '2026-11-20' } });
+        fireEvent.change(screen.getByLabelText('Đến ngày'), { target: { value: '2026-11-20' } });
+        await waitFor(() => expect(calls.some((c) => c.url.includes('to=2026-11-20'))).toBe(true));
+        urls.push(calls.filter((c) => c.url.includes('to=2026-11-20')).pop()!.url);
+        unmount();
+      }
+    } finally {
+      process.env.TZ = prevTz;
+    }
+    expect(new Set(urls).size).toBe(1);
+    expect(urls[0]).toMatch(/\/analytics\/overview\?from=2026-11-20&to=2026-11-20$/);
   });
 });

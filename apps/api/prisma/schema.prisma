@@ -81,8 +81,38 @@ model User {
   updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
   sessions          AuthSession[]
   customer          Customer?
+  chatMessages      ChatMessage[]
+  chatReads         ChatRead[]
+  announcementDismissals AnnouncementDismissal[]
 
   @@map("users")
+}
+
+model Announcement {
+  id        String   @id @default(uuid()) @db.Uuid
+  title     String   @db.VarChar(120)
+  content   String   @db.VarChar(4000)
+  enabled   Boolean  @default(false)
+  startsAt  DateTime? @map("starts_at") @db.Timestamptz(3)
+  endsAt    DateTime? @map("ends_at") @db.Timestamptz(3)
+  version   Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  dismissals AnnouncementDismissal[]
+
+  @@map("announcements")
+}
+
+model AnnouncementDismissal {
+  announcementId String @map("announcement_id") @db.Uuid
+  userId         String @map("user_id") @db.Uuid
+  version        Int
+  dismissedAt    DateTime @default(now()) @map("dismissed_at") @db.Timestamptz(3)
+  announcement   Announcement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  user           User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([announcementId, userId, version])
+  @@map("announcement_dismissals")
 }
 
 model AuthSession {
@@ -97,6 +127,7 @@ model AuthSession {
   revokedAt     DateTime? @map("revoked_at") @db.Timestamptz(3)
   ip            String?
   userAgent     String?   @map("user_agent")
+  clientConnection ClientConnection?
 
   @@index([userId])
   @@map("auth_sessions")
@@ -175,6 +206,7 @@ enum PaymentMethod {
   WALLET
   CASH
   DEFERRED
+  BANK_QR
 }
 
 enum WalletTransactionType {
@@ -188,6 +220,8 @@ model Zone {
   id           String        @id @default(uuid()) @db.Uuid
   code         String        @unique
   name         String
+  floorLayout  Json          @default("{}") @map("floor_layout")
+  layoutVersion Int          @default(0) @map("layout_version")
   createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
   stations     Station[]
@@ -254,12 +288,14 @@ model Customer {
   user        User?           @relation(fields: [userId], references: [id])
   displayName String          @map("display_name")
   phone       String?
+  citizenId   String?         @unique @map("citizen_id") @db.VarChar(12)
   isSimulated Boolean         @default(false) @map("is_simulated")
   createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
   wallet      WalletAccount?
   sessions    GamingSession[]
   payments    Payment[]
+  qrTransfers QrTransfer[]
 
   @@index([displayName])
   @@map("customers")
@@ -321,10 +357,131 @@ model GamingSession {
   endIdempotencyKey  String?             @unique @map("end_idempotency_key")
   createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
   payments           Payment[]
+  clientConnection   ClientConnection?
+  chatMessages       ChatMessage[]
+  chatReads          ChatRead[]
+  chatActivityAt     DateTime?          @map("chat_activity_at") @db.Timestamptz(3)
+  serviceOrders      ServiceOrder[]
 
   @@index([status, startedAt])
   @@index([customerId, startedAt])
   @@map("gaming_sessions")
+}
+
+model ClientConnection {
+  id             String        @id @default(uuid()) @db.Uuid
+  sessionId      String        @unique @map("session_id") @db.Uuid
+  session        GamingSession @relation(fields: [sessionId], references: [id])
+  authSessionId  String?       @unique @map("auth_session_id") @db.Uuid
+  authSession    AuthSession?  @relation(fields: [authSessionId], references: [id])
+  lastSeenAt     DateTime      @map("last_seen_at") @db.Timestamptz(3)
+  disconnectedAt DateTime?     @map("disconnected_at") @db.Timestamptz(3)
+
+  @@map("client_connections")
+}
+
+model ChatMessage {
+  id              String        @id @default(uuid()) @db.Uuid
+  sequence        BigInt        @unique @default(autoincrement())
+  sessionId       String        @map("session_id") @db.Uuid
+  session         GamingSession @relation(fields: [sessionId], references: [id])
+  senderId        String        @map("sender_id") @db.Uuid
+  sender          User          @relation(fields: [senderId], references: [id])
+  senderKind      String        @map("sender_kind") @db.VarChar(10)
+  senderName      String        @map("sender_name") @db.VarChar(80)
+  clientMessageId String        @map("client_message_id") @db.Uuid
+  content         String        @db.VarChar(2000)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([senderId, clientMessageId])
+  @@index([sessionId, sequence])
+  @@map("chat_messages")
+}
+
+model ChatRead {
+  sessionId        String        @map("session_id") @db.Uuid
+  session          GamingSession @relation(fields: [sessionId], references: [id])
+  userId           String        @map("user_id") @db.Uuid
+  user             User          @relation(fields: [userId], references: [id])
+  lastReadSequence BigInt        @default(0) @map("last_read_sequence")
+
+  @@id([sessionId, userId])
+  @@map("chat_reads")
+}
+
+// ============ Menu and orders delivered to a gaming station ============
+
+enum MenuCategory {
+  FOOD
+  DRINK
+  OTHER
+}
+
+enum ServiceOrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  SERVED
+  CANCELLED
+}
+
+model MenuItem {
+  id          String       @id @default(uuid()) @db.Uuid
+  code        String       @unique @db.VarChar(16)
+  name        String       @db.VarChar(100)
+  description String       @default("") @db.VarChar(500)
+  category    MenuCategory
+  priceVnd    Int          @map("price_vnd")
+  available   Boolean      @default(true)
+  active      Boolean      @default(true)
+  version     Int          @default(0)
+  imageData   Bytes?       @map("image_data")
+  imageKey    String?      @map("image_key") @db.Char(64)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+  orderItems  ServiceOrderItem[]
+
+  @@index([active, category, name])
+  @@map("menu_items")
+}
+
+model ServiceOrder {
+  id             String             @id @default(uuid()) @db.Uuid
+  number         Int                @unique @default(autoincrement())
+  sessionId      String             @map("session_id") @db.Uuid
+  session        GamingSession      @relation(fields: [sessionId], references: [id])
+  customerName   String             @map("customer_name") @db.VarChar(100)
+  stationCode    String             @map("station_code") @db.VarChar(32)
+  status         ServiceOrderStatus @default(PENDING)
+  note           String             @default("") @db.VarChar(500)
+  cancellationReason String?         @map("cancellation_reason") @db.VarChar(300)
+  totalVnd       BigInt             @map("total_vnd")
+  paidAt         DateTime?          @map("paid_at") @db.Timestamptz(3)
+  paidBy         String?            @map("paid_by") @db.Uuid
+  version        Int                @default(0)
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+  items          ServiceOrderItem[]
+
+  @@index([status, createdAt])
+  @@index([sessionId, createdAt])
+  @@index([paidAt])
+  @@map("service_orders")
+}
+
+model ServiceOrderItem {
+  id           String       @id @default(uuid()) @db.Uuid
+  orderId      String       @map("order_id") @db.Uuid
+  order        ServiceOrder @relation(fields: [orderId], references: [id])
+  menuItemId   String       @map("menu_item_id") @db.Uuid
+  menuItem     MenuItem     @relation(fields: [menuItemId], references: [id])
+  name         String       @db.VarChar(100)
+  unitPriceVnd Int          @map("unit_price_vnd")
+  quantity     Int
+
+  @@unique([orderId, menuItemId])
+  @@map("service_order_items")
 }
 
 model Payment {
@@ -340,9 +497,50 @@ model Payment {
   confirmedAt DateTime?      @map("confirmed_at") @db.Timestamptz(3)
   isSimulated Boolean        @default(false) @map("is_simulated")
   createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  qrTransfers QrTransfer[]
 
   @@index([status, confirmedAt])
   @@map("payments")
+}
+
+model BankQrSettings {
+  id            String   @id @default("default")
+  enabled       Boolean  @default(false)
+  bankBin       String   @map("bank_bin") @db.VarChar(6)
+  bankName      String   @map("bank_name") @db.VarChar(100)
+  accountNumber String   @map("account_number") @db.VarChar(19)
+  accountName   String   @map("account_name") @db.VarChar(50)
+  version       Int      @default(1)
+  updatedBy     String   @map("updated_by")
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("bank_qr_settings")
+}
+
+model QrTransfer {
+  id            String    @id @default(uuid()) @db.Uuid
+  reference     String    @unique @db.VarChar(25)
+  kind          String    @db.VarChar(10)
+  customerId    String?   @map("customer_id") @db.Uuid
+  customer      Customer? @relation(fields: [customerId], references: [id])
+  paymentId     String?   @map("payment_id") @db.Uuid
+  payment       Payment?  @relation(fields: [paymentId], references: [id])
+  amountVnd     BigInt    @map("amount_vnd")
+  status        String    @default("PENDING") @db.VarChar(10)
+  bankBin       String    @map("bank_bin") @db.VarChar(6)
+  bankName      String    @map("bank_name") @db.VarChar(100)
+  accountNumber String    @map("account_number") @db.VarChar(19)
+  accountName   String    @map("account_name") @db.VarChar(50)
+  bankReference String?   @unique @map("bank_reference") @db.VarChar(100)
+  createdBy     String    @map("created_by")
+  confirmedBy   String?   @map("confirmed_by")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  confirmedAt   DateTime? @map("confirmed_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@index([paymentId])
+  @@index([customerId, createdAt])
+  @@map("qr_transfers")
 }
 
 /// Dùng chung cho mọi POST có Idempotency-Key

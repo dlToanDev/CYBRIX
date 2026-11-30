@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import { hash } from 'argon2';
 import { permissions as contracts } from '@cyberguard/shared-contracts';
+import { seedMenu } from './menu-seed';
 
 export interface SeedEnv {
   NODE_ENV?: string;
@@ -71,6 +72,7 @@ export async function runSeed(prisma: PrismaClient, env: SeedEnv): Promise<void>
   }
 
   await seedOperations(prisma, env);
+  await seedMenu(prisma);
 
   const tokens: [string, keyof SeedEnv][] = [
     ['vision', 'SEED_VISION_TOKEN'],

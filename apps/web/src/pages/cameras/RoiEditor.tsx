@@ -118,7 +118,7 @@ export function RoiEditor({
           role="img"
           aria-label="Bản vẽ vùng ghế"
           viewBox="0 0 1000 600"
-          className="w-full cursor-crosshair rounded border bg-slate-100"
+          className="w-full cursor-crosshair rounded-lg border border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-black/30"
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
             if (r.width && r.height)
@@ -140,11 +140,11 @@ export function RoiEditor({
           ))}
         </svg>
         <div className="flex flex-wrap items-end gap-2">
-          <label className="flex-1">
+          <label className="flex-1 text-xs text-slate-600 dark:text-zinc-400">
             X (0–1)
             <input
               aria-label="Tọa độ X"
-              className="input"
+              className="input !py-1 !text-xs font-mono"
               type="number"
               min="0"
               max="1"
@@ -153,11 +153,11 @@ export function RoiEditor({
               onChange={(e) => setX(e.target.value)}
             />
           </label>
-          <label className="flex-1">
+          <label className="flex-1 text-xs text-slate-600 dark:text-zinc-400">
             Y (0–1)
             <input
               aria-label="Tọa độ Y"
-              className="input"
+              className="input !py-1 !text-xs font-mono"
               type="number"
               min="0"
               max="1"
@@ -168,36 +168,36 @@ export function RoiEditor({
           </label>
           <button
             type="button"
-            className="btn-secondary"
+            className="btn-secondary !py-1.5 !px-3 !text-xs font-semibold"
             disabled={!validPoint || points.length >= 20}
             onClick={() => addPoint([numericX, numericY])}
           >
             Thêm điểm
           </button>
         </div>
-        <p>
+        <p className="font-mono text-xs text-slate-500 dark:text-zinc-400">
           {points.length} điểm · {points.map((p) => `(${p.map((v) => v.toFixed(2)).join(', ')})`).join(' → ')}
         </p>
         {message && <p role={save.isError ? 'alert' : 'status'}>{message}</p>}
-        <p className="text-xs text-slate-600">
+        <p className="text-xs text-slate-500 dark:text-zinc-400">
           Sau khi lưu ROI, xuất cấu hình và khởi động lại Python với file vừa tải; dùng --video để chọn nguồn
           cục bộ.
         </p>
         <button
           type="button"
-          className="btn-secondary"
+          className="btn-secondary !py-1.5 !px-3 !text-xs font-semibold"
           disabled={!mergedRegions.size || dirty || save.isPending}
           onClick={exportConfig}
         >
           Xuất cấu hình Python
         </button>
-        <div className="flex flex-wrap justify-end gap-2">
-          <button type="button" className="btn-secondary" onClick={onClose}>
+        <div className="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100 dark:border-white/[0.08]">
+          <button type="button" className="btn-secondary !text-xs font-semibold" onClick={onClose}>
             Đóng
           </button>
           <button
             type="button"
-            className="btn-secondary"
+            className="btn-secondary !text-xs font-semibold"
             disabled={!points.length}
             onClick={() => setPoints(points.slice(0, -1))}
           >
@@ -205,7 +205,7 @@ export function RoiEditor({
           </button>
           <button
             type="button"
-            className="btn-secondary"
+            className="btn-secondary !text-xs font-semibold"
             onClick={() => {
               setPoints([]);
               setMessage('');
@@ -215,7 +215,7 @@ export function RoiEditor({
           </button>
           <button
             type="button"
-            className="btn-primary"
+            className="btn-primary !text-xs font-semibold"
             disabled={points.length < 3 || !seatId || save.isPending}
             onClick={() => save.mutate()}
           >

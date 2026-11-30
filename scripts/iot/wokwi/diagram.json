@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "CyberGuard",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 20, "left": 250, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sensor08", "top": -90, "left": -50, "attrs": { "distance": "150" } },
+    { "type": "wokwi-hc-sr04", "id": "sensor09", "top": 180, "left": -50, "attrs": { "distance": "150" } },
+    {
+      "type": "wokwi-led",
+      "id": "led08",
+      "top": -70,
+      "left": 480,
+      "attrs": { "color": "green", "label": "S-08" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led09",
+      "top": 140,
+      "left": 480,
+      "attrs": { "color": "green", "label": "S-09" }
+    },
+    { "type": "wokwi-resistor", "id": "r08", "top": 0, "left": 420, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r09", "top": 210, "left": 420, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    ["esp:5V", "sensor08:VCC", "red", []],
+    ["esp:GND.1", "sensor08:GND", "black", []],
+    ["esp:18", "sensor08:TRIG", "green", []],
+    ["esp:19", "sensor08:ECHO", "blue", []],
+    ["esp:5V", "sensor09:VCC", "red", []],
+    ["esp:GND.1", "sensor09:GND", "black", []],
+    ["esp:22", "sensor09:TRIG", "green", []],
+    ["esp:23", "sensor09:ECHO", "blue", []],
+    ["esp:25", "r08:1", "green", []],
+    ["r08:2", "led08:A", "green", []],
+    ["led08:C", "esp:GND.2", "black", []],
+    ["esp:26", "r09:1", "green", []],
+    ["r09:2", "led09:A", "green", []],
+    ["led09:C", "esp:GND.2", "black", []]
+  ]
+}

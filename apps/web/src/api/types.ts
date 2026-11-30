@@ -5,6 +5,7 @@ export interface FloorStation {
   code: string;
   name: string;
   maintenanceStatus: 'NORMAL' | 'MAINTENANCE';
+  notifications?: { unreadMessages: number; pendingOrders: number };
   session: null | {
     id: string;
     status: 'ACTIVE' | 'PAUSED';
@@ -21,6 +22,18 @@ export interface FloorZone {
   code: string;
   name: string;
   stations: FloorStation[];
+  floorLayout?: Partial<FloorLayout>;
+  layoutVersion?: number;
+}
+export interface FloorPlacement {
+  stationId: string;
+  row: number;
+  column: number;
+}
+export interface FloorLayout {
+  columns: number;
+  rows: number;
+  placements: FloorPlacement[];
 }
 export interface FloorPlan {
   zones: FloorZone[];
@@ -56,11 +69,23 @@ export interface Customer {
   id: string;
   displayName: string;
   phone: string | null;
+  citizenIdMasked?: string | null;
   isSimulated: boolean;
   hasPortalAccount: boolean;
+  account?: { username: string; status: 'ACTIVE' | 'LOCKED' } | null;
   walletId: string | null;
   walletBalanceVnd: number;
   createdAt: string;
+}
+export interface CustomerAccountInfo {
+  username: string;
+  status: 'ACTIVE' | 'LOCKED';
+  createdAt: string;
+  passwordChangedAt: string | null;
+  lockedUntil: string | null;
+  failedLoginCount: number;
+  lastLoginAt: string | null;
+  activeLoginSessions: number;
 }
 export interface GamingSession {
   id: string;
@@ -80,7 +105,7 @@ export interface Payment {
   id: string;
   sessionId: string | null;
   customerId: string | null;
-  method: 'WALLET' | 'CASH' | 'DEFERRED';
+  method: 'WALLET' | 'CASH' | 'DEFERRED' | 'BANK_QR';
   status: 'PENDING' | 'CONFIRMED' | 'FAILED' | 'REFUNDED';
   amountVnd: number;
   confirmedAt: string | null;

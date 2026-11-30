@@ -4,7 +4,7 @@ import seed from './seed.json' with { type: 'json' };
 async function login(page: Page, username: string, password: string) {
   await page.goto('/login');
   await page.getByLabel('Tên đăng nhập').fill(username);
-  await page.getByLabel('Mật khẩu').fill(password);
+  await page.getByLabel('Mật khẩu', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
 }
 
@@ -29,7 +29,7 @@ test('Admin: đăng nhập → tạo nhân viên → khóa qua hộp xác nhận
   await page.getByRole('button', { name: 'Tạo tài khoản' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Tên đăng nhập').fill(username);
-  await dialog.getByLabel('Mật khẩu').fill('Playwright-pass-1');
+  await dialog.getByLabel('Mật khẩu', { exact: true }).fill('Playwright-pass-1');
   await dialog.getByRole('button', { name: 'Tạo' }).click();
   const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: username, exact: true }) });
   await expect(row).toBeVisible();

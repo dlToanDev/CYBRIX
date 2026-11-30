@@ -7,7 +7,7 @@ const parseVnd = (s: string) => Number(s.replace(/[^\d]/g, ''));
 async function login(page: Page, username: string, password: string) {
   await page.goto('/login');
   await page.getByLabel('Tên đăng nhập').fill(username);
-  await page.getByLabel('Mật khẩu').fill(password);
+  await page.getByLabel('Mật khẩu', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
   await expect(page.getByRole('heading', { name: 'Tổng quan' })).toBeVisible();
 }
@@ -17,9 +17,10 @@ test('Staff: tạo khách → nạp 50.000 → mở PC-08 → kết thúc WALLET
   const name = `Khách E2E ${Date.now()}`;
 
   // Tạo khách
-  await page.getByRole('link', { name: 'Khách hàng' }).click();
+  await page.getByRole('link', { name: 'Khách hàng', exact: true }).click();
   await page.getByRole('button', { name: 'Thêm khách' }).click();
   await page.getByRole('dialog').getByLabel('Tên khách').fill(name);
+  await page.getByRole('dialog').getByRole('checkbox', { name: 'Tạo tài khoản chơi cho khách' }).uncheck();
   await page.getByRole('dialog').getByRole('button', { name: 'Tạo' }).click();
   await page.getByLabel('Tìm theo tên hoặc số điện thoại').fill(name);
   const row = page.getByRole('row').filter({ hasText: name });
@@ -32,7 +33,7 @@ test('Staff: tạo khách → nạp 50.000 → mở PC-08 → kết thúc WALLET
   await topup.getByLabel('Đã nhận đủ tiền').check();
   await topup.getByRole('button', { name: 'Nạp tiền' }).click();
   await expect(page.getByRole('dialog')).toContainText(`Số dư mới: ${vnd(50_000)}`);
-  await page.getByRole('dialog').getByRole('button', { name: 'Đóng' }).click();
+  await page.getByRole('dialog').getByText('Đóng', { exact: true }).click();
 
   // Mở phiên PC-08 cho khách
   await page.getByRole('link', { name: 'Sơ đồ phòng máy' }).click();
@@ -56,12 +57,12 @@ test('Staff: tạo khách → nạp 50.000 → mở PC-08 → kết thúc WALLET
   const balance = parseVnd((await result.locator('div', { hasText: 'Số dư ví' }).last().locator('dd').textContent()) ?? '');
   expect(total).toBeGreaterThanOrEqual(0);
   expect(balance).toBe(50_000 - total);
-  await result.getByRole('button', { name: 'Đóng' }).click();
+  await result.getByText('Đóng', { exact: true }).click();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: /PC-08/ })).toContainText('Phiên: Trống');
 
   // Danh sách khách cũng phản ánh số dư mới
-  await page.getByRole('link', { name: 'Khách hàng' }).click();
+  await page.getByRole('link', { name: 'Khách hàng', exact: true }).click();
   await page.getByLabel('Tìm theo tên hoặc số điện thoại').fill(name);
   await expect(page.getByRole('row').filter({ hasText: name })).toContainText(vnd(50_000 - total));
 });

@@ -30,7 +30,7 @@ try {
     console.error(`LỖI AN TOÀN: reset-demo bị từ chối. DATABASE_URL (${hostname}) không chứa localhost hoặc 127.0.0.1.`);
     process.exit(1);
   }
-} catch (err) {
+} catch {
   if (!dbUrl.includes('localhost') && !dbUrl.includes('127.0.0.1')) {
     console.error('LỖI AN TOÀN: reset-demo bị từ chối vì chuỗi kết nối không chứa localhost hoặc 127.0.0.1.');
     process.exit(1);

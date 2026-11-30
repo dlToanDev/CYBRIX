@@ -1,5 +1,5 @@
 import { redactText } from './redact-text';
-const SENSITIVE = /pass(word)?|token|secret|cookie|authorization|csrf|card|hash/i;
+const SENSITIVE = /pass(word)?|token|secret|cookie|authorization|csrf|card|hash|citizen.?id|national.?id|cccd/i;
 
 /** Che giá trị của các key nhạy cảm (đệ quy, không mutate input). Date → ISO string. */
 export function redact(value: unknown): unknown {

@@ -1,4 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
+import type { UserActor } from '../../common/actor';
+import { CurrentActor } from '../../common/decorators/current-actor.decorator';
 import { RequirePermissions } from '../../common/decorators/require.decorator';
 import { FloorService } from './floor.service';
 
@@ -8,7 +10,7 @@ export class FloorController {
 
   @Get()
   @RequirePermissions('stations.read')
-  get() {
-    return this.floor.floorPlan();
+  get(@CurrentActor() actor: UserActor) {
+    return this.floor.floorPlan(actor);
   }
 }

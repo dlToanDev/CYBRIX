@@ -7,3 +7,5 @@ import './detect-rules.test.js';
 import './scheduler.test.js';
 import './p1.test.js';
 import './cli.test.js';
+
+import '../iot/test/demo.test.js';

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from '../client';
+import { useAuth } from '../../auth/AuthProvider';
 import type { Customer, DashboardSummary, FloorPlan, GamingSession, Page, Payment, PricingRule, Station, Zone } from '../types';
 
 export const qk = {
@@ -13,7 +14,10 @@ export const qk = {
   payments: (status: string) => ['payments', status] as const,
 };
 
-export const useFloorPlan = () => useQuery({ queryKey: qk.floor, queryFn: () => apiFetch<FloorPlan>('/floor-plan'), refetchInterval: 30_000 });
+export const useFloorPlan = () => {
+  const { user } = useAuth();
+  return useQuery({ queryKey: [...qk.floor, user?.id], queryFn: () => apiFetch<FloorPlan>('/floor-plan'), refetchInterval: 5000 });
+};
 export const useDashboard = () => useQuery({ queryKey: qk.dashboard, queryFn: () => apiFetch<DashboardSummary>('/dashboard/summary') });
 export const useZones = () => useQuery({ queryKey: qk.zones, queryFn: () => apiFetch<Zone[]>('/zones') });
 export const useStations = () => useQuery({ queryKey: qk.stations, queryFn: () => apiFetch<Station[]>('/stations') });

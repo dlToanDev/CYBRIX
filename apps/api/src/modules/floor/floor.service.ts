@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ENV, Env } from '../../config/env';
 import { Clock } from '../../common/clock';
+import type { UserActor } from '../../common/actor';
 import { PrismaService } from '../../prisma/prisma.service';
 import { computeActiveSeconds } from '../billing/billing';
 
@@ -8,7 +9,9 @@ interface Row {
   zone_id: string;
   zone_code: string;
   zone_name: string;
-  station_id: string;
+  floor_layout: unknown;
+  layout_version: number;
+  station_id: string | null;
   station_code: string;
   station_name: string;
   maintenance_status: 'NORMAL' | 'MAINTENANCE';
@@ -28,6 +31,8 @@ interface Row {
   price_snapshot_vnd: number | null;
   customer_id: string | null;
   customer_name: string | null;
+  unread_messages: number;
+  pending_orders: number;
 }
 
 /** Read model sơ đồ phòng máy: MỘT truy vấn SQL (zones × stations × seat × phiên mở). */
@@ -39,31 +44,49 @@ export class FloorService {
     @Inject(ENV) private readonly env: Env,
   ) {}
 
-  async floorPlan() {
+  async floorPlan(actor?: UserActor) {
+    const userId = actor?.id ?? null;
+    const canChat = actor?.permissions.has('chat.manage') ?? false;
+    const canOrders = actor?.permissions.has('orders.manage') ?? false;
     const rows = await this.prisma.$queryRaw<Row[]>`
-      SELECT z.id AS zone_id, z.code AS zone_code, z.name AS zone_name,
+      SELECT z.id AS zone_id, z.code AS zone_code, z.name AS zone_name, z.floor_layout, z.layout_version,
              s.id AS station_id, s.code AS station_code, s.name AS station_name, s.maintenance_status, s.position,
              se.id AS seat_id, se.code AS seat_code,
              scs.occupancy, scs.confidence::float8 AS confidence, scs.last_observed_at, scs.state_since, scs.source,
              gs.id AS session_id, gs.status AS session_status, gs.started_at, gs.paused_at, gs.total_paused_seconds,
-             gs.price_snapshot_vnd, c.id AS customer_id, c.display_name AS customer_name
+             gs.price_snapshot_vnd, c.id AS customer_id, c.display_name AS customer_name,
+             unread.count AS unread_messages, COALESCE(pending.count, 0)::int AS pending_orders
         FROM zones z
-        JOIN stations s ON s.zone_id = z.id
+   LEFT JOIN stations s ON s.zone_id = z.id
    LEFT JOIN seats se ON se.station_id = s.id
    LEFT JOIN seat_current_states scs ON scs.seat_id = se.id
    LEFT JOIN gaming_sessions gs ON gs.station_id = s.id AND gs.status IN ('ACTIVE', 'PAUSED')
    LEFT JOIN customers c ON c.id = gs.customer_id
+   LEFT JOIN LATERAL (
+      SELECT count(*)::int AS count FROM chat_messages m
+      LEFT JOIN chat_reads r ON r.session_id = m.session_id AND r.user_id = ${userId}::uuid
+      WHERE ${canChat} AND m.session_id = gs.id AND m.sender_id <> ${userId}::uuid
+        AND m.sequence > COALESCE(r.last_read_sequence, 0)
+   ) unread ON true
+   LEFT JOIN (
+      SELECT os.station_id, count(*)::int AS count
+      FROM service_orders o JOIN gaming_sessions os ON os.id = o.session_id
+      WHERE ${canOrders} AND o.status = 'PENDING'
+      GROUP BY os.station_id
+   ) pending ON pending.station_id = s.id
     ORDER BY z.code, s.position, s.code`;
     const now = this.clock.now();
-    const zones = new Map<string, { id: string; code: string; name: string; stations: unknown[] }>();
+    const zones = new Map<string, { id: string; code: string; name: string; floorLayout: unknown; layoutVersion: number; stations: unknown[] }>();
     for (const r of rows) {
       let z = zones.get(r.zone_id);
-      if (!z) zones.set(r.zone_id, (z = { id: r.zone_id, code: r.zone_code, name: r.zone_name, stations: [] }));
+      if (!z) zones.set(r.zone_id, (z = { id: r.zone_id, code: r.zone_code, name: r.zone_name, floorLayout: r.floor_layout, layoutVersion: r.layout_version, stations: [] }));
+      if (!r.station_id) continue;
       z.stations.push({
         id: r.station_id,
         code: r.station_code,
         name: r.station_name,
         maintenanceStatus: r.maintenance_status,
+        notifications: { unreadMessages: r.unread_messages, pendingOrders: r.pending_orders },
         session: r.session_id
           ? {
               id: r.session_id,
