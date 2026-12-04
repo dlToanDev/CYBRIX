@@ -1,0 +1,303 @@
+
+> @cyberguard/web@0.1.0 test:e2e
+> playwright test e2e/demo-cross-subject.spec.ts
+
+[WebServer] ┌─────────────────────────────────────────────────────────┐
+[WebServer] │  Update available 6.19.3 -> 8.0.0-rc.40                 │
+[WebServer] │                                                         │
+[WebServer] │  This is a major update - please follow the guide at    │
+[WebServer] │  https://pris.ly/d/major-version-upgrade                │
+[WebServer] │                                                         │
+[WebServer] │  Run the following to update                            │
+[WebServer] │    npm i --save-dev prisma@latest                       │
+[WebServer] │    npm i @prisma/client@latest                          │
+[WebServer] └─────────────────────────────────────────────────────────┘
+[WebServer] Script executed successfully.
+[WebServer] Prisma schema loaded from prisma/schema.prisma
+[WebServer] Datasource "db": PostgreSQL database "cyberguard_test", schema "e2e_web" at "localhost:55432"
+[WebServer] 
+[WebServer] 13 migrations found in prisma/migrations
+[WebServer] 
+[WebServer] Applying migration `0001_identity`
+[WebServer] Applying migration `0002_operations`
+[WebServer] Applying migration `0003_vision`
+[WebServer] Applying migration `0004_alerts`
+[WebServer] Applying migration `0005_script_runs`
+[WebServer] Applying migration `0006_floor_layout`
+[WebServer] Applying migration `0007_customer_citizen_id`
+[WebServer] Applying migration `0008_bank_qr`
+[WebServer] Applying migration `0009_client_chat`
+[WebServer] Applying migration `0010_menu_orders`
+[WebServer] Applying migration `0011_menu_images`
+[WebServer] Applying migration `0012_announcements`
+[WebServer] Applying migration `0013_customer_topups`
+[WebServer] 
+[WebServer] The following migration(s) have been applied:
+[WebServer] 
+[WebServer] migrations/
+[WebServer]   └─ 0001_identity/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0002_operations/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0003_vision/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0004_alerts/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0005_script_runs/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0006_floor_layout/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0007_customer_citizen_id/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0008_bank_qr/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0009_client_chat/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0010_menu_orders/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0011_menu_images/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0012_announcements/
+[WebServer]     └─ migration.sql
+[WebServer]   └─ 0013_customer_topups/
+[WebServer]     └─ migration.sql
+[WebServer]       
+[WebServer] All migrations have been successfully applied.
+[WebServer] 
+[WebServer] > @cyberguard/api@0.1.0 build
+[WebServer] > prisma generate && tsc -p tsconfig.build.json
+[WebServer] 
+[WebServer] Prisma schema loaded from prisma/schema.prisma
+[WebServer] 
+[WebServer] ✔ Generated Prisma Client (v6.19.3) to ./../../node_modules/@prisma/client in 303ms
+[WebServer] 
+[WebServer] Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+[WebServer] 
+[WebServer] Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+[WebServer] 
+[WebServer] (node:705564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] Seed hoàn tất.
+[WebServer] (node:705943) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [NestFactory] Starting Nest application...
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] ConfigModule dependencies initialized +30ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] PrismaModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] ClockModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] FaultInjectorModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] StreamModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] IdempotencyModule dependencies initialized +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] ClsModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] ThrottlerModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] EventsModule dependencies initialized +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] AuditModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] AnalyticsModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] FloorModule dependencies initialized +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] AutomationModule dependencies initialized +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] PricingModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] CustomersModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] AnnouncementsModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] VisionModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] WalletModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] UsersModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] StationsModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] SessionsModule dependencies initialized +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] AuthModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] OrdersModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [InstanceLoader] ChatModule dependencies initialized +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM   DEBUG [ClsModule] Mounting ClsMiddleware to *
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] HealthController {/api/v1/health}: +3ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/health, GET} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] InternalPingController {/api/v1/internal}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/internal/ping, POST} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] EventsController {/api/v1/events}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/events, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] AuthController {/api/v1/auth}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/login, POST} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/logout, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/me, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/auth/change-password, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] UsersController {/api/v1/users}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/users, GET} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/users, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/users/:id, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/users/:id/role, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/users/:id/lock, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/users/:id/unlock, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] RolesController {/api/v1/roles}: +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/roles, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] ZonesController {/api/v1/zones}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/zones, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/zones, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/zones/:id, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/zones/:id/layout, PUT} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] StationsController {/api/v1/stations}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/stations, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/stations/:id, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/stations, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/stations/bulk, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/stations/:id, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/stations/:id/seat, PUT} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/stations/:id/maintenance, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] PricingController {/api/v1/pricing-rules}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/pricing-rules, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/pricing-rules, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] WalletController {/api/v1/wallets}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/wallets/:customerId/top-ups, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] TransactionsController {/api/v1/transactions}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/transactions, GET} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/transactions/:id, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] MeController {/api/v1/me}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/me, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/me/transactions, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/me/sessions, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] CustomersController {/api/v1/customers}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers/:id, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers/:id/identity, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers/:id, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers/:id/account, POST} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers/:id/account, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers/:id/account/reset-password, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers/:id/account/lock, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/customers/:id/account/unlock, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] SessionsController {/api/v1/gaming-sessions}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/gaming-sessions, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/gaming-sessions, GET} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/gaming-sessions/:id, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/gaming-sessions/:id/preview-settlement, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/gaming-sessions/:id/end, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] PaymentsController {/api/v1/payments}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/payments, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/payments/:id, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/payments/:id/confirm, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] QrController {/api/v1/qr-payments}: +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments/banks, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments/settings, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments/settings, PUT} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments/top-ups/:customerId, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments/payments/:paymentId, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments/:id, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments/:id/confirm, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/qr-payments/:id/cancel, POST} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] CustomerTopUpsController {/api/v1/me/top-ups}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/me/top-ups, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/me/top-ups, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/me/top-ups/:id, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] FloorController {/api/v1/floor-plan}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/floor-plan, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] DashboardController {/api/v1/dashboard}: +3ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/dashboard/summary, GET} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] StreamController {/api/v1/stream}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/stream, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] CamerasController {/api/v1/cameras}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/cameras, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/cameras, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/cameras/:id, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] CameraRegionsController {/api/v1/camera-seat-regions}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/camera-seat-regions, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/camera-seat-regions, PUT} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] SeatStatesController {/api/v1/seat-states}: +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/seat-states, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] SeatObservationsController {/api/v1/internal/seat-observations}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/internal/seat-observations, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] AutomationController {/api/v1/automation/runs}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/automation/runs, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/automation/runs, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] AnomaliesController {/api/v1/internal/anomalies}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/internal/anomalies, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] AlertsController {/api/v1/security-alerts}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/security-alerts, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/security-alerts/:id, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/security-alerts/:id, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] AnalyticsController {/api/v1/analytics}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/analytics/overview, GET} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] ChatController {/api/v1/chat}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/chat/unread-count, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/chat/conversations, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/chat/stream, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/chat/sessions/:id/messages, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/chat/sessions/:id/messages, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/chat/sessions/:id/read, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] ClientController {/api/v1/client}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/client/room, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/client/room/current, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/client/stations, GET} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/client/current, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/client/connect, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/client/heartbeat, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/client/disconnect, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/client/end, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] MenuController {/api/v1/menu}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/menu, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/menu/:id/image, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/menu, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/menu/:id, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] OrdersController {/api/v1/orders}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/orders, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/orders/pending-count, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/orders/:id, GET} route +1ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/orders, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/orders/:id/status, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/orders/:id/confirm-cash, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RoutesResolver] AnnouncementsController {/api/v1/announcements}: +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/announcements, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/announcements, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/announcements/:id, PUT} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/announcements/:id/enabled, PATCH} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/announcements/active, GET} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [RouterExplorer] Mapped {/api/v1/announcements/:id/dismiss, POST} route +0ms
+[WebServer] [Nest] 705943  - 12/04/2026, 4:31:55 PM     LOG [NestApplication] Nest application successfully started +71ms
+[WebServer] (node:706035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:706056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:706137) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › e2e/demo-cross-subject.spec.ts:7:3 › Demo liên môn: 8 bước vận hành, an ninh, thị giác máy tính và phân tích dữ liệu › Kịch bản demo liên môn hoàn chỉnh từ nghiệp vụ đến cảnh báo và xử lý đồng thời (3.0s)
+
+
+  1) [chromium] › e2e/demo-cross-subject.spec.ts:7:3 › Demo liên môn: 8 bước vận hành, an ninh, thị giác máy tính và phân tích dữ liệu › Kịch bản demo liên môn hoàn chỉnh từ nghiệp vụ đến cảnh báo và xử lý đồng thời 
+
+    Error: locator.fill: Error: strict mode violation: getByLabel('Mật khẩu') resolved to 2 elements:
+        1) <input value="" id="password" type="password" class="input !pl-10 !pr-10" placeholder="Nhập mật khẩu" autocomplete="current-password"/> aka getByRole('textbox', { name: 'Mật khẩu' })
+        2) <button type="button" aria-label="Hiện mật khẩu" class="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400">…</button> aka getByRole('button', { name: 'Hiện mật khẩu' })
+
+    Call log:
+      - waiting for getByLabel('Mật khẩu')
+
+
+      16 |     await page.goto('/login');
+      17 |     await page.getByLabel('Tên đăng nhập').fill('admin');
+    > 18 |     await page.getByLabel('Mật khẩu').fill(seed.SEED_ADMIN_PASSWORD);
+         |                                       ^
+      19 |     await page.getByRole('button', { name: 'Đăng nhập' }).click();
+      20 |     await expect(page.getByRole('heading', { name: 'Tổng quan' })).toBeVisible();
+      21 |
+        at /home/sotatek/toan/code/CYBRIX/apps/web/e2e/demo-cross-subject.spec.ts:18:39
+
+    Error Context: test-results/demo-cross-subject-Demo-li-ab11d-cảnh-báo-và-xử-lý-đồng-thời-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/demo-cross-subject-Demo-li-ab11d-cảnh-báo-và-xử-lý-đồng-thời-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/demo-cross-subject-Demo-li-ab11d-cảnh-báo-và-xử-lý-đồng-thời-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e/demo-cross-subject.spec.ts:7:3 › Demo liên môn: 8 bước vận hành, an ninh, thị giác máy tính và phân tích dữ liệu › Kịch bản demo liên môn hoàn chỉnh từ nghiệp vụ đến cảnh báo và xử lý đồng thời 
+npm error Lifecycle script `test:e2e` failed with error:
+npm error code 1
+npm error path /home/sotatek/toan/code/CYBRIX/apps/web
+npm error workspace @cyberguard/web@0.1.0
+npm error location /home/sotatek/toan/code/CYBRIX/apps/web
+npm error command failed
+npm error command sh -c playwright test e2e/demo-cross-subject.spec.ts

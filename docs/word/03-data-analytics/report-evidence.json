@@ -1,0 +1,268 @@
+{
+  "created_date_local": "2026-12-03",
+  "dataset_sha256": "2b7035dcd74f4c32d7a692246b3f0789e999bcf91d2664027e832d69da8707c7",
+  "versions": {
+    "python": "3.12.3",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "jsonschema": "4.26.0"
+  },
+  "event_types": {
+    "PAYMENT_CONFIRMED": 131,
+    "SESSION_ENDED": 114,
+    "AUTH_LOGIN_SUCCESS": 126,
+    "TOP_UP_CONFIRMED": 149,
+    "SESSION_STARTED": 129,
+    "AUTH_LOGOUT": 124,
+    "SEAT_OCCUPANCY_CHANGED": 121,
+    "PRICE_CHANGED": 7,
+    "ACCESS_DENIED": 19,
+    "REFUND_CONFIRMED": 18,
+    "AUTH_LOGIN_FAILED": 51,
+    "SEAT_OCCUPIED_NO_SESSION": 7,
+    "ROLE_CHANGED": 4
+  },
+  "severity": {
+    "INFO": 894,
+    "MEDIUM": 48,
+    "LOW": 58
+  },
+  "label_counts": {
+    "normal": 940,
+    "anomaly": 60
+  },
+  "scenarios": {
+    "access_denied_burst": 4,
+    "refund_repeat": 4,
+    "seat_occupied_no_session": 4,
+    "brute_force_login": 4,
+    "off_hours_price_change": 4,
+    "off_hours_role_change": 3
+  },
+  "quality": {
+    "rows": 1000,
+    "duplicates_removed": 0,
+    "missing_by_column": {
+      "event_id": 0,
+      "event_type": 0,
+      "occurred_at": 0,
+      "actor_id": 0,
+      "actor_type": 0,
+      "entity_type": 727,
+      "entity_id": 725,
+      "request_id": 16,
+      "severity": 0,
+      "source": 0,
+      "zone_code": 0,
+      "metadata": 0
+    },
+    "invalid_timestamps": 0,
+    "unknown_event_types": 0,
+    "time_range": {
+      "min": "2026-11-15T00:17:36.000Z",
+      "max": "2026-11-21T16:30:00.000Z"
+    },
+    "events_by_source": {
+      "SIMULATED": 1000
+    }
+  },
+  "schema_error_count": 0,
+  "rules": {
+    "per_rule": {
+      "failed_login_burst": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "scenarios": 4,
+        "candidates": 4,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      },
+      "access_denied_burst": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "scenarios": 4,
+        "candidates": 4,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      },
+      "off_hours_sensitive_change": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "scenarios": 7,
+        "candidates": 7,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      },
+      "seat_session_mismatch": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "scenarios": 4,
+        "candidates": 4,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      },
+      "refund_repeat": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "scenarios": 4,
+        "candidates": 5,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      }
+    },
+    "overall": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9583333333333334,
+      "recall": 1.0,
+      "f1": 0.9787234042553191,
+      "candidates": 24,
+      "duplicate_detections": 0
+    },
+    "false_positive_examples": [
+      {
+        "rule_id": "refund_repeat",
+        "rule_version": "1.0.0",
+        "group_key": "near_user_refund",
+        "window_start": "2026-11-15T17:00:00.000Z",
+        "window_end": "2026-11-16T17:00:00.000Z",
+        "source_event_ids": [
+          "evt_synth_42_000089",
+          "evt_synth_42_000090",
+          "evt_synth_42_000087"
+        ],
+        "score": 1,
+        "severity": "MEDIUM",
+        "summary": "[SIMULATED] refund_repeat: 3 event(s); cần kiểm tra"
+      }
+    ]
+  },
+  "ml": {
+    "unit": "event",
+    "alignment": "event_id",
+    "evaluation": "fit and predict on same dataset",
+    "features": [
+      "hour",
+      "minute",
+      "day_of_week",
+      "is_weekend",
+      "is_night",
+      "is_auth_fail",
+      "is_access_denied",
+      "is_refund",
+      "is_seat_mismatch",
+      "is_price_or_role_change",
+      "severity_level",
+      "duration_seconds",
+      "amount_vnd"
+    ],
+    "confusion_matrix": [
+      [
+        921,
+        19
+      ],
+      [
+        19,
+        41
+      ]
+    ],
+    "precision": 0.6833333333333333,
+    "recall": 0.6833333333333333,
+    "f1": 0.6833333333333333,
+    "predicted_anomalies": 60
+  },
+  "daily_counts": {
+    "15/11": 138,
+    "16/11": 117,
+    "17/11": 178,
+    "18/11": 163,
+    "19/11": 209,
+    "20/11": 179,
+    "21/11": 16
+  },
+  "hourly_top": {
+    "16": 60,
+    "10": 58,
+    "22": 55,
+    "18": 54,
+    "6": 50
+  },
+  "false_positive_context": [
+    [
+      {
+        "event_id": "evt_synth_42_000089",
+        "event_type": "REFUND_CONFIRMED",
+        "occurred_at": "2026-11-15T17:00:00.000Z",
+        "actor_id": "near_user_refund",
+        "actor_type": "USER",
+        "entity_type": "payment",
+        "entity_id": "pay_near_ref_1_0",
+        "request_id": "req_000089",
+        "severity": "MEDIUM",
+        "source": "SIMULATED",
+        "zone_code": "A",
+        "metadata": {
+          "amount_vnd": 20000,
+          "amountVnd": 20000
+        }
+      },
+      {
+        "event_id": "evt_synth_42_000090",
+        "event_type": "REFUND_CONFIRMED",
+        "occurred_at": "2026-11-15T20:00:00.000Z",
+        "actor_id": "near_user_refund",
+        "actor_type": "USER",
+        "entity_type": "payment",
+        "entity_id": "pay_near_ref_1_1",
+        "request_id": "req_000090",
+        "severity": "MEDIUM",
+        "source": "SIMULATED",
+        "zone_code": "A",
+        "metadata": {
+          "amount_vnd": 20000,
+          "amountVnd": 20000
+        }
+      },
+      {
+        "event_id": "evt_synth_42_000087",
+        "event_type": "REFUND_CONFIRMED",
+        "occurred_at": "2026-11-16T17:00:00.000Z",
+        "actor_id": "near_user_refund",
+        "actor_type": "USER",
+        "entity_type": "payment",
+        "entity_id": "pay_near_ref_0_0",
+        "request_id": "req_000087",
+        "severity": "MEDIUM",
+        "source": "SIMULATED",
+        "zone_code": "A",
+        "metadata": {
+          "amount_vnd": 20000,
+          "amountVnd": 20000
+        }
+      }
+    ]
+  ]
+}

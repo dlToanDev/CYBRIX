@@ -1,0 +1,14 @@
+..............................                                           [100%]
+=============================== warnings summary ===============================
+tests/test_ingest.py::test_load_events_jsonl_and_csv
+  /home/sotatek/toan/code/CYBRIX/services/data-analytics/tests/test_ingest.py:46: Pandas4Warning: is_datetime64tz_dtype is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.DatetimeTZDtype)` instead.
+    assert pd.api.types.is_datetime64tz_dtype(df["occurred_at"])
+
+tests/test_ml.py::test_extract_event_features
+tests/test_ml.py::test_fit_isolation_forest_deterministic
+tests/test_web_demo.py::test_export_matches_synthetic_evaluation_without_exporting_identities
+  /home/sotatek/toan/code/CYBRIX/services/data-analytics/cyberguard_analytics/ml.py:32: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+    feats["day_of_week"] = getattr(local_dt.dt, "day_of_week", local_dt.dt.dayofweek)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 4 warnings in 3.68s

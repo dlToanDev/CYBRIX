@@ -141,7 +141,15 @@ describe('Analytics Overview API (Task 5.5 / UC-E03)', () => {
     const body = await overview();
     for (const k of ['activeSessions', 'loginFailures', 'openAlerts', 'deniedRatio', 'seatMismatches'])
       expect(body.kpis).toHaveProperty(k);
-    for (const k of ['eventsByHour', 'loginFailureHistogram', 'topAccounts', 'alertResolution', 'isSimulatedIncluded', 'range', 'scope'])
+    for (const k of [
+      'eventsByHour',
+      'loginFailureHistogram',
+      'topAccounts',
+      'alertResolution',
+      'isSimulatedIncluded',
+      'range',
+      'scope',
+    ])
       expect(body).toHaveProperty(k);
     expect(body.scope.currentState).toEqual(['kpis.activeSessions', 'kpis.openAlerts']);
   });
@@ -206,6 +214,66 @@ describe('Analytics Overview API (Task 5.5 / UC-E03)', () => {
   });
 
   describe('bộ lọc đồng bộ cho KPI log, biểu đồ, histogram, top tài khoản và nhãn mô phỏng', () => {
+    it('returns database-backed daily, severity, source, event-type charts and a VN-hour heatmap', async () => {
+      const b = await day();
+      expect(b.totalEvents).toBe(8);
+      expect(b.eventsByDay).toEqual([{ day: D, count: 8 }]);
+      expect(b.eventsBySource).toEqual([
+        { name: 'API', count: 5 },
+        { name: 'SIMULATED', count: 2 },
+        { name: 'VISION', count: 1 },
+      ]);
+      expect(b.eventsBySeverity).toEqual([
+        { name: 'INFO', count: 1 },
+        { name: 'LOW', count: 3 },
+        { name: 'MEDIUM', count: 3 },
+        { name: 'HIGH', count: 1 },
+        { name: 'CRITICAL', count: 0 },
+      ]);
+      expect(b.eventsByType.find((r: { name: string }) => r.name === 'AUTH_LOGIN_FAILED').count).toBe(3);
+      expect(b.activityHeatmap[0].hours).toHaveLength(24);
+      expect(b.activityHeatmap[0].hours[0]).toBe(1);
+      expect(b.activityHeatmap[0].hours[23]).toBe(1);
+      const multi = await overview({ from: '2025-06-09', to: '2025-06-12' });
+      expect(multi.eventsByDay).toEqual([
+        { day: '2025-06-09', count: 1 },
+        { day: D, count: 8 },
+        { day: '2025-06-11', count: 1 },
+        { day: '2025-06-12', count: 0 },
+      ]);
+    });
+
+    it('keeps every new chart total equal to the hourly total for intersecting filters', async () => {
+      const cases: Record<string, string>[] = [
+        {},
+        { source: 'API' },
+        { source: 'SIMULATED' },
+        { severity: 'LOW' },
+        { eventType: 'AUTH_LOGIN_FAILED' },
+        { source: 'SIMULATED', eventType: 'AUTH_LOGIN_FAILED' },
+        { zone: 'VIP' },
+        { zone: 'STD' },
+        { zone: 'VIP', source: 'SIMULATED' },
+      ];
+      for (const filter of cases) {
+        const b = await day(filter);
+        const sum = (rows: { count: number }[]) => rows.reduce((total, row) => total + row.count, 0);
+        expect(b.totalEvents).toBe(hourlyTotal(b));
+        for (const field of ['eventsByDay', 'eventsByType', 'eventsBySource', 'eventsBySeverity'])
+          expect(sum(b[field])).toBe(b.totalEvents);
+        expect(
+          b.activityHeatmap
+            .flatMap((row: { hours: number[] }) => row.hours)
+            .reduce((sum: number, count: number) => sum + count, 0),
+        ).toBe(b.totalEvents);
+      }
+      const empty = await day({ eventType: 'UNKNOWN_TYPE' });
+      expect(empty.eventsByDay).toEqual([{ day: D, count: 0 }]);
+      expect(empty.eventsByType).toEqual([]);
+      expect(empty.eventsBySource).toEqual([]);
+      expect(empty.activityHeatmap[0].hours).toEqual(Array(24).fill(0));
+    });
+
     it('không lọc', async () => {
       const b = await day();
       expect(b.kpis).toMatchObject({ loginFailures: 3, deniedRatio: 0.2, seatMismatches: 2 });
@@ -224,7 +292,9 @@ describe('Analytics Overview API (Task 5.5 / UC-E03)', () => {
       const b = await day({ severity: 'LOW' });
       expect(b.kpis).toMatchObject({ loginFailures: 3, deniedRatio: 0, seatMismatches: 0 });
       expect(hourlyTotal(b)).toBe(3);
-      expect(b.eventsByHour.every((h: Record<string, number>) => h.INFO + h.MEDIUM + h.HIGH + h.CRITICAL === 0)).toBe(true);
+      expect(
+        b.eventsByHour.every((h: Record<string, number>) => h.INFO + h.MEDIUM + h.HIGH + h.CRITICAL === 0),
+      ).toBe(true);
       expect(b.topAccounts).toEqual([
         { masked: 'a***t', count: 2 },
         { masked: 'b***t', count: 1 },
@@ -321,7 +391,11 @@ describe('Analytics Overview API (Task 5.5 / UC-E03)', () => {
     });
 
     it('không có dữ liệu: zone không tồn tại, tổ hợp rỗng, ngày trống', async () => {
-      const emptyCases: Record<string, string>[] = [{ zone: 'NOPE' }, { zone: 'VIP', source: 'SIMULATED' }, { eventType: 'UNKNOWN_TYPE' }];
+      const emptyCases: Record<string, string>[] = [
+        { zone: 'NOPE' },
+        { zone: 'VIP', source: 'SIMULATED' },
+        { eventType: 'UNKNOWN_TYPE' },
+      ];
       for (const params of emptyCases) {
         const b = await day(params);
         expect(b.kpis).toMatchObject({ loginFailures: 0, deniedRatio: 0, seatMismatches: 0 });
@@ -343,7 +417,12 @@ describe('Analytics Overview API (Task 5.5 / UC-E03)', () => {
       });
       const open = await prisma.securityAlert.count({ where: { status: 'OPEN' } });
       expect(vipActive).toBeGreaterThanOrEqual(1);
-      const stateCases: Record<string, string>[] = [{}, { severity: 'CRITICAL' }, { eventType: 'UNKNOWN_TYPE' }, { source: 'VISION' }];
+      const stateCases: Record<string, string>[] = [
+        {},
+        { severity: 'CRITICAL' },
+        { eventType: 'UNKNOWN_TYPE' },
+        { source: 'VISION' },
+      ];
       for (const params of stateCases) {
         const b = await day(params);
         expect(b.kpis.activeSessions).toBe(total);

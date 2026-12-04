@@ -1,0 +1,77 @@
+{
+  "captured_at": "2026-12-03T06:36:07.521Z",
+  "source": "LIVE_LOCAL_CYBRIX",
+  "screenshots": [
+    {
+      "file": "web-01-login.png",
+      "url": "http://localhost:5173/login"
+    },
+    {
+      "file": "web-02-analytics-overview.png",
+      "url": "http://localhost:5173/analytics"
+    },
+    {
+      "file": "web-03-analytics-hourly-table.png",
+      "url": "http://localhost:5173/analytics"
+    },
+    {
+      "file": "web-04-security-alerts.png",
+      "url": "http://localhost:5173/security"
+    },
+    {
+      "file": "web-05-alert-detail.png",
+      "url": "http://localhost:5173/security"
+    },
+    {
+      "file": "web-06-alert-resolution-form.png",
+      "url": "http://localhost:5173/security"
+    },
+    {
+      "file": "web-07-security-event-log.png",
+      "url": "http://localhost:5173/security",
+      "metadata_masked": true
+    }
+  ],
+  "notes": [
+    "Resolution form was opened for illustration; no status update submitted.",
+    "Event-log screenshot is a viewport capture; metadata cells are visually masked to hide user identifiers. No database values changed."
+  ],
+  "analytics": {
+    "range": {
+      "from": "2026-11-14T17:00:00.000Z",
+      "to": "2026-11-23T17:00:00.000Z"
+    },
+    "kpis": {
+      "activeSessions": 0,
+      "loginFailures": 3,
+      "openAlerts": 3,
+      "deniedRatio": 0,
+      "seatMismatches": 1
+    },
+    "isSimulatedIncluded": true,
+    "eventCount": 31
+  },
+  "alerts": {
+    "total": 3,
+    "states": [
+      {
+        "rule": "failed_login_burst",
+        "status": "OPEN",
+        "category": "SECURITY",
+        "evidence_count": 5
+      },
+      {
+        "rule": "CAMERA_DISCONNECTED",
+        "status": "OPEN",
+        "category": "OPERATIONAL",
+        "evidence_count": 0
+      },
+      {
+        "rule": "SEAT_OCCUPIED_NO_SESSION",
+        "status": "OPEN",
+        "category": "OPERATIONAL",
+        "evidence_count": 0
+      }
+    ]
+  }
+}

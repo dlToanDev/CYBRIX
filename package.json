@@ -24,7 +24,8 @@
     "test:e2e": "npm run test:e2e --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "demo:vision": "node infra/run-vision-demo.mjs",
-    "demo:iot": "node infra/run-iot-demo.mjs"
+    "demo:iot": "node infra/run-iot-demo.mjs",
+    "demo:analytics": "node scripts/demo/seed-analytics.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

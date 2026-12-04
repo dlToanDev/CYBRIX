@@ -5,7 +5,7 @@ import { Sidebar } from './Sidebar';
 describe('Sidebar', () => {
   it('role STAFF không có mục "Người dùng", "Security", "Camera", "Analytics"', () => {
     renderWithProviders(<Sidebar />, { user: STAFF_USER });
-    for (const label of ['Người dùng', 'Security', 'Camera', 'Analytics']) {
+    for (const label of ['Người dùng', 'Security', 'Camera', 'Analytics', 'Biểu đồ thực nghiệm']) {
       expect(screen.queryByRole('link', { name: label })).toBeNull();
     }
   });

@@ -1,5 +1,15 @@
 # Tài liệu CyberGuard — Mục lục
 
+**Đánh giá 4 môn ngày 04/12/2026:** [Báo cáo chi tiết hiện trạng, kết quả kiểm thử và việc còn thiếu](BAO_CAO_DANH_GIA_4_MON.md).
+
+**Tài liệu thuyết trình PT & TQH dữ liệu của Hoàng Anh Toàn:** mở [BAO_CAO_PT_TQHDL/](BAO_CAO_PT_TQHDL/). Ba file cần dùng:
+
+1. [Báo cáo chính](BAO_CAO_PT_TQHDL/01_Bao_cao_Hoang_Anh_Toan.docx).
+2. [Lời nhắc để nhìn và nói khi chiếu báo cáo — 2 trang](BAO_CAO_PT_TQHDL/02_Giai_thich_ngan_gon_2_trang.docx).
+3. [Slide thuyết trình](BAO_CAO_PT_TQHDL/03_Slide_thuyet_trinh.pptx).
+
+Bản PDF ở `BAO_CAO_PT_TQHDL/PDF/`; bản giải thích dài, tài liệu cũ và mẫu gốc ở `BAO_CAO_PT_TQHDL/Luu_tru/`.
+
 | Thư mục / file | Dùng để làm gì |
 |---|---|
 | [`implementation-plan.md`](implementation-plan.md) | **Kế hoạch tổng**: ràng buộc chung, quyết định công nghệ, hợp đồng dùng chung, lộ trình, truy vết, rủi ro |

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { Errors } from '../../common/errors';
-import { isCalendarDate, vnDayStart, vnNextDayStart } from '../../common/util/vn-date';
+import { isCalendarDate, VN_UTC_OFFSET_MS, vnDayStart, vnNextDayStart } from '../../common/util/vn-date';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AnalyticsOverviewDto } from './analytics.dto';
 import { buildEventWhere, EventFilterOptions, EventLogFilter } from './event-filter';
@@ -26,6 +26,12 @@ export const OVERVIEW_SCOPE = {
     'kpis.deniedRatio',
     'kpis.seatMismatches',
     'eventsByHour',
+    'eventsByDay',
+    'eventsByType',
+    'eventsBySeverity',
+    'eventsBySource',
+    'activityHeatmap',
+    'totalEvents',
     'loginFailureHistogram',
     'topAccounts',
     'isSimulatedIncluded',
@@ -48,7 +54,10 @@ export function resolveOverviewRange(q: Pick<AnalyticsOverviewDto, 'from' | 'to'
   const to = q.to ? parse(q.to, true) : now;
   const from = q.from ? parse(q.from, false) : new Date(to.getTime() - DEFAULT_RANGE_MS);
   if (from.getTime() >= to.getTime()) {
-    throw Errors.unprocessable('VALIDATION_FAILED', 'Khoảng thời gian không hợp lệ: từ ngày lớn hơn đến ngày');
+    throw Errors.unprocessable(
+      'VALIDATION_FAILED',
+      'Khoảng thời gian không hợp lệ: từ ngày lớn hơn đến ngày',
+    );
   }
   if (to.getTime() - from.getTime() > MAX_RANGE_MS) {
     throw Errors.unprocessable('VALIDATION_FAILED', 'Khoảng thời gian tối đa là 31 ngày');
@@ -119,6 +128,55 @@ export class AnalyticsService {
     }
     const eventsByHour = Object.entries(hourMap).map(([h, counts]) => ({ hour: Number(h), ...counts }));
 
+    // Các biểu đồ chuyên sâu dùng cùng WHERE để mọi tổng số khớp bộ lọc log.
+    const [rawDayHours, rawTypes, rawSources] = await Promise.all([
+      this.prisma.$queryRaw<{ day: string; hour: number; count: bigint }[]>`
+        SELECT
+          TO_CHAR(e.occurred_at AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD') AS day,
+          EXTRACT(HOUR FROM e.occurred_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::int AS hour,
+          COUNT(*)::bigint AS count
+        FROM system_events e ${buildEventWhere(filter)}
+        GROUP BY 1, 2 ORDER BY 1, 2
+      `,
+      this.prisma.$queryRaw<{ name: string; count: bigint }[]>`
+        SELECT e.event_type AS name, COUNT(*)::bigint AS count
+        FROM system_events e ${buildEventWhere(filter)}
+        GROUP BY 1 ORDER BY count DESC, name ASC
+      `,
+      this.prisma.$queryRaw<{ name: string; count: bigint }[]>`
+        SELECT e.source::text AS name, COUNT(*)::bigint AS count
+        FROM system_events e ${buildEventWhere(filter)}
+        GROUP BY 1 ORDER BY count DESC, name ASC
+      `,
+    ]);
+    const firstLocalDay = new Date(from.getTime() + VN_UTC_OFFSET_MS).toISOString().slice(0, 10);
+    const lastLocalDay = new Date(to.getTime() - 1 + VN_UTC_OFFSET_MS).toISOString().slice(0, 10);
+    const dayMap = new Map<string, { day: string; count: number; hours: number[] }>();
+    for (
+      let at = Date.parse(`${firstLocalDay}T00:00:00Z`), end = Date.parse(`${lastLocalDay}T00:00:00Z`);
+      at <= end;
+      at += DAY_MS
+    ) {
+      const day = new Date(at).toISOString().slice(0, 10);
+      dayMap.set(day, { day, count: 0, hours: Array.from({ length: 24 }, () => 0) });
+    }
+    for (const row of rawDayHours) {
+      const day = dayMap.get(row.day);
+      if (day && row.hour >= 0 && row.hour < 24) {
+        day.hours[row.hour] = Number(row.count);
+        day.count += Number(row.count);
+      }
+    }
+    const activityHeatmap = [...dayMap.values()];
+    const eventsByDay = activityHeatmap.map(({ day, count }) => ({ day, count }));
+    const eventsByType = rawTypes.map(({ name, count }) => ({ name, count: Number(count) }));
+    const eventsBySource = rawSources.map(({ name, count }) => ({ name, count: Number(count) }));
+    const eventsBySeverity = (['INFO', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const).map((name) => ({
+      name,
+      count: eventsByHour.reduce((sum, row) => sum + row[name], 0),
+    }));
+    const totalEvents = eventsByDay.reduce((sum, row) => sum + row.count, 0);
+
     // Histogram đăng nhập thất bại theo tài khoản (AUTH_LOGIN_FAILED ∩ eventType người dùng chọn).
     const rawUserFails = await this.prisma.$queryRaw<{ user_key: string; count: bigint }[]>`
       SELECT COALESCE(e.metadata->>'username', e.actor_id, 'anonymous') AS user_key, COUNT(*)::bigint AS count
@@ -177,6 +235,12 @@ export class AnalyticsService {
       range: { from: from.toISOString(), to: to.toISOString() },
       kpis: { activeSessions, loginFailures, openAlerts, deniedRatio, seatMismatches },
       eventsByHour,
+      totalEvents,
+      eventsByDay,
+      eventsByType,
+      eventsBySeverity,
+      eventsBySource,
+      activityHeatmap,
       loginFailureHistogram,
       topAccounts,
       alertResolution: { medianMinutes, p90Minutes },

@@ -13,7 +13,7 @@ word/<môn>/
 |---|---|---|
 | Web an toàn | [01-web-security/outline.md](01-web-security/outline.md) | `CyberGuard_WebAnToan_BaoCao.docx` |
 | Xử lý ảnh | [02-image-processing/outline.md](02-image-processing/outline.md) | `CyberGuard_XuLyAnh_BaoCao.docx` |
-| Phân tích dữ liệu | [03-data-analytics/outline.md](03-data-analytics/outline.md) | `CyberGuard_PhanTichDuLieu_BaoCao.docx` |
+| Phân tích dữ liệu | [03-data-analytics/outline.md](03-data-analytics/outline.md) | [Báo cáo Hoàng Anh Toàn](../BAO_CAO_PT_TQHDL/01_Bao_cao_Hoang_Anh_Toan.docx) |
 | Ngôn ngữ kịch bản | [04-scripting-language/outline.md](04-scripting-language/outline.md) | `CyberGuard_NgonNguKichBan_BaoCao.docx` |
 
 ## Quy trình

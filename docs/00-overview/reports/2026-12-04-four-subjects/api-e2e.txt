@@ -1,0 +1,148 @@
+
+> @cyberguard/api@0.1.0 test:e2e
+> jest --config jest.e2e.config.js --runInBand
+
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in /home/sotatek/toan/code/CYBRIX/apps/api/tsconfig.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+PASS test/analytics.e2e-spec.ts (14.726 s)
+PASS test/menu-orders.e2e-spec.ts (5.304 s)
+PASS test/client-chat.e2e-spec.ts
+[Nest] 703051  - 12/04/2026, 4:31:25 PM   ERROR [Exceptions] [req_01M9069V46WRJ0HZR6V560ZXYN] POST /api/v1/qr-payments/bb6a7da5-f512-4368-9890-ebe5068effe0/confirm → 500
+Error: Injected QR failure
+    at LedgerService.<anonymous> (/home/sotatek/toan/code/CYBRIX/apps/api/test/qr-payments.e2e-spec.ts:229:13)
+    at /home/sotatek/toan/code/CYBRIX/apps/api/src/modules/payments/qr.service.ts:310:25
+    at /home/sotatek/toan/code/CYBRIX/apps/api/src/common/util/idempotency.ts:48:24
+    at Proxy._transactionWithCallback (/home/sotatek/toan/code/CYBRIX/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:722:18)
+    at IdempotencyService.withIdempotency (/home/sotatek/toan/code/CYBRIX/apps/api/src/common/util/idempotency.ts:47:14)
+    at QrService.confirm (/home/sotatek/toan/code/CYBRIX/apps/api/src/modules/payments/qr.service.ts:290:7)
+PASS test/qr-payments.e2e-spec.ts
+[Nest] 703051  - 12/04/2026, 4:31:29 PM   ERROR [Exceptions] [req_01M9069YFRDXYJGFSA59FV5R6F] POST /api/v1/gaming-sessions/ada456fd-b119-42d0-bee7-e39163e8f0c8/end → 500
+Error: Injected fault at session.end.afterLedger
+    at FaultInjector.at (/home/sotatek/toan/code/CYBRIX/apps/api/src/common/testing/fault-injector.ts:17:41)
+    at /home/sotatek/toan/code/CYBRIX/apps/api/src/modules/sessions/settlement.service.ts:122:21
+    at Proxy._transactionWithCallback (/home/sotatek/toan/code/CYBRIX/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:722:18)
+    at SettlementService.end (/home/sotatek/toan/code/CYBRIX/apps/api/src/modules/sessions/settlement.service.ts:66:16)
+    at SessionsController.end (/home/sotatek/toan/code/CYBRIX/apps/api/src/modules/sessions/sessions.controller.ts:58:15)
+PASS test/session-end.e2e-spec.ts
+PASS test/customer-top-ups.e2e-spec.ts (5.808 s)
+PASS test/customer-account-management.e2e-spec.ts
+PASS test/customer-accounts.e2e-spec.ts
+PASS test/seat-observations.e2e-spec.ts
+PASS test/auth.e2e-spec.ts (9.285 s)
+PASS test/automation.e2e-spec.ts
+PASS test/floor-notifications.e2e-spec.ts
+PASS test/stations.e2e-spec.ts
+PASS test/db-operations.e2e-spec.ts
+FAIL test/idor.e2e-spec.ts
+  ● Customer scope & IDOR (e2e) › GET /me/transactions và /me/sessions chỉ trả dữ liệu của chính mình
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 3
+    + Received  + 3
+
+      Object {
+    -   "id": "693a9c96-b9ff-4619-968c-7f9ef19ad5c1",
+    -   "paymentStatus": "PENDING",
+    +   "id": "20bf03fd-ee4e-4cbd-b483-a33ffc19d65c",
+    +   "paymentStatus": null,
+        "status": "ENDED",
+    -   "totalAmountVnd": 15000,
+    +   "totalAmountVnd": null,
+      }
+
+      66 |     expect(s1.body.items.map((s: { id: string }) => s.id)).not.toContain(ids.c2Session);
+      67 |     const s2 = await http().get('/api/v1/me/sessions').set('Cookie', c2.cookies).expect(200);
+    > 68 |     expect(s2.body.items[0]).toMatchObject({ id: ids.c2Session, status: 'ENDED', totalAmountVnd: 15_000, paymentStatus: 'PENDING' }); // PC-22 = VIP 15.000đ/giờ × 1 giờ
+         |                              ^
+      69 |   });
+      70 |
+      71 |   it('customer01 xem giao dịch của chính mình → 200', async () => {
+
+      at Object.<anonymous> (test/idor.e2e-spec.ts:68:30)
+
+PASS test/topup.e2e-spec.ts
+PASS test/session-start.e2e-spec.ts
+PASS test/customer-identity.e2e-spec.ts
+PASS test/floor.e2e-spec.ts
+PASS test/client-room.e2e-spec.ts
+PASS test/alerts.e2e-spec.ts
+PASS test/announcements.e2e-spec.ts
+PASS test/seat-monitor.e2e-spec.ts
+PASS test/users.e2e-spec.ts
+PASS test/pricing.e2e-spec.ts
+PASS test/floor-layout.e2e-spec.ts
+PASS test/rbac.e2e-spec.ts
+PASS test/cameras.e2e-spec.ts
+PASS test/vision-demo.e2e-spec.ts
+PASS test/customers.e2e-spec.ts
+PASS test/events.e2e-spec.ts
+PASS test/db-constraints.e2e-spec.ts
+PASS test/stream.e2e-spec.ts
+[Nest] 703051  - 12/04/2026, 4:32:31 PM   ERROR [Exceptions] [req_01M906BV4A9VKH6XH5CDM0R9WM] GET /api/v1/__test/boom → 500
+Error: secret internal failure at /srv/app/src/x.ts
+    at FaultController.boom (/home/sotatek/toan/code/CYBRIX/apps/api/test/errors.e2e-spec.ts:19:11)
+    at /home/sotatek/toan/code/CYBRIX/node_modules/@nestjs/core/router/router-execution-context.js:38:29
+    at InterceptorsConsumer.transformDeferred (/home/sotatek/toan/code/CYBRIX/node_modules/@nestjs/core/interceptors/interceptors-consumer.js:31:33)
+    at /home/sotatek/toan/code/CYBRIX/node_modules/@nestjs/core/interceptors/interceptors-consumer.js:18:86
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at bound (node:async_hooks:245:16)
+    at Observable._subscribe (/home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/observable/defer.ts:54:15)
+    at Observable.Object.<anonymous>.Observable._trySubscribe (/home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/Observable.ts:235:19)
+    at /home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/Observable.ts:225:18
+    at Object.errorContext (/home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/util/errorContext.ts:29:5)
+    at Observable.Object.<anonymous>.Observable.subscribe (/home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/Observable.ts:211:5)
+    at doInnerSub (/home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/operators/mergeInternals.ts:71:40)
+    at outerNext (/home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/operators/mergeInternals.ts:53:58)
+    at OperatorSubscriber._this._next (/home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/operators/OperatorSubscriber.ts:70:13)
+    at OperatorSubscriber.Object.<anonymous>.Subscriber.next (/home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/Subscriber.ts:71:12)
+    at /home/sotatek/toan/code/CYBRIX/node_modules/rxjs/src/internal/observable/innerFrom.ts:90:24
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+PASS test/errors.e2e-spec.ts
+PASS test/https.e2e-spec.ts
+PASS test/health.e2e-spec.ts
+PASS test/auth-rate-limit.e2e-spec.ts
+
+Summary of all failing tests
+FAIL test/idor.e2e-spec.ts
+  ● Customer scope & IDOR (e2e) › GET /me/transactions và /me/sessions chỉ trả dữ liệu của chính mình
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 3
+    + Received  + 3
+
+      Object {
+    -   "id": "693a9c96-b9ff-4619-968c-7f9ef19ad5c1",
+    -   "paymentStatus": "PENDING",
+    +   "id": "20bf03fd-ee4e-4cbd-b483-a33ffc19d65c",
+    +   "paymentStatus": null,
+        "status": "ENDED",
+    -   "totalAmountVnd": 15000,
+    +   "totalAmountVnd": null,
+      }
+
+      66 |     expect(s1.body.items.map((s: { id: string }) => s.id)).not.toContain(ids.c2Session);
+      67 |     const s2 = await http().get('/api/v1/me/sessions').set('Cookie', c2.cookies).expect(200);
+    > 68 |     expect(s2.body.items[0]).toMatchObject({ id: ids.c2Session, status: 'ENDED', totalAmountVnd: 15_000, paymentStatus: 'PENDING' }); // PC-22 = VIP 15.000đ/giờ × 1 giờ
+         |                              ^
+      69 |   });
+      70 |
+      71 |   it('customer01 xem giao dịch của chính mình → 200', async () => {
+
+      at Object.<anonymous> (test/idor.e2e-spec.ts:68:30)
+
+
+Test Suites: 1 failed, 36 passed, 37 total
+Tests:       1 failed, 311 passed, 312 total
+Snapshots:   0 total
+Time:        95.561 s
+Ran all test suites.
+npm error Lifecycle script `test:e2e` failed with error:
+npm error code 1
+npm error path /home/sotatek/toan/code/CYBRIX/apps/api
+npm error workspace @cyberguard/api@0.1.0
+npm error location /home/sotatek/toan/code/CYBRIX/apps/api
+npm error command failed
+npm error command sh -c jest --config jest.e2e.config.js --runInBand

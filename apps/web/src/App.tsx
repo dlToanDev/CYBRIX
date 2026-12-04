@@ -2,7 +2,7 @@ import { CamerasPage } from './pages/cameras/CamerasPage';
 import { AutomationPage } from './pages/automation/AutomationPage';
 import { SecurityPage } from './pages/security/SecurityPage';
 import { AnalyticsPage } from './pages/analytics/AnalyticsPage';
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { RequireAuth, RequirePermission } from './auth/RequirePermission';
 import { AppLayout } from './layout/AppLayout';
@@ -26,6 +26,7 @@ import { AnnouncementPopup } from './pages/announcements/AnnouncementPopup';
 import { CustomerHome } from './pages/account/CustomerHome';
 
 const Forbidden = <NotFoundPage title="Bạn không có quyền xem trang này" />;
+const AnalyticsExperimentsPage = lazy(() => import('./pages/analytics/AnalyticsExperimentsPage').then((module) => ({ default: module.AnalyticsExperimentsPage })));
 const guard = (code: string, el: ReactNode) => (
   <RequirePermission code={code} fallback={Forbidden}>
     {el}
@@ -63,6 +64,7 @@ export function App() {
           <Route path="automation" element={guard('automation.read', <AutomationPage />)} />
           <Route path="security" element={guard('events.read', <SecurityPage />)} />
           <Route path="analytics" element={guard('analytics.read', <AnalyticsPage />)} />
+          <Route path="analytics/experiments" element={guard('analytics.read', <Suspense fallback={<p className="p-6 text-base text-slate-500">Đang tải biểu đồ thực nghiệm…</p>}><AnalyticsExperimentsPage /></Suspense>)} />
           <Route path="account" element={<ChangePasswordPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

@@ -1,0 +1,233 @@
+
+> cyberguard@0.1.0 test
+> npm run test --workspaces --if-present
+
+
+> @cyberguard/api@0.1.0 test
+> jest --config jest.config.js
+
+PASS src/common/util/redact-text.spec.ts
+PASS src/common/util/vn-date.spec.ts
+PASS src/modules/billing/billing.spec.ts
+PASS src/common/util/secret-box.spec.ts
+PASS src/modules/cameras/geometry.spec.ts
+PASS src/config/env.spec.ts
+PASS src/common/util/redact.spec.ts
+PASS src/modules/zones/floor-layout.spec.ts
+PASS src/modules/analytics/event-filter.spec.ts
+
+Test Suites: 9 passed, 9 total
+Tests:       54 passed, 54 total
+Snapshots:   0 total
+Time:        2.325 s
+Ran all test suites.
+
+> @cyberguard/web@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /home/sotatek/toan/code/CYBRIX/apps/web
+
+stderr | src/pages/chat/ChatPanel.test.tsx > quick suggestions prepare a draft without sending; Shift+Enter preserves a newline and Enter sends once
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/payments/CustomerTopUp.test.tsx > creates a customer-scoped QR without choosing another customer or exposing confirmation controls
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/analytics/AnalyticsPage.test.tsx > AnalyticsPage > API trả mảng rỗng → EmptyState "Chưa có dữ liệu trong khoảng thời gian này"
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/customers/CustomerManagement.test.tsx > shows the selected customer account, wallet and scoped histories with pagination
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/orders/ClientMenu.test.tsx > filters categories and search, and prevents adding sold-out dishes
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/customers/CustomerAccounts.test.tsx > staff can create and hand over a linked customer account without an administrative role selector
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/client/ClientPage.test.tsx > shows the 3D room before credentials and does not authenticate or start a session when choosing a machine
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/chat/ChatPanel.test.tsx (9 tests) 1456ms
+   ✓ quick suggestions prepare a draft without sending; Shift+Enter preserves a newline and Enter sends once 634ms
+   ✓ network retry preserves client message id; author/machine identity never comes from the composer 413ms
+ ✓ src/pages/payments/CustomerTopUp.test.tsx (7 tests) 1426ms
+   ✓ creates a customer-scoped QR without choosing another customer or exposing confirmation controls 427ms
+   ✓ rejects an invalid amount and explains disabled QR without creating a fake success 311ms
+ ✓ src/pages/customers/CustomerManagement.test.tsx (4 tests) 1825ms
+   ✓ shows the selected customer account, wallet and scoped histories with pagination 450ms
+   ✓ requires matching passwords, resets the selected account and keeps details open for handover 769ms
+   ✓ asks for the selected account before locking and reflects lock/unlock results 565ms
+ ✓ src/pages/analytics/AnalyticsPage.test.tsx (9 tests) 2606ms
+   ✓ AnalyticsPage > hiển thị 5 KPI cards và nhãn "Bao gồm dữ liệu mô phỏng" 364ms
+   ✓ AnalyticsPage > chart có nút "Xem dạng bảng" hiển thị đúng số liệu 502ms
+   ✓ AnalyticsPage > shows five additional live-database charts and exposes their values as tables 381ms
+   ✓ AnalyticsPage > clicking live source and event bars combines their API filters and reset clears them 566ms
+ ✓ src/pages/customers/CustomerAccounts.test.tsx (5 tests) 2523ms
+   ✓ staff can create and hand over a linked customer account without an administrative role selector 1225ms
+   ✓ can create a walk-in profile without sending generated login credentials 448ms
+   ✓ issues an account for the selected existing profile and displays its wallet unchanged 456ms
+   ✓ keeps a duplicate-name error in the form and does not display handover success 345ms
+ ✓ src/pages/client/ClientPage.test.tsx (16 tests) 3031ms
+   ✓ shows the 3D room before credentials and does not authenticate or start a session when choosing a machine 489ms
+   ✓ logs into the station supplied by its own URL and remembers that station 415ms
+   ✓ does not call connect when the login fails 498ms
+   ✓ shows real stations, disables busy/maintenance machines, and requires a separate start after selection 327ms
+ ✓ src/pages/orders/ClientMenu.test.tsx (10 tests) 3295ms
+   ✓ filters categories and search, and prevents adding sold-out dishes 674ms
+   ✓ builds quantities and note, retries the identical request after lost response and clears only on success 606ms
+   ✓ allows editing after a business rejection and requires a connection before ordering 447ms
+   ✓ adds menu products with integer VND prices and explicit availability 406ms
+   ✓ previews a selected photo and includes it in the same create request 476ms
+stderr | src/pages/announcements/Announcements.test.tsx > shows safe plain text, stays through polling/Escape, closes only on X and advances to the next notice
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/payments/QrPayments.test.tsx > QR top-up creates a pending request without calling direct credit and without requiring received checkbox
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/floor/EndSessionDialog.test.tsx > EndSessionDialog > hiện thời lượng, giá snapshot và số tiền do server tính
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/floor/EndSessionDialog.test.tsx (5 tests) 895ms
+ ✓ src/pages/announcements/Announcements.test.tsx (6 tests) 1737ms
+   ✓ shows safe plain text, stays through polling/Escape, closes only on X and advances to the next notice 380ms
+   ✓ keeps the popup visible when closing fails and allows retry 407ms
+   ✓ creates an enabled scheduled notice in Vietnamese time and toggles it off 927ms
+ ✓ src/pages/payments/QrPayments.test.tsx (5 tests) 1636ms
+   ✓ QR top-up creates a pending request without calling direct credit and without requiring received checkbox 695ms
+   ✓ requires actual bank confirmation and reference; successful confirmation removes payable QR 372ms
+stderr | src/pages/customers/CustomerIdentity.test.tsx > requires a 12-digit CCCD before creating a member account
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/floor/FloorPage.test.tsx > FloorPage > API lỗi → ErrorState có nút "Thử lại" gọi refetch
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/security/AlertDetailDrawer.test.tsx > AlertDetailDrawer > chọn RESOLVED mà note < 10 ký tự → không submit
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/floor/StationCard.test.tsx > StationCard > links unread chat and pending food orders to the correct session and machine without selecting the tile
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/customers/CustomerIdentity.test.tsx (4 tests) 1505ms
+   ✓ requires a 12-digit CCCD before creating a member account 884ms
+ ✓ src/pages/floor/StationCard.test.tsx (7 tests) 518ms
+   ✓ StationCard > links unread chat and pending food orders to the correct session and machine without selecting the tile 327ms
+ ✓ src/pages/security/AlertDetailDrawer.test.tsx (3 tests) 868ms
+   ✓ AlertDetailDrawer > chọn RESOLVED mà note < 10 ký tự → không submit 793ms
+ ✓ src/pages/floor/FloorPage.test.tsx (5 tests) 2102ms
+   ✓ FloorPage > API lỗi → ErrorState có nút "Thử lại" gọi refetch 525ms
+   ✓ FloorPage > lọc theo zone và trạng thái phiên 463ms
+   ✓ FloorPage > kết thúc phiên xong (floor-plan làm mới, máy đã trống) → vẫn hiện kết quả thanh toán 559ms
+stderr | src/pages/analytics/AnalyticsExperimentsPage.test.tsx > AnalyticsExperimentsPage > shows the synthetic source, evaluated metrics and correctly labeled confusion matrix
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/floor/FloorRoom.test.tsx > click-to-move and save sends the whole room including the optimistic version
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/users/UsersPage.test.tsx > UsersPage > loading rồi hiển thị bảng tài khoản
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/analytics/experiment-model.test.ts (5 tests) 112ms
+ ✓ src/pages/floor/FloorRoom.test.tsx (4 tests) 1206ms
+   ✓ click-to-move and save sends the whole room including the optimistic version 607ms
+   ✓ selecting an occupied cell swaps machines; cancel does not write to the API 333ms
+ ✓ src/pages/users/UsersPage.test.tsx (6 tests) 1235ms
+   ✓ UsersPage > loading rồi hiển thị bảng tài khoản 355ms
+   ✓ UsersPage > khóa tài khoản phải qua ConfirmDialog; hủy thì không gọi API 312ms
+   ✓ UsersPage > tạo tài khoản: mật khẩu < 10 ký tự → báo lỗi, không gọi API 369ms
+stderr | src/pages/customers/TopUpDialog.test.tsx > TopUpDialog > số tiền "abc" → lỗi validation, không gọi API
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/login/LoginPage.test.tsx > LoginPage > submit rỗng → hiện "Vui lòng nhập tên đăng nhập" và không gọi API
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/lib/vn-date.test.ts (4 tests) 26ms
+stderr | src/pages/stations/SetupActions.test.tsx > creates a room with a normalized code
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/customers/TopUpDialog.test.tsx (3 tests) 944ms
+   ✓ TopUpDialog > số tiền "abc" → lỗi validation, không gọi API 513ms
+ ✓ src/pages/login/LoginPage.test.tsx (4 tests) 1066ms
+   ✓ LoginPage > submit rỗng → hiện "Vui lòng nhập tên đăng nhập" và không gọi API 343ms
+   ✓ LoginPage > API 401 → hiện message chung, không tiết lộ user tồn tại 361ms
+   ✓ LoginPage > API 429 → báo thử lại sau 338ms
+ ✓ src/pages/analytics/AnalyticsExperimentsPage.test.tsx (6 tests) 2790ms
+   ✓ AnalyticsExperimentsPage > shows the synthetic source, evaluated metrics and correctly labeled confusion matrix 750ms
+   ✓ AnalyticsExperimentsPage > switches the daily chart to an accessible table with the measured values 441ms
+   ✓ AnalyticsExperimentsPage > clicking an event bar filters EDA while keeping whole-dataset rule metrics intact 591ms
+   ✓ AnalyticsExperimentsPage > runs a changed login threshold only on submit and can restore the shared baseline 562ms
+   ✓ AnalyticsExperimentsPage > handles empty EDA results and invalid date ranges without disguising them as measured zeros 398ms
+ ✓ src/pages/stations/SetupActions.test.tsx (3 tests) 739ms
+   ✓ creates a room with a normalized code 609ms
+stderr | src/pages/cameras/CamerasPage.test.tsx > shows STALE as text, masked source and a DEMO label
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/client/room-world.test.ts (3 tests) 94ms
+ ✓ src/api/client.test.ts (4 tests) 32ms
+ ✓ src/pages/floor/layout.test.ts (3 tests) 9ms
+ ✓ src/pages/cameras/CamerasPage.test.tsx (3 tests) 680ms
+stderr | src/pages/cameras/RoiEditor.test.tsx > requires three points and saves normalized polygon for the selected seat
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/cameras/RoiEditor.test.tsx (1 test) 714ms
+   ✓ requires three points and saves normalized polygon for the selected seat 712ms
+stderr | src/pages/sessions/SessionsPage.test.tsx > SessionsPage > Review F3: khoản chờ hiển thị máy + khách, hộp xác nhận nêu rõ đang thu cho ai
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/account/CustomerHome.test.tsx > a member sees their own wallet and history without requesting management data
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/lib/format.test.ts (3 tests) 5ms
+ ✓ src/pages/sessions/SessionsPage.test.tsx (1 test) 571ms
+   ✓ SessionsPage > Review F3: khoản chờ hiển thị máy + khách, hộp xác nhận nêu rõ đang thu cho ai 569ms
+ ✓ src/pages/cameras/vision-config.test.ts (1 test) 5ms
+ ✓ src/pages/account/CustomerHome.test.tsx (1 test) 367ms
+   ✓ a member sees their own wallet and history without requesting management data 365ms
+stderr | src/pages/orders/OrdersPage.test.tsx > opens pending orders for the exact machine selected on the floor and lets staff remove that filter
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/pricing/PricingPage.test.tsx > PricingPage > Staff xem bảng giá nhưng không có nút "Đổi giá"
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/orders/OrdersPage.test.tsx (1 test) 262ms
+ ✓ src/pages/pricing/PricingPage.test.tsx (2 tests) 158ms
+stderr | src/layout/Sidebar.test.tsx > Sidebar > role STAFF không có mục "Người dùng", "Security", "Camera", "Analytics"
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/layout/Sidebar.test.tsx (3 tests) 313ms
+ ✓ src/lib/format.duration.test.ts (3 tests) 3ms
+
+ Test Files  35 passed (35)
+      Tests  159 passed (159)
+   Start at  16:29:57
+   Duration  19.41s (transform 3.67s, setup 9.34s, collect 38.02s, tests 36.76s, environment 30.12s, prepare 5.41s)
+
+

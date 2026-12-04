@@ -1,0 +1,120 @@
+{
+  "generatedAt": "2026-12-04T09:32:11.706645+00:00",
+  "source": "SIMULATED",
+  "datasetHash": "2b7035dcd74f4c32d7a692246b3f0789e999bcf91d2664027e832d69da8707c7",
+  "baseline": {
+    "unit": "scenario",
+    "overall": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.9583333333333334,
+      "recall": 1.0,
+      "f1": 0.9787234042553191,
+      "candidates": 24,
+      "duplicate_detections": 0
+    },
+    "perRule": {
+      "failed_login_burst": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "scenarios": 4,
+        "candidates": 4,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      },
+      "access_denied_burst": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "scenarios": 4,
+        "candidates": 4,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      },
+      "off_hours_sensitive_change": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "scenarios": 7,
+        "candidates": 7,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      },
+      "seat_session_mismatch": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "scenarios": 4,
+        "candidates": 4,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      },
+      "refund_repeat": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "scenarios": 4,
+        "candidates": 5,
+        "duplicate_detections": 0,
+        "multi_scenario_candidates": 0
+      }
+    }
+  },
+  "isolationForest": {
+    "unit": "event",
+    "evaluation": "in_sample",
+    "matrix": [
+      [
+        921,
+        19
+      ],
+      [
+        19,
+        41
+      ]
+    ],
+    "precision": 0.6833333333333333,
+    "recall": 0.6833333333333333,
+    "f1": 0.6833333333333333,
+    "features": [
+      "hour",
+      "minute",
+      "day_of_week",
+      "is_weekend",
+      "is_night",
+      "is_auth_fail",
+      "is_access_denied",
+      "is_refund",
+      "is_seat_mismatch",
+      "is_price_or_role_change",
+      "severity_level",
+      "duration_seconds",
+      "amount_vnd"
+    ],
+    "trees": 100,
+    "contamination": 0.06,
+    "randomState": 42
+  },
+  "matchesCurrentWebArtifact": {
+    "datasetHash": true,
+    "baseline": true,
+    "isolationForest": true
+  }
+}

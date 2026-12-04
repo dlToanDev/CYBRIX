@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "name": "Hoàng Anh Toàn",
+  "python_tests": {
+    "passed": 28,
+    "warnings": 3
+  },
+  "selected_web_tests": {
+    "passed": 10,
+    "files": 2
+  },
+  "live_web_screenshots": 7,
+  "documents": [
+    {
+      "docx": "../../BAO_CAO_PT_TQHDL/01_Bao_cao_Hoang_Anh_Toan.docx",
+      "pdf": "../../BAO_CAO_PT_TQHDL/PDF/01_Bao_cao_Hoang_Anh_Toan.pdf",
+      "pages": 46,
+      "figures": 17,
+      "content_tables": 25,
+      "toc_verified": true,
+      "blank_pages": 0
+    },
+    {
+      "docx": "../../BAO_CAO_PT_TQHDL/Luu_tru/CYBRIX_GiaiThichKienThuc_HoangAnhToan.docx",
+      "pdf": "../../BAO_CAO_PT_TQHDL/Luu_tru/CYBRIX_GiaiThichKienThuc_HoangAnhToan.pdf",
+      "pages": 36,
+      "figures": 5,
+      "content_tables": 15,
+      "toc_verified": true,
+      "blank_pages": 0
+    }
+  ]
+}

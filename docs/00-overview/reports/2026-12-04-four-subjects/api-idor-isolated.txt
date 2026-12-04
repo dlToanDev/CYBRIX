@@ -1,0 +1,23 @@
+
+> @cyberguard/api@0.1.0 test:e2e
+> jest --config jest.e2e.config.js --runInBand --runTestsByPath test/idor.e2e-spec.ts
+
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in /home/sotatek/toan/code/CYBRIX/apps/api/tsconfig.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+PASS test/idor.e2e-spec.ts (9.187 s)
+  Customer scope & IDOR (e2e)
+    ✓ GET /me (Customer) trả customer + walletBalanceVnd; Staff không có customer (27 ms)
+    ✓ GET /me/transactions và /me/sessions chỉ trả dữ liệu của chính mình (43 ms)
+    ✓ customer01 xem giao dịch của chính mình → 200 (12 ms)
+    ✓ TC-07 / SEC-02: customer01 GET /transactions/<id của customer02> → 404, body chỉ có error (17 ms)
+    ✓ customer01 GET /transactions?customerId=<02> → 403; Staff → 200 (24 ms)
+    ✓ Staff xem được giao dịch bất kỳ qua /transactions/:id (10 ms)
+    ✓ Review Focus #4: mọi route GET có :id với cookie customer01 + id của 02 → không trả 200 (61 ms)
+    ✓ Customer không gọi được thao tác ghi của nhân viên (13 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        9.22 s
+Ran all test suites within paths "test/idor.e2e-spec.ts".

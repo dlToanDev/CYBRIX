@@ -1,0 +1,39 @@
+
+> cyberguard@0.1.0 build
+> npm run build --workspaces --if-present
+
+
+> @cyberguard/api@0.1.0 build
+> prisma generate && tsc -p tsconfig.build.json
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./../../node_modules/@prisma/client in 384ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+> @cyberguard/web@0.1.0 build
+> tsc -b && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2281 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     1.10 kB │ gzip:   0.62 kB
+dist/assets/index-CHzrcg8g.css                     91.62 kB │ gzip:  16.85 kB
+dist/assets/AnalyticsExperimentsPage-DI5LglCh.js   17.92 kB │ gzip:   5.93 kB
+dist/assets/index-nlkQEh6x.js                     581.54 kB │ gzip: 162.36 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.01s
+
+> @cyberguard/scripts@0.1.0 build
+> node --check src/cli.js
+

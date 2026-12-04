@@ -9,7 +9,7 @@ const GROUPS = [
     paths: ['/', '/floor', '/sessions', '/customers', '/qr-payments', '/chat', '/orders'],
   },
   { title: 'Quản lý', paths: ['/stations', '/pricing', '/users', '/menu', '/announcements'] },
-  { title: 'Giám sát & báo cáo', paths: ['/security', '/cameras', '/automation', '/analytics'] },
+  { title: 'Giám sát & báo cáo', paths: ['/security', '/cameras', '/automation', '/analytics', '/analytics/experiments'] },
 ];
 
 export function Sidebar() {
@@ -41,7 +41,7 @@ export function Sidebar() {
                   const Icon = item.icon;
                   return (
                     <li key={item.to} className="shrink-0">
-                      <NavLink to={item.to} end={item.to === '/'} className="workspace-navlink">
+                      <NavLink to={item.to} end={item.to === '/' || item.to === '/analytics'} className="workspace-navlink">
                         <Icon className="h-5 w-5 shrink-0" strokeWidth={1.7} />
                         <span className="whitespace-nowrap">
                           {member && item.to === '/' ? 'Tài khoản của tôi' : item.label}

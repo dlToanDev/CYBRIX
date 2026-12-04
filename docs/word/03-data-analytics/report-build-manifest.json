@@ -1,0 +1,833 @@
+[
+  {
+    "key": "report",
+    "file": "../../BAO_CAO_PT_TQHDL/01_Bao_cao_Hoang_Anh_Toan.docx",
+    "headings": [
+      [
+        "LỜI MỞ ĐẦU",
+        1,
+        "B0"
+      ],
+      [
+        "CHƯƠNG I. TỔNG QUAN ĐỀ TÀI",
+        1,
+        "B5"
+      ],
+      [
+        "1.1. Bối cảnh và bài toán nghiên cứu",
+        2,
+        "B6"
+      ],
+      [
+        "1.2. Lý do lựa chọn đề tài",
+        2,
+        "B10"
+      ],
+      [
+        "1.3. Mục tiêu và câu hỏi phân tích",
+        2,
+        "B13"
+      ],
+      [
+        "1.4. Phạm vi và kiến trúc ứng dụng",
+        2,
+        "B16"
+      ],
+      [
+        "1.5. Phương pháp tiếp cận",
+        2,
+        "B20"
+      ],
+      [
+        "1.6. Quan hệ với các học phần khác",
+        2,
+        "B23"
+      ],
+      [
+        "CHƯƠNG II. CƠ SỞ LÝ THUYẾT",
+        1,
+        "B26"
+      ],
+      [
+        "2.1. Dữ liệu log có cấu trúc",
+        2,
+        "B27"
+      ],
+      [
+        "2.2. Tiền xử lý và chất lượng dữ liệu",
+        2,
+        "B31"
+      ],
+      [
+        "2.3. Thời gian, múi giờ và cửa sổ trượt",
+        2,
+        "B35"
+      ],
+      [
+        "2.4. Phân tích khám phá và trực quan hóa",
+        2,
+        "B40"
+      ],
+      [
+        "2.5. Đặc trưng và phát hiện dựa trên luật",
+        2,
+        "B44"
+      ],
+      [
+        "2.6. Học máy không giám sát và Isolation Forest",
+        2,
+        "B48"
+      ],
+      [
+        "2.7. Dữ liệu mất cân bằng và tiêu chí đánh giá",
+        2,
+        "B52"
+      ],
+      [
+        "2.8. Dashboard, phân quyền và điều tra cảnh báo",
+        2,
+        "B57"
+      ],
+      [
+        "2.9. Công nghệ và vai trò triển khai",
+        2,
+        "B62"
+      ],
+      [
+        "CHƯƠNG III. TRIỂN KHAI VÀ KẾT QUẢ THỰC NGHIỆM",
+        1,
+        "B65"
+      ],
+      [
+        "3.1. Môi trường, dữ liệu và khả năng tái lập",
+        2,
+        "B66"
+      ],
+      [
+        "3.2. Schema sự kiện và tập nhãn",
+        2,
+        "B72"
+      ],
+      [
+        "3.3. Tiền xử lý và kiểm tra chất lượng",
+        2,
+        "B78"
+      ],
+      [
+        "3.4. Phân tích khám phá dữ liệu",
+        2,
+        "B84"
+      ],
+      [
+        "3.5. Xây dựng đặc trưng",
+        2,
+        "B94"
+      ],
+      [
+        "3.6. Triển khai năm luật phát hiện",
+        2,
+        "B99"
+      ],
+      [
+        "3.7. Đánh giá bộ luật theo scenario",
+        2,
+        "B109"
+      ],
+      [
+        "3.8. Phân tích báo động giả và các trường hợp biên",
+        2,
+        "B114"
+      ],
+      [
+        "3.9. Thực nghiệm Isolation Forest",
+        2,
+        "B119"
+      ],
+      [
+        "3.10. Triển khai dashboard Analytics",
+        2,
+        "B125"
+      ],
+      [
+        "3.11. Security và case study điều tra",
+        2,
+        "B133"
+      ],
+      [
+        "3.12. Kiểm thử và bằng chứng xác nhận",
+        2,
+        "B142"
+      ],
+      [
+        "3.13. Nhận xét, giới hạn và hướng cải thiện",
+        2,
+        "B146"
+      ],
+      [
+        "KẾT LUẬN",
+        1,
+        "B151"
+      ],
+      [
+        "TÀI LIỆU THAM KHẢO",
+        1,
+        "B155"
+      ],
+      [
+        "PHỤ LỤC A. HƯỚNG DẪN CHẠY VÀ DEMO",
+        1,
+        "B166"
+      ],
+      [
+        "A.1. Chạy phần phân tích từ file",
+        2,
+        "B167"
+      ],
+      [
+        "A.2. Mở web và điều tra cảnh báo",
+        2,
+        "B170"
+      ],
+      [
+        "A.3. Mở nhanh mã nguồn khi được hỏi",
+        2,
+        "B175"
+      ],
+      [
+        "PHỤ LỤC B. DANH MỤC ẢNH VÀ BẰNG CHỨNG",
+        1,
+        "B177"
+      ]
+    ],
+    "figures": [
+      [
+        "Hình 1. Luồng dữ liệu và tích hợp giữa phần phân tích, API và giao diện CYBRIX.",
+        2,
+        "B17"
+      ],
+      [
+        "Hình 2. Ví dụ minh họa năm lần đăng nhập sai trong khoảng 10:00–10:04; đây là sơ đồ giải thích, không phải ảnh log vận hành.",
+        2,
+        "B38"
+      ],
+      [
+        "Hình 3. Luồng điều tra khuyến nghị dùng trong demo; không biểu diễn toàn bộ cạnh được API cho phép.",
+        2,
+        "B60"
+      ],
+      [
+        "Hình 4. Phân bố nhãn và mức độ của 1.000 log mô phỏng; severity đầu vào khác severity của candidate.",
+        2,
+        "B71"
+      ],
+      [
+        "Hình 5. Số lượng giá trị thiếu ở các trường tùy chọn; hợp lệ schema không có nghĩa mọi ô đều có dữ liệu.",
+        2,
+        "B82"
+      ],
+      [
+        "Hình 6. Tần suất 13 loại event của dataset mô phỏng; trục ngang là số bản ghi, không phải số scenario.",
+        2,
+        "B86"
+      ],
+      [
+        "Hình 7. Biểu đồ cột chồng sự kiện theo giờ Việt Nam và mức độ đầu vào.",
+        2,
+        "B90"
+      ],
+      [
+        "Hình 8. Phân bố theo ngày lịch Việt Nam của dữ liệu mô phỏng.",
+        2,
+        "B92"
+      ],
+      [
+        "Hình 9. Precision, Recall và F1 của từng luật theo quy ước đánh giá scenario trong dự án.",
+        2,
+        "B112"
+      ],
+      [
+        "Hình 10. Ma trận nhầm lẫn Isolation Forest cấp event; hàng là nhãn thật và cột là dự đoán, thứ tự normal rồi anomaly.",
+        2,
+        "B121"
+      ],
+      [
+        "Hình 11. Ảnh chụp trực tiếp Analytics của CYBRIX ngày 03/12/2026, lọc 15–23/11/2026; database có 31 log trong phạm vi này, khác tập đánh giá 1.000 log.",
+        2,
+        "B127"
+      ],
+      [
+        "Hình 12. Bảng số liệu theo giờ được mở từ nút “Xem dạng bảng” trên trang Analytics thật.",
+        2,
+        "B131"
+      ],
+      [
+        "Hình 13. Danh sách 3 cảnh báo hiện có trên ứng dụng CYBRIX khi chụp ngày 03/12/2026.",
+        2,
+        "B135"
+      ],
+      [
+        "Hình 14. Chi tiết cảnh báo failed_login_burst hiện có: SECURITY, HIGH, OPEN và 5 sự kiện liên quan; ảnh chụp giao diện thật.",
+        2,
+        "B136"
+      ],
+      [
+        "Hình 15. Form giải quyết cảnh báo được mở để minh họa nhập ghi chú; chưa gửi thao tác thay đổi trạng thái.",
+        2,
+        "B139"
+      ],
+      [
+        "Hình 16. Tab Nhật ký sự kiện của Security, lọc AUTH_LOGIN_FAILED trên database cục bộ; ô metadata được che trong ảnh để bảo vệ định danh. Dữ liệu khác tập mô phỏng dùng tính metric.",
+        2,
+        "B140"
+      ],
+      [
+        "Hình 17. Giao diện đăng nhập của CYBRIX được chụp trước khi nhập thông tin xác thực; không chứa mật khẩu.",
+        2,
+        "B179"
+      ]
+    ],
+    "tables": [
+      [
+        "Bảng 1. Mục tiêu và tiêu chí kiểm chứng",
+        2,
+        "B14"
+      ],
+      [
+        "Bảng 2. Ranh giới chuyên môn và các thành phần liên quan",
+        2,
+        "B24"
+      ],
+      [
+        "Bảng 3. Phân biệt các đơn vị dữ liệu",
+        2,
+        "B30"
+      ],
+      [
+        "Bảng 4. Biểu đồ và câu hỏi được hỗ trợ",
+        2,
+        "B43"
+      ],
+      [
+        "Bảng 5. Ý nghĩa các thành phần đánh giá",
+        2,
+        "B54"
+      ],
+      [
+        "Bảng 6. Công nghệ sử dụng trong phạm vi đề tài",
+        2,
+        "B63"
+      ],
+      [
+        "Bảng 7. Phiên bản môi trường đo lại",
+        2,
+        "B68"
+      ],
+      [
+        "Bảng 8. Quy mô và đơn vị của thực nghiệm",
+        2,
+        "B70"
+      ],
+      [
+        "Bảng 9. Từ điển dữ liệu log chuẩn hóa",
+        2,
+        "B73"
+      ],
+      [
+        "Bảng 10. Cấu trúc labels.csv",
+        2,
+        "B75"
+      ],
+      [
+        "Bảng 11. Kết quả kiểm tra chất lượng đầu vào",
+        2,
+        "B81"
+      ],
+      [
+        "Bảng 12. Thống kê số lượng theo loại sự kiện",
+        2,
+        "B87"
+      ],
+      [
+        "Bảng 13. Các bảng đặc trưng phục vụ phân tích",
+        2,
+        "B95"
+      ],
+      [
+        "Bảng 14. 13 cột số dùng cho Isolation Forest",
+        2,
+        "B97"
+      ],
+      [
+        "Bảng 15. Cấu hình bộ luật dùng trong thí nghiệm",
+        2,
+        "B100"
+      ],
+      [
+        "Bảng 16. Kết quả đánh giá tính lại ngày 03/12/2026",
+        2,
+        "B111"
+      ],
+      [
+        "Bảng 17. Ba sự kiện của candidate báo giả",
+        2,
+        "B116"
+      ],
+      [
+        "Bảng 18. Các kiểm tra gần ngưỡng cần giải thích",
+        2,
+        "B118"
+      ],
+      [
+        "Bảng 19. Kết quả Isolation Forest trên cùng tập fit",
+        2,
+        "B122"
+      ],
+      [
+        "Bảng 20. Phạm vi năm KPI và các vùng tổng hợp",
+        2,
+        "B128"
+      ],
+      [
+        "Bảng 21. Các kiểm chứng đã thực hiện cho báo cáo",
+        2,
+        "B143"
+      ],
+      [
+        "Bảng 22. Hướng phát triển theo thứ tự ưu tiên",
+        2,
+        "B150"
+      ],
+      [
+        "Bảng 23. Kịch bản trình diễn khoảng 5 phút",
+        2,
+        "B174"
+      ],
+      [
+        "Bảng 24. Bản đồ thành phần chính",
+        2,
+        "B176"
+      ],
+      [
+        "Bảng 25. Phân loại bằng chứng hình ảnh",
+        2,
+        "B180"
+      ]
+    ],
+    "paragraphs": 378,
+    "table_count": 27,
+    "images": 18
+  },
+  {
+    "key": "knowledge",
+    "file": "../../BAO_CAO_PT_TQHDL/Luu_tru/CYBRIX_GiaiThichKienThuc_HoangAnhToan.docx",
+    "headings": [
+      [
+        "HƯỚNG DẪN SỬ DỤNG TÀI LIỆU",
+        1,
+        "B0"
+      ],
+      [
+        "1. HIỂU ĐỀ TÀI BẰNG MỘT VÍ DỤ",
+        1,
+        "B4"
+      ],
+      [
+        "1.1. Từ một lần đăng nhập sai đến một cảnh báo",
+        2,
+        "B5"
+      ],
+      [
+        "1.2. Event, scenario, candidate và alert khác nhau thế nào?",
+        2,
+        "B9"
+      ],
+      [
+        "1.3. Phân tích dữ liệu khác với bảo mật toàn hệ thống",
+        2,
+        "B12"
+      ],
+      [
+        "2. ĐỌC VÀ HIỂU DỮ LIỆU ĐẦU VÀO",
+        1,
+        "B14"
+      ],
+      [
+        "2.1. JSONL, CSV và DataFrame",
+        2,
+        "B15"
+      ],
+      [
+        "2.2. Vì sao cần schema?",
+        2,
+        "B19"
+      ],
+      [
+        "2.3. “Không thiếu dữ liệu” có đúng không?",
+        2,
+        "B22"
+      ],
+      [
+        "3. TIỀN XỬ LÝ, THỜI GIAN VÀ CHẤT LƯỢNG",
+        1,
+        "B25"
+      ],
+      [
+        "3.1. Khử trùng lặp làm gì?",
+        2,
+        "B26"
+      ],
+      [
+        "3.2. UTC và giờ Việt Nam",
+        2,
+        "B29"
+      ],
+      [
+        "3.3. Vì sao cần sắp xếp theo thời gian?",
+        2,
+        "B32"
+      ],
+      [
+        "3.4. Lưu ý về quality sau load",
+        2,
+        "B34"
+      ],
+      [
+        "4. HIỂU EDA VÀ CÁCH ĐỌC BIỂU ĐỒ",
+        1,
+        "B37"
+      ],
+      [
+        "4.1. EDA trả lời câu hỏi gì?",
+        2,
+        "B38"
+      ],
+      [
+        "4.2. Biểu đồ theo ngày có thể gây hiểu nhầm thế nào?",
+        2,
+        "B42"
+      ],
+      [
+        "4.3. Histogram khác đếm tổng sự kiện",
+        2,
+        "B44"
+      ],
+      [
+        "4.4. Chọn biểu đồ theo câu hỏi",
+        2,
+        "B47"
+      ],
+      [
+        "5. HIỂU ĐẶC TRƯNG VÀ NĂM LUẬT",
+        1,
+        "B49"
+      ],
+      [
+        "5.1. Đặc trưng là gì?",
+        2,
+        "B50"
+      ],
+      [
+        "5.2. Cửa sổ năm phút: tính từng bước",
+        2,
+        "B53"
+      ],
+      [
+        "5.3. Vì sao cần group_by?",
+        2,
+        "B56"
+      ],
+      [
+        "5.4. Vì sao là năm luật nhưng sáu dạng?",
+        2,
+        "B59"
+      ],
+      [
+        "5.5. Cooldown và idempotency",
+        2,
+        "B62"
+      ],
+      [
+        "6. TÍNH VÀ GIẢI THÍCH PRECISION, RECALL, F1",
+        1,
+        "B65"
+      ],
+      [
+        "6.1. TP, FP và FN của bộ luật",
+        2,
+        "B66"
+      ],
+      [
+        "6.2. Tính số tổng thể bằng tay",
+        2,
+        "B69"
+      ],
+      [
+        "6.3. Luật hoàn tiền vì sao chỉ có Precision 80%?",
+        2,
+        "B72"
+      ],
+      [
+        "6.4. Hiểu ca báo giả ở đúng biên 24 giờ",
+        2,
+        "B75"
+      ],
+      [
+        "6.5. Vì sao không dùng “100% nên không bỏ sót”?",
+        2,
+        "B78"
+      ],
+      [
+        "7. HIỂU ISOLATION FOREST VÀ GIỚI HẠN",
+        1,
+        "B80"
+      ],
+      [
+        "7.1. Mô hình thực sự nhận đầu vào gì?",
+        2,
+        "B81"
+      ],
+      [
+        "7.2. Cách hiểu các tham số",
+        2,
+        "B83"
+      ],
+      [
+        "7.3. Đọc ma trận nhầm lẫn",
+        2,
+        "B86"
+      ],
+      [
+        "7.4. Vì sao chưa so trực tiếp với bộ luật?",
+        2,
+        "B90"
+      ],
+      [
+        "8. ĐỌC ĐÚNG ANALYTICS VÀ SECURITY",
+        1,
+        "B93"
+      ],
+      [
+        "8.1. Analytics hiển thị những gì?",
+        2,
+        "B94"
+      ],
+      [
+        "8.2. Tỷ lệ từ chối và P90 tính thế nào?",
+        2,
+        "B98"
+      ],
+      [
+        "8.3. Vì sao chọn ngày mà web không có dữ liệu?",
+        2,
+        "B101"
+      ],
+      [
+        "8.4. Security có vai trò gì trong học phần?",
+        2,
+        "B104"
+      ],
+      [
+        "8.5. Phân quyền và ý nghĩa báo động giả",
+        2,
+        "B108"
+      ],
+      [
+        "9. ĐỌC MÃ NGUỒN THEO LUỒNG",
+        1,
+        "B110"
+      ],
+      [
+        "10. THỰC HÀNH VÀ XỬ LÝ LỖI THƯỜNG GẶP",
+        1,
+        "B114"
+      ],
+      [
+        "10.1. Chạy pipeline ngoại tuyến",
+        2,
+        "B115"
+      ],
+      [
+        "10.2. Xem lại kết quả notebook và web",
+        2,
+        "B118"
+      ],
+      [
+        "10.3. Những lỗi có thể tự kiểm tra",
+        2,
+        "B121"
+      ],
+      [
+        "11. MẪU LỜI TRÌNH BÀY VÀ DEMO",
+        1,
+        "B123"
+      ],
+      [
+        "11.1. Mở đầu trong khoảng một phút",
+        2,
+        "B124"
+      ],
+      [
+        "11.2. Giải thích kết quả trong khoảng một phút",
+        2,
+        "B126"
+      ],
+      [
+        "11.3. Giới thiệu web và kết luận",
+        2,
+        "B128"
+      ],
+      [
+        "12. CÂU HỎI BẢO VỆ VÀ ĐÁP ÁN NGẮN",
+        1,
+        "B131"
+      ],
+      [
+        "13. BÀI TẬP TỰ KIỂM TRA CÓ LỜI GIẢI",
+        1,
+        "B184"
+      ],
+      [
+        "13.1. Bài tập ngưỡng và khóa nhóm",
+        2,
+        "B185"
+      ],
+      [
+        "13.2. Bài tập Precision/Recall",
+        2,
+        "B187"
+      ],
+      [
+        "13.3. Bài tập chọn ngày",
+        2,
+        "B189"
+      ],
+      [
+        "13.4. Bài tập đọc histogram",
+        2,
+        "B191"
+      ],
+      [
+        "13.5. Bài tập nhận xét một kết quả cao",
+        2,
+        "B193"
+      ],
+      [
+        "13.6. Bài tập phân biệt dữ liệu file và web",
+        2,
+        "B195"
+      ],
+      [
+        "TÀI LIỆU ĐỐI CHIẾU VÀ THUẬT NGỮ",
+        1,
+        "B197"
+      ]
+    ],
+    "figures": [
+      [
+        "Hình 1. Ví dụ minh họa hành vi đăng nhập sai; các mốc giờ được dùng để giải thích kiến thức.",
+        2,
+        "B8"
+      ],
+      [
+        "Hình 2. Đọc EDA theo giờ và severity trên bộ mô phỏng 1.000 log.",
+        2,
+        "B40"
+      ],
+      [
+        "Hình 3. Ma trận của lần đo lại: hàng nhãn thật, cột dự đoán, thứ tự normal/anomaly.",
+        2,
+        "B87"
+      ],
+      [
+        "Hình 4. Analytics trên ứng dụng cục bộ; số liệu giao diện lấy từ database, không phải tự đọc file dataset.",
+        2,
+        "B95"
+      ],
+      [
+        "Hình 5. Drawer của cảnh báo đăng nhập sai hiện có; dùng để giải thích bằng chứng và trạng thái.",
+        2,
+        "B106"
+      ]
+    ],
+    "tables": [
+      [
+        "Bảng 1. Lộ trình ôn tập",
+        2,
+        "B3"
+      ],
+      [
+        "Bảng 2. Bốn đơn vị dễ nhầm",
+        2,
+        "B10"
+      ],
+      [
+        "Bảng 3. Đọc các trường quan trọng",
+        2,
+        "B21"
+      ],
+      [
+        "Bảng 4. Ví dụ đổi giờ",
+        2,
+        "B31"
+      ],
+      [
+        "Bảng 5. Ví dụ histogram tính tay",
+        2,
+        "B46"
+      ],
+      [
+        "Bảng 6. Đặc trưng đang có và điều không nên nói quá",
+        2,
+        "B52"
+      ],
+      [
+        "Bảng 7. Ví dụ đăng nhập sai theo cùng username/IP",
+        2,
+        "B54"
+      ],
+      [
+        "Bảng 8. Ánh xạ luật và scenario",
+        2,
+        "B60"
+      ],
+      [
+        "Bảng 9. Các mốc của candidate báo giả trong dataset",
+        2,
+        "B76"
+      ],
+      [
+        "Bảng 10. Tham số của lần thực nghiệm",
+        2,
+        "B84"
+      ],
+      [
+        "Bảng 11. Những phạm vi cần phân biệt",
+        2,
+        "B97"
+      ],
+      [
+        "Bảng 12. Thứ tự đọc phù hợp",
+        2,
+        "B111"
+      ],
+      [
+        "Bảng 13. Triệu chứng và cách xử lý",
+        2,
+        "B122"
+      ],
+      [
+        "Bảng 14. Những câu nên nói chính xác",
+        2,
+        "B130"
+      ],
+      [
+        "Bảng 15. Thuật ngữ tra nhanh",
+        2,
+        "B198"
+      ]
+    ],
+    "paragraphs": 355,
+    "table_count": 16,
+    "images": 6
+  }
+]

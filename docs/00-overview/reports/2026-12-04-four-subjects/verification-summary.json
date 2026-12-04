@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "scope": "Current working tree, including pre-existing uncommitted analytics changes",
+  "apiUnit": {
+    "passed": 54,
+    "suitesPassed": 9
+  },
+  "webUnit": {
+    "passed": 159,
+    "filesPassed": 35
+  },
+  "apiE2eFull": {
+    "passed": 311,
+    "failed": 1,
+    "suitesPassed": 36,
+    "suitesFailed": 1,
+    "failedTest": "idor.e2e-spec.ts:68 /me/sessions first item expectation"
+  },
+  "apiIdorIsolated": {
+    "passed": 8,
+    "failed": 0
+  },
+  "scripts": {
+    "passed": 56,
+    "failed": 0
+  },
+  "vision": {
+    "passed": 69,
+    "skipped": 1,
+    "skipReason": "Real-model opt-in; local weights not supplied"
+  },
+  "analytics": {
+    "passed": 30,
+    "failed": 0,
+    "warnings": 4
+  },
+  "webCrossSubject": {
+    "passed": 0,
+    "failed": 1,
+    "failure": "demo-cross-subject.spec.ts:18 ambiguous getByLabel password selector"
+  },
+  "build": {
+    "exitCode": 0
+  },
+  "scopedEslint": {
+    "command": "npx eslint apps packages scripts infra",
+    "exitCode": 1,
+    "errors": 12,
+    "warnings": 6
+  },
+  "npmAuditOmitDev": {
+    "info": 0,
+    "low": 0,
+    "moderate": 9,
+    "high": 9,
+    "critical": 0,
+    "total": 18
+  },
+  "limitations": [
+    "No real-model/video evaluation performed",
+    "Full browser suite not run",
+    "No new performance/load benchmark",
+    "No real backup/restore drill",
+    "Python suites run separately to avoid duplicate test_evaluate module names"
+  ],
+  "documentAvailability": {
+    "referencedAnalyticsSubmissionDirectory": "docs/BAO_CAO_PT_TQHDL",
+    "presentAtInitialInspection": true,
+    "presentAtFinalLinkCheck": false
+  }
+}

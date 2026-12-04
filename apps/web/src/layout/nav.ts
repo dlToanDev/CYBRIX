@@ -16,6 +16,7 @@ import {
   UtensilsCrossed,
   ClipboardList,
   Megaphone,
+  FlaskConical,
 } from 'lucide-react';
 
 export interface NavItem {
@@ -44,4 +45,5 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/cameras', label: 'Camera', permission: 'cameras.manage', icon: Camera, description: 'AI Vision & ROI' },
   { to: '/automation', label: 'Tự động hóa', permission: 'automation.read', icon: Cpu, description: 'Tác vụ tự động' },
   { to: '/analytics', label: 'Analytics', permission: 'analytics.read', icon: BarChart3, description: 'Báo cáo & thống kê' },
+  { to: '/analytics/experiments', label: 'Biểu đồ thực nghiệm', permission: 'analytics.read', icon: FlaskConical, description: 'EDA & thử nghiệm thuật toán' },
 ];

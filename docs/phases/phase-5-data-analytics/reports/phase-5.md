@@ -1,4 +1,4 @@
-# Báo cáo Phase 5 — Data Analytics & Security Dashboard
+pus# Báo cáo Phase 5 — Data Analytics & Security Dashboard
 
 **Ngày:** 2026-11-23. **Trạng thái:** DONE, 7/7 task; gate Phase 5 (TC-08, TC-15, ≥ 5 nhóm bất thường) đã qua.
 

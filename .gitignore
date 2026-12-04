@@ -20,3 +20,9 @@ test-results/
 .superpowers/
 *.log
 .DS_Store
+
+# Local Antigravity installers and extracted application bundles.
+/docs/Antigravity (2)/
+/docs/Antigravity IDE/
+/docs/Antigravity IDE.tar.gz
+/docs/Antigravity.tar
